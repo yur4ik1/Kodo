@@ -81,28 +81,30 @@ export default function Header() {
         </button>
       </div>
 
-      {menuOpen && (
-        <div className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center md:hidden animate-[fadeIn_0.3s_ease]">
-          <nav className="flex flex-col items-center gap-8 px-6">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-2xl font-bold tracking-tight hover:text-accent transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <button
-              onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event("openContactModal")); }}
-              className="mt-6 inline-flex h-12 items-center justify-center px-8 rounded-full bg-foreground text-white text-base font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+      <div
+        className={`fixed inset-0 bg-white z-40 flex flex-col items-center justify-center md:hidden transition-all duration-300 ${
+          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <nav className="flex flex-col items-center gap-8 px-6">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="text-2xl font-bold tracking-tight hover:text-accent transition-colors"
             >
-              Start a project
-            </button>
-          </nav>
-        </div>
-      )}
+              {link.label}
+            </a>
+          ))}
+          <button
+            onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event("openContactModal")); }}
+            className="mt-6 inline-flex h-12 items-center justify-center px-8 rounded-full bg-foreground text-white text-base font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+          >
+            Start a project
+          </button>
+        </nav>
+      </div>
     </header>
   );
 }
