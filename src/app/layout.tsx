@@ -15,7 +15,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Layr — Webflow & React Development Agency",
+  title: "Kodo — Webflow & React Development Agency",
   description:
     "We design and build high-performing Webflow & React websites for startups, SaaS companies, and agencies.",
 };

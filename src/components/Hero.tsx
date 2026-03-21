@@ -19,6 +19,7 @@ export default function Hero() {
 
       tl.from(".hero-badge", { y: 20, opacity: 0, duration: 0.6 })
         .from(".hero-word", { y: 120, opacity: 0, duration: 1.2, stagger: 0.06 }, "-=0.3")
+        .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.4")
         .from(".hero-sub", { y: 30, opacity: 0, filter: "blur(8px)", duration: 0.8 }, "-=0.6")
         .from(".hero-buttons", { y: 20, opacity: 0, filter: "blur(4px)", duration: 0.6 }, "-=0.4")
         .from(".hero-note", { y: 15, opacity: 0, filter: "blur(4px)", duration: 0.5 }, "-=0.2");
@@ -26,7 +27,15 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
-  const words = ["Websites", "designed", "&", "built", "faster", "with", "us"];
+  const words = [
+    { text: "Websites", highlight: false },
+    { text: "designed", highlight: false },
+    { text: "&", highlight: false },
+    { text: "built", highlight: false },
+    { text: "faster", highlight: true },
+    { text: "with", highlight: false },
+    { text: "us", highlight: false },
+  ];
 
   return (
     <section
@@ -47,11 +56,36 @@ export default function Hero() {
 
         <div className="mb-8">
           <h1 className="text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-[-0.03em] leading-[0.95]">
-            {words.map((word, i) => (
-              <span key={i} className="inline-block overflow-hidden mr-[0.25em]">
-                <span className="hero-word inline-block">{word}</span>
-              </span>
-            ))}
+            {words.map((word, i) =>
+              word.highlight ? (
+                <span key={i} className="relative inline-block mr-[0.25em]">
+                  <span className="inline-block overflow-hidden">
+                    <span className="hero-word inline-block text-accent">{word.text}</span>
+                  </span>
+                  <svg
+                    className="hero-underline absolute left-[-4%] w-[108%] pointer-events-none"
+                    style={{ bottom: '0.02em', height: '0.15em' }}
+                    viewBox="0 0 200 12"
+                    fill="none"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M2 8.5C20 3.5 45 2 70 5.5C95 9 120 4 145 6.5C165 8.5 185 4 198 6"
+                      stroke="currentColor"
+                      className="text-accent"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      strokeDasharray="300"
+                      strokeDashoffset="300"
+                    />
+                  </svg>
+                </span>
+              ) : (
+                <span key={i} className="inline-block overflow-hidden mr-[0.25em]">
+                  <span className="hero-word inline-block">{word.text}</span>
+                </span>
+              )
+            )}
           </h1>
         </div>
 

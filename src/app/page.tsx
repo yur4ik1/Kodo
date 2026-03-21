@@ -32,15 +32,7 @@ export default function Home() {
         <Header />
         <main>
           <Hero />
-          <section className="py-6 border-y border-border overflow-hidden">
-            <div className="mx-auto max-w-4xl flex flex-wrap items-center justify-center gap-x-4 md:gap-x-6 gap-y-2 text-xs md:text-sm text-muted font-medium">
-              <span>5+ years of experience</span>
-              <span className="hidden sm:block w-1 h-1 rounded-full bg-muted/40" />
-              <span>50+ projects delivered</span>
-              <span className="hidden sm:block w-1 h-1 rounded-full bg-muted/40" />
-              <span>Webflow &amp; React agency</span>
-            </div>
-          </section>
+
           <Services />
           <Projects />
           <Process />

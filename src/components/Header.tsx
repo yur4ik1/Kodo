@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import MagneticButton from "./MagneticButton";
 
 const navLinks = [
@@ -35,11 +36,8 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16 md:h-[72px]">
-        <Link href="/" className="flex items-center gap-1.5 font-bold text-xl tracking-tight select-none text-foreground">
-          <span className="w-7 h-7 rounded-lg bg-foreground flex items-center justify-center">
-            <span className="text-xs font-black text-white">L</span>
-          </span>
-          Layr
+        <Link href="/" className="select-none">
+          <Image src="/logo.svg" alt="Kodo" width={100} height={32} priority />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -83,30 +81,28 @@ export default function Header() {
         </button>
       </div>
 
-      <div
-        className={`fixed inset-0 bg-white z-40 flex flex-col justify-center transition-all duration-500 md:hidden ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
-      >
-        <nav className="flex flex-col items-center gap-6 px-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="text-3xl font-bold tracking-tight hover:text-muted transition-colors"
+      {menuOpen && (
+        <div className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center md:hidden animate-[fadeIn_0.3s_ease]">
+          <nav className="flex flex-col items-center gap-8 px-6">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-2xl font-bold tracking-tight hover:text-accent transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <button
+              onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event("openContactModal")); }}
+              className="mt-6 inline-flex h-12 items-center justify-center px-8 rounded-full bg-foreground text-white text-base font-semibold hover:opacity-90 transition-opacity cursor-pointer"
             >
-              {link.label}
-            </a>
-          ))}
-          <button
-            onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event("openContactModal")); }}
-            className="mt-4 inline-flex h-14 items-center justify-center px-10 rounded-full bg-foreground text-white text-lg font-semibold hover:opacity-90 transition-opacity cursor-pointer"
-          >
-            Start a project
-          </button>
-        </nav>
-      </div>
+              Start a project
+            </button>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

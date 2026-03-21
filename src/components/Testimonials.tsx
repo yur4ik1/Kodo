@@ -6,19 +6,19 @@ import { useReveal } from "@/hooks/useReveal";
 
 const testimonials = [
   {
-    quote: "Layr delivered our Webflow site ahead of schedule and it looked exactly like our Figma. The async workflow was seamless — no unnecessary calls, just great work.",
+    quote: "Kodo delivered our Webflow site ahead of schedule and it looked exactly like our Figma. The async workflow was seamless — no unnecessary calls, just great work.",
     name: "Alex P.",
     title: "Founder, TechStart",
     initials: "AP",
   },
   {
-    quote: "We needed a React dashboard fast. The Layr team understood the requirements from a brief alone and shipped a clean, scalable app in under 3 weeks. Will hire again.",
+    quote: "We needed a React dashboard fast. The Kodo team understood the requirements from a brief alone and shipped a clean, scalable app in under 3 weeks. Will hire again.",
     name: "Sarah K.",
     title: "Product Manager, DataFlow",
     initials: "SK",
   },
   {
-    quote: "I've worked with agencies that take 3 months to do what Layr does in 2 weeks. Responsive, communicative, and the code quality is excellent.",
+    quote: "I've worked with agencies that take 3 months to do what Kodo does in 2 weeks. Responsive, communicative, and the code quality is excellent.",
     name: "Marcus W.",
     title: "CEO, GrowthLab",
     initials: "MW",

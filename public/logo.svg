@@ -1,0 +1,17 @@
+<svg width="160" height="52" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Black rounded square -->
+  <rect x="0" y="0" width="52" height="52" rx="14" fill="#000"/>
+
+  <!-- Bolt centered in square: 22x28 bolt, centered in 52x52 = offset x+15, y+12 -->
+  <polygon points="28,12 18,28 26,28 24,40 34,24 26,24 28,12" fill="white"/>
+  <polygon points="26,28 24,40 34,24 26,24" fill="#fff"/>
+
+  <!-- Kodo wordmark -->
+  <text x="68" y="35" font-family="'Outfit', sans-serif" font-size="28" font-weight="600" letter-spacing="-0.3" fill="#111111">Kodo</text>
+</svg>
