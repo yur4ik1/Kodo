@@ -27,10 +27,10 @@ export default function Contact() {
           <div className="contact-el">
             <MagneticButton>
               <a
-                href="mailto:hello@yourdomain.com"
+                href="mailto:yuriiklevets@gmail.com"
                 className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97]"
               >
-                hello@yourdomain.com
+                yuriiklevets@gmail.com
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
                 </svg>

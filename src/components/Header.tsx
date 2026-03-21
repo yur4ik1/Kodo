@@ -56,15 +56,15 @@ export default function Header() {
 
         <div className="hidden md:flex items-center gap-2">
           <MagneticButton strength={0.25}>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-1.5 h-9 px-5 text-sm font-medium rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97]"
+            <button
+              onClick={() => window.dispatchEvent(new Event("openContactModal"))}
+              className="inline-flex items-center gap-1.5 h-9 px-5 text-sm font-medium rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
             >
               Start a project
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
               </svg>
-            </a>
+            </button>
           </MagneticButton>
         </div>
 
@@ -99,13 +99,12 @@ export default function Header() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-            className="mt-4 inline-flex h-14 items-center justify-center px-10 rounded-full bg-foreground text-white text-lg font-semibold hover:opacity-90 transition-opacity"
+          <button
+            onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event("openContactModal")); }}
+            className="mt-4 inline-flex h-14 items-center justify-center px-10 rounded-full bg-foreground text-white text-lg font-semibold hover:opacity-90 transition-opacity cursor-pointer"
           >
             Start a project
-          </a>
+          </button>
         </nav>
       </div>
     </header>

@@ -35,12 +35,12 @@ export default function Process() {
             </p>
             <div className="process-desc">
               <MagneticButton>
-                <a href="#contact" className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97]">
+                <button onClick={() => window.dispatchEvent(new Event("openContactModal"))} className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
                   </svg>
-                </a>
+                </button>
               </MagneticButton>
             </div>
           </div>

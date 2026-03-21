@@ -104,9 +104,9 @@ export default function Pricing() {
               </ul>
 
               <MagneticButton strength={0.2}>
-                <a
-                  href="#contact"
-                  className={`flex items-center justify-center gap-2 h-11 rounded-full text-sm font-semibold transition-all hover:opacity-90 active:scale-[0.97] ${
+                <button
+                  onClick={() => window.dispatchEvent(new Event("openContactModal"))}
+                  className={`flex items-center justify-center gap-2 w-full h-11 rounded-full text-sm font-semibold transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer ${
                     plan.featured
                       ? "bg-white text-foreground"
                       : "bg-foreground text-white"
@@ -116,7 +116,7 @@ export default function Pricing() {
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
                   </svg>
-                </a>
+                </button>
               </MagneticButton>
             </div>
           ))}

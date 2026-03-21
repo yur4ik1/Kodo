@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
+import ContactModal from "@/components/ContactModal";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <>
       <CustomCursor />
+      <ContactModal />
       {loading && <Preloader onComplete={handlePreloaderComplete} />}
       <SmoothScroll>
         <Header />
