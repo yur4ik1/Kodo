@@ -36,7 +36,7 @@ export default function Home() {
           <Services />
           <Projects />
           <Process />
-          <Testimonials />
+          {/* <Testimonials /> */}
           <Pricing />
           <FAQ />
           <Contact />
