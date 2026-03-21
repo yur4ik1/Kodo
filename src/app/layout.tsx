@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Kodo — Webflow & React Development Agency",
   description:
     "We design and build high-performing Webflow & React websites for startups, SaaS companies, and agencies.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({
