@@ -7,10 +7,11 @@ import { useReveal } from "@/hooks/useReveal";
 
 const projects = [
   {
-    title: "Prompt Copilot",
+    title: "SOAX",
     category: "React",
-    description: "AI-powered Chrome extension with a full React dashboard — OAuth, Stripe billing, and multi-platform prompt enhancement for ChatGPT, Gemini & Perplexity.",
-    image: "/pcp-site.png",
+    description: "Full migration from HubSpot to Next.js 15 + Storyblok for a proxy service provider. Interactive tools, dynamic sitemap, and 3x faster load times.",
+    image: "/soax-v1.png",
+    url: "https://soax.com/",
     featured: true,
   },
   {
@@ -18,12 +19,14 @@ const projects = [
     category: "Webflow",
     description: "High-converting marketing website with complex CMS structure, custom interactions, and scroll-driven animations. Built to sell digital AI products at scale.",
     image: "/gop-1.png",
+    url: "https://www.godofprompt.ai/",
   },
   {
-    title: "SOAX",
+    title: "Prompt Copilot",
     category: "React",
-    description: "Full migration from HubSpot to Next.js 15 + Storyblok for a proxy service provider. Interactive tools, dynamic sitemap, and 3x faster load times.",
-    image: "/s.png",
+    description: "AI-powered Chrome extension with a full React dashboard — OAuth, Stripe billing, and multi-platform prompt enhancement for ChatGPT, Gemini & Perplexity.",
+    image: "/pcp-v1.png",
+    url: "https://promptcopilot.io/",
   },
 ];
 
@@ -50,7 +53,13 @@ export default function Projects() {
 
         <div className="grid md:grid-cols-2 gap-4">
           {projects.map((project) => (
-            <div key={project.title} className={`project-card group cursor-pointer ${project.featured ? "md:col-span-2" : ""}`}>
+            <a 
+              key={project.title} 
+              href={project.url} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className={`project-card group block cursor-pointer ${project.featured ? "md:col-span-2" : ""}`}
+            >
               <div className={`rounded-2xl overflow-hidden bg-card border border-border ${project.featured ? "aspect-[2.2/1]" : "aspect-[4/3]"} mb-4 group-hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)] transition-all duration-500 relative`}>
                 <Image 
                   src={project.image} 
@@ -70,7 +79,7 @@ export default function Projects() {
                 <h3 className="text-lg font-semibold mb-1">{project.title}</h3>
                 <p className="text-sm text-muted">{project.description}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>
