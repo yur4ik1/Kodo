@@ -15,7 +15,7 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Kodo — Websites built faster with us",
+  title: "Kodo — We ship websites. Fast.",
   description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
   keywords: ["Webflow development", "React development", "web design agency", "SaaS website development", "Next.js development", "frontend development", "website builder"],
   authors: [{ name: "Kodo Agency" }],
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://kodo.build",
     siteName: "Kodo Agency",
-    title: "Kodo — Websites built faster with us",
+    title: "Kodo — We ship websites. Fast.",
     description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
     images: [
       {
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo — Websites built faster with us",
+    title: "Kodo — We ship websites. Fast.",
     description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
     creator: "@kodoagency",
     images: ["/og-image.png"],

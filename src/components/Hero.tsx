@@ -28,11 +28,10 @@ export default function Hero() {
   }, []);
 
   const words = [
-    { text: "Websites", highlight: false },
-    { text: "built", highlight: false },
-    { text: "faster", highlight: true },
-    { text: "with", highlight: false },
-    { text: "us", highlight: false },
+    { text: "We", highlight: false },
+    { text: "ship", highlight: false },
+    { text: "websites.", highlight: false },
+    { text: "Fast.", highlight: true },
   ];
 
   return (
