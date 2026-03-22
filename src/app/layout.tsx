@@ -15,8 +15,8 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Kodo — Webflow & React Development Agency",
-  description: "Professional Webflow & React development agency. We build high-performing websites and web apps for startups, SaaS companies, and agencies. Fast delivery, clean code.",
+  title: "Kodo — Websites built faster with us",
+  description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
   keywords: ["Webflow development", "React development", "web design agency", "SaaS website development", "Next.js development", "frontend development", "website builder"],
   authors: [{ name: "Kodo Agency" }],
   creator: "Kodo Agency",
@@ -35,10 +35,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-url: "https://kodo.build",
+    url: "https://kodo.build",
     siteName: "Kodo Agency",
-    title: "Kodo — Webflow & React Development Agency",
-    description: "Professional Webflow & React development agency. We build high-performing websites and web apps for startups, SaaS companies, and agencies.",
+    title: "Kodo — Websites built faster with us",
+    description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
     images: [
       {
         url: "/og-image.png",
@@ -50,8 +50,8 @@ url: "https://kodo.build",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo — Webflow & React Development Agency",
-    description: "Professional Webflow & React development agency. We build high-performing websites and web apps for startups.",
+    title: "Kodo — Websites built faster with us",
+    description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
     creator: "@kodoagency",
     images: ["/og-image.png"],
   },

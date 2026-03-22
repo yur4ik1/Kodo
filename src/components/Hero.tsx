@@ -29,8 +29,6 @@ export default function Hero() {
 
   const words = [
     { text: "Websites", highlight: false },
-    { text: "designed", highlight: false },
-    { text: "&", highlight: false },
     { text: "built", highlight: false },
     { text: "faster", highlight: true },
     { text: "with", highlight: false },
@@ -90,7 +88,7 @@ export default function Hero() {
         </div>
 
         <p className="hero-sub text-lg md:text-xl text-muted max-w-xl mx-auto mb-12 text-pretty leading-relaxed">
-          We design and build high-performing Webflow &amp; React websites for startups, SaaS companies, and agencies — on time, every time.
+          We build high-performing Webflow & React websites from your Figma designs — on time, every time.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
