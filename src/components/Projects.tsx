@@ -1,42 +1,116 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 
-const projects = [
-  {
-    title: "SOAX",
-    category: "React",
-    description: "Full migration from HubSpot to Next.js 15 + Storyblok for a proxy service provider. Interactive tools, dynamic sitemap, and 3x faster load times.",
-    image: "/soax-v1.png",
-    url: "https://soax.com/",
-    featured: true,
-  },
-  {
-    title: "God of Prompt",
-    category: "Webflow",
-    description: "High-converting marketing website with complex CMS structure, custom interactions, and scroll-driven animations. Built to sell digital AI products at scale.",
-    image: "/gop-1.png",
-    url: "https://www.godofprompt.ai/",
-  },
-  {
-    title: "Prompt Copilot",
-    category: "React",
-    description: "AI-powered Chrome extension with a full React dashboard — OAuth, Stripe billing, and multi-platform prompt enhancement for ChatGPT, Gemini & Perplexity.",
-    image: "/pcp-v1.png",
-    url: "https://promptcopilot.io/",
-  },
+const INITIAL_VISIBLE = 4;
+
+const portfolioProjects = [
+  { title: "SOAX", tags: ["Next.js", "Storyblok"], image: "/soax-v2.jpg", url: "https://soax.com/" },
+  { title: "Revol", tags: ["Next.js", "React"], image: "/portfolio/revol-v1.jpg" },
+  { title: "God of Prompt", tags: ["Webflow", "CMS"], image: "/gop-1.png", url: "https://www.godofprompt.ai/" },
+  { title: "Prompt Copilot", tags: ["React", "Chrome extension"], image: "/pcp-v1.png", url: "https://promptcopilot.io/" },
+  { title: "Ninjable", tags: ["Next.js", "React"], image: "/portfolio/ninjable-v1.jpg", url: "https://ninjable.io/" },
+  { title: "TIA", tags: ["Webflow"], image: "/portfolio/tia-v1.jpg", url: "https://tia.gr/" },
 ];
 
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const prevCountRef = useRef(INITIAL_VISIBLE);
+
+  const visibleProjects = showAll ? portfolioProjects : portfolioProjects.slice(0, INITIAL_VISIBLE);
+  const hasMore = portfolioProjects.length > INITIAL_VISIBLE;
+
   const onReveal = useCallback((el: HTMLElement) => {
-    gsap.fromTo(el.querySelectorAll(".projects-label, .projects-heading, .projects-sub"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" });
-    gsap.fromTo(el.querySelectorAll(".project-card"), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: "power3.out", delay: 0.15 });
+    gsap.fromTo(
+      el.querySelectorAll(".projects-label, .projects-heading, .projects-sub"),
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
+    );
+    gsap.fromTo(
+      el.querySelectorAll(".project-card"),
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power3.out", delay: 0.15 }
+    );
   }, []);
 
   const ref = useReveal(onReveal, 0.06);
+
+  useLayoutEffect(() => {
+    if (!showAll || !gridRef.current) return;
+    const added = portfolioProjects.length - prevCountRef.current;
+    if (added <= 0) return;
+
+    const cards = gridRef.current.querySelectorAll(".project-card--reveal");
+    if (!cards.length) return;
+
+    gsap.set(cards, { opacity: 0, y: 48 });
+    gsap.to(cards, {
+      y: 0,
+      opacity: 1,
+      duration: 0.65,
+      stagger: 0.12,
+      ease: "power3.out",
+      clearProps: "transform",
+    });
+    prevCountRef.current = portfolioProjects.length;
+  }, [showAll]);
+
+  const cardContent = (project: (typeof portfolioProjects)[0], index: number) => {
+    const isReveal = showAll && index >= INITIAL_VISIBLE;
+    const inner = (
+      <>
+        <div className="rounded-2xl overflow-hidden bg-card border border-border aspect-[4/3] mb-4 group-hover:shadow-[0_20px_56px_-16px_rgba(0,0,0,0.12)] group-hover:border-foreground/10 transition-all duration-500 relative">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          {project.url && (
+            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-0.5 shadow-sm">
+              <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
+              </svg>
+            </div>
+          )}
+        </div>
+        <div className="space-y-3">
+          <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex px-2.5 py-1 rounded-md bg-foreground/[0.06] text-foreground/70 text-xs font-medium border border-border/80"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      </>
+    );
+
+    const className = `project-card group block cursor-pointer ${isReveal ? "project-card--reveal" : ""}`;
+
+    if (project.url) {
+      return (
+        <a key={project.title} href={project.url} target="_blank" rel="noopener noreferrer" className={className}>
+          {inner}
+        </a>
+      );
+    }
+    return (
+      <div key={project.title} className={`${className} cursor-default`}>
+        {inner}
+      </div>
+    );
+  };
 
   return (
     <section ref={ref} id="work" className="py-24 md:py-32 bg-surface">
@@ -47,41 +121,28 @@ export default function Projects() {
             Projects we&apos;re proud of
           </h2>
           <p className="projects-sub text-muted text-lg text-pretty">
-            A selection of Webflow and React projects delivered for clients across different industries.
+            Recent launches — Webflow sites and React / Next.js products we shipped end-to-end.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4">
-          {projects.map((project) => (
-            <a 
-              key={project.title} 
-              href={project.url} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className={`project-card group block cursor-pointer ${project.featured ? "md:col-span-2" : ""}`}
-            >
-              <div className={`rounded-2xl overflow-hidden bg-white shadow-sm ${project.featured ? "aspect-[2.2/1]" : "aspect-[4/3]"} mb-4 group-hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)] transition-all duration-500 relative`}>
-                <Image 
-                  src={project.image} 
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-1">
-                  <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
-                  </svg>
-                </div>
-              </div>
-              <div>
-                <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold mb-2">{project.category}</span>
-                <h3 className="text-lg font-semibold mb-1">{project.title}</h3>
-                <p className="text-sm text-muted">{project.description}</p>
-              </div>
-            </a>
-          ))}
+        <div ref={gridRef} className="grid sm:grid-cols-2 gap-5 md:gap-6">
+          {visibleProjects.map((project, index) => cardContent(project, index))}
         </div>
+
+        {hasMore && !showAll && (
+          <div className="flex justify-center mt-12">
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              className="inline-flex items-center gap-2 h-12 px-8 rounded-full border-2 border-foreground/15 bg-card text-sm font-semibold text-foreground hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 active:scale-[0.98]"
+            >
+              Show more work
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
