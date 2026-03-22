@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/logo.svg",
         width: 1200,
         height: 630,
         alt: "Kodo Agency - Webflow & React Development",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "Kodo — We build websites. fast.",
     description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
     creator: "@kodoagency",
-    images: ["/og-image.png"],
+    images: ["/logo.svg"],
   },
   verification: {
     google: "FctRn1nrWUS_VLX88ZpcqVTCcqDWi_kzfh3fC0qhIkI",
