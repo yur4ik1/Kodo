@@ -52,7 +52,7 @@ export default function Hero() {
         </div>
 
         <div className="mb-8">
-          <h1 className="text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-[-0.03em] leading-[0.95]">
+          <h1 className="text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-[-0.03em] leading-[0.95] whitespace-nowrap">
             {words.map((word, i) =>
               word.highlight ? (
                 <span key={i} className="relative inline-block mr-[0.25em]">
