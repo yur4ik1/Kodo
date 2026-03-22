@@ -58,7 +58,7 @@ export default function Services() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s) => (
             <div key={s.title} className="service-card group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-default">
-              <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center mb-5 text-gray-600 group-hover:bg-gray-800 group-hover:text-white transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center mb-5 text-gray-600 group-hover:bg-black group-hover:text-white transition-all duration-300">
                 {s.icon}
               </div>
               <h3 className="text-xl font-bold mb-3">{s.title}</h3>
