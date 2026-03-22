@@ -47,7 +47,7 @@ export default function Process() {
 
           <div className="space-y-2">
             {steps.map((step) => (
-              <div key={step.number} className="process-step group flex gap-5 p-6 rounded-2xl hover:bg-card hover:border-border border border-transparent hover:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.06)] transition-all duration-400 cursor-default">
+              <div key={step.number} className="process-step group flex gap-5 p-6 rounded-2xl bg-white shadow-sm hover:shadow-xl transition-all duration-400 cursor-default">
                 <div className="flex-none w-11 h-11 rounded-full bg-foreground/5 text-foreground/40 font-bold text-sm flex items-center justify-center group-hover:bg-foreground group-hover:text-white transition-all duration-300">
                   {step.number}
                 </div>

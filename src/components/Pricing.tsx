@@ -80,7 +80,7 @@ export default function Pricing() {
               className={`pricing-card rounded-2xl p-7 md:p-8 border transition-all duration-700 ${
                 plan.featured
                   ? "bg-foreground text-white border-foreground shadow-[0_24px_64px_-16px_rgba(0,0,0,0.25)] md:scale-[1.03]"
-                  : "bg-card border-border hover:border-foreground/15 hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)]"
+                  : "bg-white hover:shadow-xl"
               }`}
             >
               <h3 className="text-lg font-semibold mb-1">{plan.name}</h3>

@@ -55,17 +55,17 @@ export default function Services() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((s) => (
-            <div key={s.title} className="service-card group bg-card rounded-2xl p-7 border border-border hover:border-foreground/15 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)] cursor-default">
-              <div className="w-10 h-10 rounded-xl bg-foreground/5 flex items-center justify-center mb-5 text-foreground/70 group-hover:bg-accent/10 group-hover:text-accent transition-colors duration-300">
+            <div key={s.title} className="service-card group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 cursor-default">
+              <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center mb-5 text-gray-600 group-hover:bg-gray-800 group-hover:text-white transition-all duration-300">
                 {s.icon}
               </div>
-              <h3 className="text-lg font-semibold mb-3">{s.title}</h3>
+              <h3 className="text-xl font-bold mb-3">{s.title}</h3>
               <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
               <div className="flex flex-wrap gap-2">
                 {s.tags.map((tag) => (
-                  <span key={tag} className="px-3 py-1 rounded-full bg-surface text-xs font-medium text-muted">{tag}</span>
+                  <span key={tag} className="px-3 py-1.5 rounded-full bg-gray-100 text-gray-600 text-xs font-medium">{tag}</span>
                 ))}
               </div>
             </div>

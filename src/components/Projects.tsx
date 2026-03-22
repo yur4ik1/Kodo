@@ -60,7 +60,7 @@ export default function Projects() {
               rel="noopener noreferrer"
               className={`project-card group block cursor-pointer ${project.featured ? "md:col-span-2" : ""}`}
             >
-              <div className={`rounded-2xl overflow-hidden bg-card border border-border ${project.featured ? "aspect-[2.2/1]" : "aspect-[4/3]"} mb-4 group-hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)] transition-all duration-500 relative`}>
+              <div className={`rounded-2xl overflow-hidden bg-white shadow-sm ${project.featured ? "aspect-[2.2/1]" : "aspect-[4/3]"} mb-4 group-hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.08)] transition-all duration-500 relative`}>
                 <Image 
                   src={project.image} 
                   alt={project.title}
