@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     images: ["/og-image.png"],
   },
   verification: {
-    google: "google-site-verification-code",
+    google: "FctRn1nrWUS_VLX88ZpcqVTCcqDWi_kzfh3fC0qhIkI",
   },
   icons: {
     icon: "/favicon.svg",
