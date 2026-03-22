@@ -6,6 +6,10 @@ import { useReveal } from "@/hooks/useReveal";
 
 const faqs = [
   {
+    q: "How much does it cost?",
+    a: "Every project is different, so we don't have fixed prices. After you describe your project, we'll send you a clear quote within 24 hours — exact scope, timeline, and price. No hidden fees, no surprises.",
+  },
+  {
     q: "Do I need to provide a Figma design?",
     a: "For Webflow projects, yes — we build from your existing Figma files. If you don't have one, we can recommend designers we regularly work with.",
   },

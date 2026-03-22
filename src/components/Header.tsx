@@ -8,7 +8,7 @@ import MagneticButton from "./MagneticButton";
 const navLinks = [
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
-  { href: "#pricing", label: "Pricing" },
+
   { href: "#contact", label: "Contact" },
 ];
 
