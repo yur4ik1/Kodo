@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://kodo.agency",
+url: "https://kodo.build",
     siteName: "Kodo Agency",
     title: "Kodo — Webflow & React Development Agency",
     description: "Professional Webflow & React development agency. We build high-performing websites and web apps for startups, SaaS companies, and agencies.",
