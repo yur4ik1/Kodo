@@ -7,9 +7,9 @@ import MagneticButton from "./MagneticButton";
 
 const steps = [
   { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
-  { number: "02", title: "Clear plan", description: "You get a simple, structured solution - no overengineering." },
+  { number: "02", title: "Clear plan", description: "You get a simple, structured solution — no overengineering." },
   { number: "03", title: "Build", description: "We develop fast, with focus on performance." },
-  { number: "04", title: "Launch", description: "Your website goes live - ready to bring results." },
+  { number: "04", title: "Launch", description: "Your website goes live — ready to bring results." },
   { number: "05", title: "Support", description: "We stay with you if needed." },
 ];
 
@@ -22,7 +22,7 @@ export default function Process() {
   const ref = useReveal(onReveal, 0.06);
 
   return (
-    <section ref={ref} id="process" className="py-24 md:py-32">
+    <section ref={ref} id="process" className="py-24 md:py-32 bg-foreground text-white">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
@@ -30,12 +30,12 @@ export default function Process() {
             <h2 className="process-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-5 text-balance">
               Simple. Fast. No bullshit.
             </h2>
-            <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
+            <p className="process-desc text-white/50 mb-10 text-pretty max-w-md text-lg leading-relaxed">
               Clear steps, fast execution, and zero unnecessary complexity.
             </p>
             <div className="process-desc">
               <MagneticButton>
-                <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))} className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
+                <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))} className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer">
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
@@ -45,15 +45,18 @@ export default function Process() {
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-3">
             {steps.map((step) => (
-              <div key={step.number} className="process-step group flex gap-5 p-6 rounded-2xl bg-white shadow-sm hover:shadow-xl transition-all duration-400 cursor-default">
-                <div className="flex-none w-11 h-11 rounded-full bg-foreground/5 text-foreground/40 font-bold text-sm flex items-center justify-center group-hover:bg-foreground group-hover:text-white transition-all duration-300">
+              <div
+                key={step.number}
+                className="process-step flex gap-5 p-6 rounded-2xl bg-white/[0.05] hover:bg-white/[0.08] transition-colors duration-300 cursor-default"
+              >
+                <div className="flex-none w-11 h-11 rounded-full bg-white/10 text-white/50 font-bold text-sm flex items-center justify-center shrink-0">
                   {step.number}
                 </div>
                 <div>
-                  <h3 className="font-semibold mb-1.5 text-base">{step.title}</h3>
-                  <p className="text-sm text-muted text-pretty leading-relaxed">{step.description}</p>
+                  <h3 className="font-semibold mb-1.5 text-base text-white">{step.title}</h3>
+                  <p className="text-sm text-white/45 text-pretty leading-relaxed">{step.description}</p>
                 </div>
               </div>
             ))}

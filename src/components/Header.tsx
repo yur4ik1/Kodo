@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import MagneticButton from "./MagneticButton";
+import { getLenis } from "./SmoothScroll";
 
 const navLinks = [
   { href: "#services", label: "Services" },
@@ -24,30 +25,36 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const html = document.documentElement;
-    const body = document.body;
+    const lenis = getLenis();
 
     if (menuOpen) {
       scrollYRef.current = window.scrollY;
-      html.style.overflow = "hidden";
-      body.style.overflow = "hidden";
-      body.style.touchAction = "none";
-      body.style.overscrollBehavior = "none";
+      if (lenis) lenis.stop();
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${scrollYRef.current}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.overflow = "hidden";
     } else {
-      html.style.overflow = "";
-      body.style.overflow = "";
-      body.style.touchAction = "";
-      body.style.overscrollBehavior = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.overflow = "";
       if (scrollYRef.current) {
         window.scrollTo(0, scrollYRef.current);
       }
+      if (lenis) lenis.start();
     }
 
     return () => {
-      html.style.overflow = "";
-      body.style.overflow = "";
-      body.style.touchAction = "";
-      body.style.overscrollBehavior = "";
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      document.body.style.overflow = "";
+      const l = getLenis();
+      if (l) l.start();
     };
   }, [menuOpen]);
 
@@ -116,7 +123,7 @@ export default function Header() {
       </div>
 
       <div
-        className={`fixed inset-0 top-16 bg-white z-40 flex flex-col items-center justify-center md:hidden transition-all duration-300 ${
+        className={`fixed inset-0 bg-white z-40 flex flex-col items-center justify-center md:hidden transition-all duration-300 ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

@@ -23,10 +23,7 @@ export default function Contact() {
           <p className="contact-el text-white/60 max-w-2xl mx-auto mb-6 text-pretty text-lg">
             If your website isn&apos;t bringing results - we should talk.
           </p>
-          <div className="contact-el inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/80 text-sm mb-10 border border-white/10">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            Not sure if your website works? Send it to us - we&apos;ll give honest feedback.
-          </div>
+       
           <div className="contact-el">
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <MagneticButton>

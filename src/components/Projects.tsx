@@ -110,7 +110,7 @@ export default function Projects() {
     const isReveal = showAll && index >= INITIAL_VISIBLE;
     const inner = (
       <>
-        <div className="rounded-2xl overflow-hidden bg-card border border-border aspect-[4/3] mb-4 group-hover:shadow-[0_20px_56px_-16px_rgba(0,0,0,0.12)] group-hover:border-foreground/10 transition-all duration-500 relative">
+        <div className="rounded-2xl overflow-hidden bg-white aspect-[4/3] mb-5 relative">
           <Image
             src={project.image}
             alt={project.title}
@@ -118,50 +118,53 @@ export default function Projects() {
             sizes="(max-width: 640px) 100vw, 50vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           {project.url && (
-            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:-translate-y-0.5 shadow-sm">
+            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm">
               <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
               </svg>
             </div>
           )}
         </div>
-        <div className="space-y-3">
-          <h3 className="text-lg font-semibold tracking-tight">{project.title}</h3>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex px-2.5 py-1 rounded-md bg-foreground/[0.06] text-foreground/70 text-xs font-medium border border-border/80"
-              >
-                {tag}
-              </span>
-            ))}
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-3">
+            <h3 className="text-lg font-bold tracking-tight">{project.title}</h3>
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex px-2.5 py-0.5 rounded-full bg-foreground/[0.06] text-foreground/50 text-[11px] font-medium"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
           <p className="text-sm text-muted leading-relaxed text-pretty">{project.description}</p>
-          <div className="space-y-1">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
             {project.highlights.map((item) => (
-              <p key={item} className="text-xs text-muted/90">
-                - {item}
-              </p>
+              <span key={item} className="text-xs text-foreground/40 flex items-center gap-1.5">
+                <span className="w-1 h-1 rounded-full bg-accent/60" />
+                {item}
+              </span>
             ))}
           </div>
         </div>
       </>
     );
 
-    const className = `project-card group block cursor-pointer ${isReveal ? "project-card--reveal" : ""}`;
+    const cls = `project-card group block cursor-pointer ${isReveal ? "project-card--reveal" : ""}`;
 
     if (project.url) {
       return (
-        <a key={project.title} href={project.url} target="_blank" rel="noopener noreferrer" className={className}>
+        <a key={project.title} href={project.url} target="_blank" rel="noopener noreferrer" className={cls}>
           {inner}
         </a>
       );
     }
     return (
-      <div key={project.title} className={`${className} cursor-default`}>
+      <div key={project.title} className={`${cls} cursor-default`}>
         {inner}
       </div>
     );
