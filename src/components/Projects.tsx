@@ -14,7 +14,7 @@ const portfolioProjects = [
     description:
       "Full migration from HubSpot to Next.js + Storyblok with scalable content architecture and interactive tools.",
     highlights: ["Built in phases", "Improved performance", "Scalable architecture"],
-    image: "/soax-v2.jpg",
+    image: "/portfolio/soax-v2.webp",
     url: "https://soax.com/",
   },
   {
@@ -23,7 +23,7 @@ const portfolioProjects = [
     description:
       "Conversion-focused landing page with bold visual direction, reusable sections, and a clean React component structure.",
     highlights: ["Fast launch", "Reusable sections", "Conversion-focused UX"],
-    image: "/portfolio/revol-v1.jpg",
+    image: "/portfolio/revol-v1.webp",
   },
   {
     title: "God of Prompt",
@@ -31,7 +31,7 @@ const portfolioProjects = [
     description:
       "Webflow build with structured CMS collections, scalable page templates, and custom interactions for product storytelling.",
     highlights: ["Built in weeks", "CMS-driven pages", "Optimized for growth"],
-    image: "/gop-1.png",
+    image: "/portfolio/gop-1.webp",
     url: "https://www.godofprompt.ai/",
   },
   {
@@ -40,7 +40,7 @@ const portfolioProjects = [
     description:
       "AI Chrome extension + React dashboard with authentication, billing flow, and modular architecture across multiple platforms.",
     highlights: ["Multi-platform logic", "Billing integration", "Long-term maintainable code"],
-    image: "/pcp-v1.png",
+    image: "/portfolio/pcp-v1.webp",
     url: "https://promptcopilot.io/",
   },
   {
@@ -49,7 +49,7 @@ const portfolioProjects = [
     description:
       "Product marketing website for a gamified HR platform, optimized for clear messaging, performance, and future scaling.",
     highlights: ["Clear positioning", "Responsive build", "Scalable components"],
-    image: "/portfolio/ninjable-v1.jpg",
+    image: "/portfolio/ninjable-v1.webp",
     url: "https://ninjable.io/",
   },
   {
@@ -58,7 +58,7 @@ const portfolioProjects = [
     description:
       "Creative agency website in Webflow with expressive visuals, playful motion, and an easy-to-manage content structure.",
     highlights: ["Custom interactions", "Strong visual identity", "Easy content editing"],
-    image: "/portfolio/tia-v1.jpg",
+    image: "/portfolio/tia-v1.webp",
     url: "https://tia.gr/",
   },
 ];
