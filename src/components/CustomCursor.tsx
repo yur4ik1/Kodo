@@ -8,6 +8,7 @@ export default function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.innerWidth < 768) return;
     const cursor = cursorRef.current;
     const dot = dotRef.current;
     if (!cursor || !dot) return;
