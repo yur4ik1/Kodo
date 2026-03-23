@@ -17,7 +17,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
 
     tl.to(counter, {
       value: 100,
-      duration: 2.2,
+      duration: 1,
       ease: "power2.inOut",
       onUpdate: () => {
         if (counterRef.current) {
@@ -47,7 +47,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       preloaderRef.current,
       {
         yPercent: -100,
-        duration: 0.8,
+        duration: 0.6,
         ease: "power4.inOut",
       },
       "-=0.1"

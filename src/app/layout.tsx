@@ -97,14 +97,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${jakarta.variable} ${bricolage.variable} antialiased`}>
-      <head>
+      <body className="overflow-x-hidden">
+        {children}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV9RPB7R6L"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
         />
         <Script
           id="gtag-init"
-          strategy="beforeInteractive"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -114,8 +115,7 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className="overflow-x-hidden">{children}</body>
+      </body>
     </html>
   );
 }

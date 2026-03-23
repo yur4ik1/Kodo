@@ -1,21 +1,21 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
-import Projects from "@/components/Projects";
-import ValueBlock from "@/components/ValueBlock";
-import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
-import Pricing from "@/components/Pricing";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
 import Preloader from "@/components/Preloader";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
 import ContactModal from "@/components/ContactModal";
+
+const Services = dynamic(() => import("@/components/Services"));
+const Projects = dynamic(() => import("@/components/Projects"));
+const ValueBlock = dynamic(() => import("@/components/ValueBlock"));
+const Process = dynamic(() => import("@/components/Process"));
+const FAQ = dynamic(() => import("@/components/FAQ"));
+const Contact = dynamic(() => import("@/components/Contact"));
+const Footer = dynamic(() => import("@/components/Footer"));
 
 export default function Home() {
   const [loading, setLoading] = useState(true);

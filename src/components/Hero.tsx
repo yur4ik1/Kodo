@@ -14,7 +14,7 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "power4.out" },
-        delay: 2.6,
+        delay: 1.4,
       });
 
       tl.from(".hero-badge", { y: 20, opacity: 0, duration: 0.6 })
