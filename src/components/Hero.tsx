@@ -46,10 +46,14 @@ export default function Hero() {
 
         <div className="mb-8">
           <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[0.96] text-balance">
-            <span className="inline-block overflow-hidden mr-[0.25em]">
-              <span className="hero-word inline-block">We build websites that drive</span>
+            <span className="inline-block overflow-hidden">
+              <span className="hero-word inline-block">We build websites that</span>
             </span>
-            <span className="relative inline-block mr-[0.25em]">
+            <br />
+            <span className="inline-block overflow-hidden mr-[0.2em]">
+              <span className="hero-word inline-block">drive</span>
+            </span>
+            <span className="relative inline-block">
               <span className="inline-block overflow-hidden">
                 <span className="hero-word inline-block text-accent">results.</span>
               </span>
