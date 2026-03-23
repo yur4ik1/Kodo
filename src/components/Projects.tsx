@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
@@ -110,14 +109,13 @@ export default function Projects() {
     const isReveal = showAll && index >= INITIAL_VISIBLE;
     const inner = (
       <>
-        <div className="rounded-2xl overflow-hidden bg-white aspect-[4/3] mb-5 relative">
-          <Image
+        <div className="rounded-2xl overflow-hidden bg-white mb-5 relative">
+          <img
             src={project.image}
             alt={project.title}
-            fill
-            sizes="(max-width: 640px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            loading="eager"
+            width={800}
+            height={600}
+            className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           {project.url && (
