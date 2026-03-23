@@ -18,8 +18,11 @@ const budgets = [
   "$10,000+",
 ];
 
+type ModalMode = "project" | "audit";
+
 export default function ContactModal() {
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<ModalMode>("project");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -27,9 +30,13 @@ export default function ContactModal() {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handler = () => setOpen(true);
-    window.addEventListener("openContactModal", handler);
-    return () => window.removeEventListener("openContactModal", handler);
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent<{ mode?: ModalMode }>).detail;
+      setMode(detail?.mode === "audit" ? "audit" : "project");
+      setOpen(true);
+    };
+    window.addEventListener("openContactModal", handler as EventListener);
+    return () => window.removeEventListener("openContactModal", handler as EventListener);
   }, []);
 
   useEffect(() => {
@@ -72,11 +79,15 @@ export default function ContactModal() {
 
     const fd = new FormData(e.currentTarget);
     const data = {
+      mode,
       name: fd.get("name") as string,
       email: fd.get("email") as string,
       projectType: fd.get("projectType") as string,
       budget: fd.get("budget") as string,
       brief: fd.get("brief") as string,
+      website: fd.get("website") as string,
+      goal: fd.get("goal") as string,
+      challenges: fd.get("challenges") as string,
     };
 
     try {
@@ -112,8 +123,14 @@ export default function ContactModal() {
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-0">
           <div>
-            <h3 className="text-lg font-bold tracking-tight">Start a project</h3>
-            <p className="text-xs text-muted mt-0.5">Fill out a quick brief — we&apos;ll reply within 24h</p>
+            <h3 className="text-lg font-bold tracking-tight">
+              {mode === "audit" ? "Get a free audit" : "Start a project"}
+            </h3>
+            <p className="text-xs text-muted mt-0.5">
+              {mode === "audit"
+                ? "Share your website details — we&apos;ll send honest feedback within 24h"
+                : "Fill out a quick brief — we&apos;ll reply within 24h"}
+            </p>
           </div>
           <button
             onClick={close}
@@ -155,35 +172,69 @@ export default function ContactModal() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className={labelCls}>Project type</label>
-                <select name="projectType" className={inputCls + " appearance-none cursor-pointer"}>
-                  {projectTypes.map((t) => (
-                    <option key={t} value={t}>{t}</option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className={labelCls}>Budget</label>
-                <select name="budget" className={inputCls + " appearance-none cursor-pointer"}>
-                  {budgets.map((b) => (
-                    <option key={b} value={b}>{b}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
+            {mode === "project" ? (
+              <>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className={labelCls}>Project type</label>
+                    <select name="projectType" className={inputCls + " appearance-none cursor-pointer"}>
+                      {projectTypes.map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelCls}>Budget</label>
+                    <select name="budget" className={inputCls + " appearance-none cursor-pointer"}>
+                      {budgets.map((b) => (
+                        <option key={b} value={b}>
+                          {b}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
 
-            <div>
-              <label className={labelCls}>Brief *</label>
-              <textarea
-                name="brief"
-                required
-                rows={3}
-                placeholder="Describe your project in a few sentences — goals, timeline, anything important…"
-                className={inputCls + " h-auto py-3 resize-none"}
-              />
-            </div>
+                <div>
+                  <label className={labelCls}>Brief *</label>
+                  <textarea
+                    name="brief"
+                    required
+                    rows={3}
+                    placeholder="Describe your project in a few sentences — goals, timeline, anything important…"
+                    className={inputCls + " h-auto py-3 resize-none"}
+                  />
+                </div>
+              </>
+            ) : (
+              <>
+                <div>
+                  <label className={labelCls}>Website URL *</label>
+                  <input name="website" type="url" required placeholder="https://yourwebsite.com" className={inputCls} />
+                </div>
+                <div>
+                  <label className={labelCls}>Main goal *</label>
+                  <input
+                    name="goal"
+                    required
+                    placeholder="More leads, better conversion, faster site..."
+                    className={inputCls}
+                  />
+                </div>
+                <div>
+                  <label className={labelCls}>What feels broken? *</label>
+                  <textarea
+                    name="challenges"
+                    required
+                    rows={3}
+                    placeholder="Tell us what doesn't work now and what you want to improve."
+                    className={inputCls + " h-auto py-3 resize-none"}
+                  />
+                </div>
+              </>
+            )}
 
             {error && <p className="text-xs text-red-500">{error}</p>}
 
@@ -201,7 +252,7 @@ export default function ContactModal() {
                   Sending…
                 </>
               ) : (
-                "Send brief"
+                mode === "audit" ? "Send for audit" : "Send brief"
               )}
             </button>
           </form>

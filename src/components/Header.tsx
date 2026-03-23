@@ -75,7 +75,7 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-2">
           <MagneticButton strength={0.25}>
             <button
-              onClick={() => window.dispatchEvent(new Event("openContactModal"))}
+              onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
               className="inline-flex items-center gap-1.5 h-9 px-5 text-sm font-medium rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
             >
               Start a project
@@ -118,7 +118,7 @@ export default function Header() {
             </a>
           ))}
           <button
-            onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event("openContactModal")); }}
+            onClick={() => { setMenuOpen(false); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
             className="mt-6 inline-flex h-12 items-center justify-center px-8 rounded-full bg-foreground text-white text-base font-semibold hover:opacity-90 transition-opacity cursor-pointer"
           >
             Start a project

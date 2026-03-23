@@ -18,24 +18,37 @@ export default function Contact() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="contact-box bg-foreground px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem]">
           <h2 className="contact-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
-            Ready to build something?
+            Let&apos;s build something that actually works
           </h2>
-          <p className="contact-el text-white/60 max-w-lg mx-auto mb-10 text-pretty text-lg">
-            Tell us about your project — we&apos;ll get back within 24 hours.
-            No calls required, no fluff. Just your project and a team that ships.
+          <p className="contact-el text-white/60 max-w-2xl mx-auto mb-6 text-pretty text-lg">
+            If your website isn&apos;t bringing results - we should talk.
           </p>
+          <div className="contact-el inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/80 text-sm mb-10 border border-white/10">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+            Not sure if your website works? Send it to us - we&apos;ll give honest feedback.
+          </div>
           <div className="contact-el">
-            <MagneticButton>
-              <button
-                onClick={() => window.dispatchEvent(new Event("openContactModal"))}
-                className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
-              >
-                Start a project
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-                </svg>
-              </button>
-            </MagneticButton>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <MagneticButton>
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } }))}
+                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
+                >
+                  Get a free audit
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+                  </svg>
+                </button>
+              </MagneticButton>
+              <MagneticButton>
+                <button
+                  onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
+                  className="inline-flex items-center h-12 px-8 text-base font-semibold rounded-full border border-white/30 text-white hover:bg-white/10 transition-all active:scale-[0.97] cursor-pointer"
+                >
+                  Start your project
+                </button>
+              </MagneticButton>
+            </div>
           </div>
           <div className="contact-el flex items-center justify-center gap-3 mt-8">
             <MagneticButton strength={0.3}>

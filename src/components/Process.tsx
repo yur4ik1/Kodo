@@ -6,11 +6,11 @@ import { useReveal } from "@/hooks/useReveal";
 import MagneticButton from "./MagneticButton";
 
 const steps = [
-  { number: "01", title: "Brief", description: "You fill a short form describing your project, goals and timeline. We review everything and come back with questions or a proposal within 24 hours." },
-  { number: "02", title: "Proposal & kickoff", description: "You get a clear scope, price and timeline. 50% upfront to start. No vague estimates — you know exactly what you're getting." },
-  { number: "03", title: "Development", description: "We build with regular async updates via Loom or Notion. You see progress daily without scheduling a single call." },
-  { number: "04", title: "Review & revisions", description: "Two rounds of revisions included. We iterate until every detail is right — not just \"good enough.\"" },
-  { number: "05", title: "Handoff & launch", description: "Clean handoff with full documentation. Your team can manage the site independently from day one." },
+  { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
+  { number: "02", title: "Clear plan", description: "You get a simple, structured solution - no overengineering." },
+  { number: "03", title: "Build", description: "We develop fast, with focus on performance." },
+  { number: "04", title: "Launch", description: "Your website goes live - ready to bring results." },
+  { number: "05", title: "Support", description: "We stay with you if needed." },
 ];
 
 export default function Process() {
@@ -28,14 +28,14 @@ export default function Process() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="process-label text-sm font-semibold text-accent uppercase tracking-wider mb-3">Process</p>
             <h2 className="process-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-5 text-balance">
-              Simple, async-friendly process
+              Simple. Fast. No bullshit.
             </h2>
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
-              No unnecessary meetings. We keep things clear and moving — you always know what&apos;s happening.
+              Clear steps, fast execution, and zero unnecessary complexity.
             </p>
             <div className="process-desc">
               <MagneticButton>
-                <button onClick={() => window.dispatchEvent(new Event("openContactModal"))} className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
+                <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))} className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />

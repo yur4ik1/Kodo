@@ -19,20 +19,13 @@ export default function Hero() {
 
       tl.from(".hero-badge", { y: 20, opacity: 0, duration: 0.6 })
         .from(".hero-word", { y: 120, opacity: 0, duration: 1.2, stagger: 0.06 }, "-=0.3")
-        .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.4")
+        .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.5")
         .from(".hero-sub", { y: 30, opacity: 0, filter: "blur(8px)", duration: 0.8 }, "-=0.6")
         .from(".hero-buttons", { y: 20, opacity: 0, filter: "blur(4px)", duration: 0.6 }, "-=0.4")
         .from(".hero-note", { y: 15, opacity: 0, filter: "blur(4px)", duration: 0.5 }, "-=0.2");
     }, sectionRef);
     return () => ctx.revert();
   }, []);
-
-  const words = [
-    { text: "We", highlight: false },
-    { text: "build", highlight: false },
-    { text: "websites.", highlight: false },
-    { text: "Fast.", highlight: true },
-  ];
 
   return (
     <section
@@ -52,62 +45,57 @@ export default function Hero() {
         </div>
 
         <div className="mb-8">
-          <h1 className="text-[2rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[0.95] whitespace-nowrap">
-            {words.map((word, i) =>
-              word.highlight ? (
-                <span key={i} className="relative inline-block mr-[0.25em]">
-                  <span className="inline-block overflow-hidden">
-                    <span className="hero-word inline-block text-accent">{word.text}</span>
-                  </span>
-                  <svg
-                    className="hero-underline absolute left-[-4%] w-[108%] pointer-events-none"
-                    style={{ bottom: '0.02em', height: '0.15em' }}
-                    viewBox="0 0 200 12"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M2 8.5C20 3.5 45 2 70 5.5C95 9 120 4 145 6.5C165 8.5 185 4 198 6"
-                      stroke="currentColor"
-                      className="text-accent"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                      strokeDasharray="300"
-                      strokeDashoffset="300"
-                    />
-                  </svg>
-                </span>
-              ) : (
-                <span key={i} className="inline-block overflow-hidden mr-[0.25em]">
-                  <span className="hero-word inline-block">{word.text}</span>
-                </span>
-              )
-            )}
+          <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[0.96] text-balance">
+            <span className="inline-block overflow-hidden mr-[0.25em]">
+              <span className="hero-word inline-block">We build websites that drive</span>
+            </span>
+            <span className="relative inline-block mr-[0.25em]">
+              <span className="inline-block overflow-hidden">
+                <span className="hero-word inline-block text-accent">results.</span>
+              </span>
+              <svg
+                className="hero-underline absolute left-[-4%] w-[108%] pointer-events-none"
+                style={{ bottom: "0.02em", height: "0.15em" }}
+                viewBox="0 0 200 12"
+                fill="none"
+                preserveAspectRatio="none"
+              >
+                <path
+                  d="M2 8.5C20 3.5 45 2 70 5.5C95 9 120 4 145 6.5C165 8.5 185 4 198 6"
+                  stroke="currentColor"
+                  className="text-accent"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeDasharray="300"
+                  strokeDashoffset="300"
+                />
+              </svg>
+            </span>
           </h1>
         </div>
 
         <p className="hero-sub text-lg md:text-xl text-muted max-w-xl mx-auto mb-12 text-pretty leading-relaxed">
-          We build high-performing Webflow & React websites from your Figma designs — on time, every time.
+          Fast, scalable Webflow &amp; React solutions - built for growth, not just looks.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
           <MagneticButton>
-            <button onClick={() => window.dispatchEvent(new Event("openContactModal"))} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
-              Start a project
+            <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } }))} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
+              Get a free audit
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
               </svg>
             </button>
           </MagneticButton>
           <MagneticButton>
-            <a href="#work" className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full border border-border hover:bg-card transition-all">
-              See our work
-            </a>
+            <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))} className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full border border-border hover:bg-card transition-all cursor-pointer">
+              Start a project
+            </button>
           </MagneticButton>
         </div>
 
         <p className="hero-note text-sm text-muted">
-          No calls needed &middot; Async-friendly &middot; Reply within 24h
+          We help startups and businesses launch faster, convert better, and scale without tech headaches.
         </p>
       </div>
     </section>

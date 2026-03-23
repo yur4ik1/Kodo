@@ -6,32 +6,20 @@ import { useReveal } from "@/hooks/useReveal";
 
 const faqs = [
   {
-    q: "How much does it cost?",
-    a: "Every project is different, so we don't have fixed prices. After you describe your project, we'll send you a clear quote within 24 hours — exact scope, timeline, and price. No hidden fees, no surprises.",
+    q: "How fast can you build a website?",
+    a: "Most projects are delivered in 2-4 weeks.",
   },
   {
-    q: "Do I need to provide a Figma design?",
-    a: "For Webflow projects, yes — we build from your existing Figma files. If you don't have one, we can recommend designers we regularly work with.",
+    q: "Do I need a design?",
+    a: "Not necessarily. We can work with your design or create a simple, effective layout.",
   },
   {
-    q: "How do we communicate during the project?",
-    a: "Fully async — Notion updates and Loom videos. No calls required unless you prefer them. You'll always know what's happening.",
+    q: "How do I know what I need - Webflow or React?",
+    a: "We help you choose the right solution based on your goals. No unnecessary complexity.",
   },
   {
-    q: "What if I need changes after launch?",
-    a: "Minor fixes within 14 days are free. For bigger changes or ongoing work, the monthly retainer plan is the best option.",
-  },
-  {
-    q: "How do I pay?",
-    a: "50% upfront, 50% on delivery. We accept bank transfers and Wise. Retainer plans are billed monthly.",
-  },
-  {
-    q: "How long does a Webflow site take?",
-    a: "Landing page: 7–10 days. Multi-page site: 2–3 weeks. React app: 3–5 weeks depending on scope.",
-  },
-  {
-    q: "Can you work with my existing Webflow site?",
-    a: "Yes, we can jump into any existing project for updates, improvements, or a complete rebuild.",
+    q: "Can you improve my existing site?",
+    a: "Yes - we often optimize and rebuild underperforming websites.",
   },
 ];
 

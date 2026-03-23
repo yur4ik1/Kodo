@@ -5,10 +5,17 @@ const CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? "";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, projectType, budget, brief } = await req.json();
+    const { mode = "project", name, email, projectType, budget, brief, website, goal, challenges } =
+      await req.json();
 
-    if (!name || !email || !brief) {
+    if (!name || !email) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    }
+    if (mode === "project" && !brief) {
+      return NextResponse.json({ error: "Missing project brief" }, { status: 400 });
+    }
+    if (mode === "audit" && (!website || !goal || !challenges)) {
+      return NextResponse.json({ error: "Missing audit fields" }, { status: 400 });
     }
 
     if (!BOT_TOKEN || !CHAT_ID) {
@@ -16,17 +23,30 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Server misconfigured" }, { status: 500 });
     }
 
-    const text = [
-      `🔔 *New project request*`,
-      ``,
-      `*Name:* ${esc(name)}`,
-      `*Email:* ${esc(email)}`,
-      `*Type:* ${esc(projectType)}`,
-      `*Budget:* ${esc(budget)}`,
-      ``,
-      `*Brief:*`,
-      esc(brief),
-    ].join("\n");
+    const text =
+      mode === "audit"
+        ? [
+            `🔎 *New free audit request*`,
+            ``,
+            `*Name:* ${esc(name)}`,
+            `*Email:* ${esc(email)}`,
+            `*Website:* ${esc(website)}`,
+            `*Goal:* ${esc(goal)}`,
+            ``,
+            `*Challenges:*`,
+            esc(challenges),
+          ].join("\n")
+        : [
+            `🔔 *New project request*`,
+            ``,
+            `*Name:* ${esc(name)}`,
+            `*Email:* ${esc(email)}`,
+            `*Type:* ${esc(projectType || "Not specified")}`,
+            `*Budget:* ${esc(budget || "Not specified")}`,
+            ``,
+            `*Brief:*`,
+            esc(brief),
+          ].join("\n");
 
     const tgRes = await fetch(
       `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,

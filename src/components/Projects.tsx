@@ -8,12 +8,59 @@ import { useReveal } from "@/hooks/useReveal";
 const INITIAL_VISIBLE = 4;
 
 const portfolioProjects = [
-  { title: "SOAX", tags: ["Next.js", "Storyblok"], image: "/soax-v2.jpg", url: "https://soax.com/" },
-  { title: "Revol", tags: ["Next.js", "React"], image: "/portfolio/revol-v1.jpg" },
-  { title: "God of Prompt", tags: ["Webflow", "CMS"], image: "/gop-1.png", url: "https://www.godofprompt.ai/" },
-  { title: "Prompt Copilot", tags: ["React", "Chrome extension"], image: "/pcp-v1.png", url: "https://promptcopilot.io/" },
-  { title: "Ninjable", tags: ["Next.js", "React"], image: "/portfolio/ninjable-v1.jpg", url: "https://ninjable.io/" },
-  { title: "TIA", tags: ["Webflow"], image: "/portfolio/tia-v1.jpg", url: "https://tia.gr/" },
+  {
+    title: "SOAX",
+    tags: ["Next.js", "Storyblok"],
+    description:
+      "Full migration from HubSpot to Next.js + Storyblok with scalable content architecture and interactive tools.",
+    highlights: ["Built in phases", "Improved performance", "Scalable architecture"],
+    image: "/soax-v2.jpg",
+    url: "https://soax.com/",
+  },
+  {
+    title: "Revol",
+    tags: ["Next.js", "React"],
+    description:
+      "Conversion-focused landing page with bold visual direction, reusable sections, and a clean React component structure.",
+    highlights: ["Fast launch", "Reusable sections", "Conversion-focused UX"],
+    image: "/portfolio/revol-v1.jpg",
+  },
+  {
+    title: "God of Prompt",
+    tags: ["Webflow", "CMS"],
+    description:
+      "Webflow build with structured CMS collections, scalable page templates, and custom interactions for product storytelling.",
+    highlights: ["Built in weeks", "CMS-driven pages", "Optimized for growth"],
+    image: "/gop-1.png",
+    url: "https://www.godofprompt.ai/",
+  },
+  {
+    title: "Prompt Copilot",
+    tags: ["React", "Chrome extension"],
+    description:
+      "AI Chrome extension + React dashboard with authentication, billing flow, and modular architecture across multiple platforms.",
+    highlights: ["Multi-platform logic", "Billing integration", "Long-term maintainable code"],
+    image: "/pcp-v1.png",
+    url: "https://promptcopilot.io/",
+  },
+  {
+    title: "Ninjable",
+    tags: ["Next.js", "React"],
+    description:
+      "Product marketing website for a gamified HR platform, optimized for clear messaging, performance, and future scaling.",
+    highlights: ["Clear positioning", "Responsive build", "Scalable components"],
+    image: "/portfolio/ninjable-v1.jpg",
+    url: "https://ninjable.io/",
+  },
+  {
+    title: "TIA",
+    tags: ["Webflow"],
+    description:
+      "Creative agency website in Webflow with expressive visuals, playful motion, and an easy-to-manage content structure.",
+    highlights: ["Custom interactions", "Strong visual identity", "Easy content editing"],
+    image: "/portfolio/tia-v1.jpg",
+    url: "https://tia.gr/",
+  },
 ];
 
 export default function Projects() {
@@ -92,6 +139,14 @@ export default function Projects() {
               </span>
             ))}
           </div>
+          <p className="text-sm text-muted leading-relaxed text-pretty">{project.description}</p>
+          <div className="space-y-1">
+            {project.highlights.map((item) => (
+              <p key={item} className="text-xs text-muted/90">
+                - {item}
+              </p>
+            ))}
+          </div>
         </div>
       </>
     );
@@ -125,7 +180,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <div ref={gridRef} className="grid sm:grid-cols-2 gap-5 md:gap-6">
+        <div ref={gridRef} className="grid sm:grid-cols-2 gap-x-5 gap-y-10 md:gap-x-6 md:gap-y-12">
           {visibleProjects.map((project, index) => cardContent(project, index))}
         </div>
 

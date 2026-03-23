@@ -105,7 +105,7 @@ export default function Pricing() {
 
               <MagneticButton strength={0.2}>
                 <button
-                  onClick={() => window.dispatchEvent(new Event("openContactModal"))}
+                  onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
                   className={`flex items-center justify-center gap-2 w-full h-11 rounded-full text-sm font-semibold transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer ${
                     plan.featured
                       ? "bg-white text-foreground"
