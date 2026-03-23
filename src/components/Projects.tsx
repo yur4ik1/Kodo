@@ -25,24 +25,24 @@ const portfolioProjects = [
     highlights: ["Fast launch", "Reusable sections", "Conversion-focused UX"],
     image: "/portfolio/revol-v1.jpg",
   },
-  // {
-  //   title: "God of Prompt",
-  //   tags: ["Webflow", "CMS"],
-  //   description:
-  //     "Webflow build with structured CMS collections, scalable page templates, and custom interactions for product storytelling.",
-  //   highlights: ["Built in weeks", "CMS-driven pages", "Optimized for growth"],
-  //   image: "/gop-1.png",
-  //   url: "https://www.godofprompt.ai/",
-  // },
-  // {
-  //   title: "Prompt Copilot",
-  //   tags: ["React", "Chrome extension"],
-  //   description:
-  //     "AI Chrome extension + React dashboard with authentication, billing flow, and modular architecture across multiple platforms.",
-  //   highlights: ["Multi-platform logic", "Billing integration", "Long-term maintainable code"],
-  //   image: "/pcp-v1.png",
-  //   url: "https://promptcopilot.io/",
-  // },
+  {
+    title: "God of Prompt",
+    tags: ["Webflow", "CMS"],
+    description:
+      "Webflow build with structured CMS collections, scalable page templates, and custom interactions for product storytelling.",
+    highlights: ["Built in weeks", "CMS-driven pages", "Optimized for growth"],
+    image: "/gop-1.png",
+    url: "https://www.godofprompt.ai/",
+  },
+  {
+    title: "Prompt Copilot",
+    tags: ["React", "Chrome extension"],
+    description:
+      "AI Chrome extension + React dashboard with authentication, billing flow, and modular architecture across multiple platforms.",
+    highlights: ["Multi-platform logic", "Billing integration", "Long-term maintainable code"],
+    image: "/pcp-v1.png",
+    url: "https://promptcopilot.io/",
+  },
   {
     title: "Ninjable",
     tags: ["Next.js", "React"],
