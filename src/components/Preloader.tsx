@@ -60,7 +60,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center"
     >
       <div className="flex flex-col items-center gap-8">
-        <img src="/logo.svg" alt="Kodo" className="preloader-text h-8 md:h-10" />
+        <img src="/logo.svg" alt="Kodo" className="preloader-text h-8 md:h-10" fetchPriority="high" />
 
         <div className="w-48 md:w-64 flex flex-col items-center gap-4">
           <div className="w-full h-[2px] bg-foreground/10 rounded-full overflow-hidden">
