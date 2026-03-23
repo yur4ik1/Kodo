@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 import MagneticButton from "./MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 export default function Contact() {
   const onReveal = useCallback((el: HTMLElement) => {
@@ -28,7 +29,7 @@ export default function Contact() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <MagneticButton>
                 <button
-                  onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } }))}
+                  onClick={() => { trackEvent("click_get_audit", { section: "contact" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } })); }}
                   className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Get a free audit
@@ -39,7 +40,7 @@ export default function Contact() {
               </MagneticButton>
               <MagneticButton>
                 <button
-                  onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
+                  onClick={() => { trackEvent("click_start_project", { section: "contact" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
                   className="inline-flex items-center h-12 px-8 text-base font-semibold rounded-full border border-white/30 text-white hover:bg-white/10 transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Start your project

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 
@@ -190,7 +191,7 @@ export default function Projects() {
           <div className="flex justify-center mt-12">
             <button
               type="button"
-              onClick={() => setShowAll(true)}
+              onClick={() => { trackEvent("click_show_more_work"); setShowAll(true); }}
               className="inline-flex items-center gap-2 h-12 px-8 rounded-full border-2 border-foreground/15 bg-card text-sm font-semibold text-foreground hover:border-accent hover:text-accent hover:bg-accent/5 transition-all duration-300 active:scale-[0.98]"
             >
               Show more work

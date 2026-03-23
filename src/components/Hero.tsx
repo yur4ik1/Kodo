@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import dynamic from "next/dynamic";
 import MagneticButton from "./MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 const FluidCanvas = dynamic(() => import("./FluidCanvas"), { ssr: false });
 
@@ -84,7 +85,7 @@ export default function Hero() {
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
           <MagneticButton>
-            <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } }))} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
+            <button onClick={() => { trackEvent("click_get_audit", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } })); }} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
               Get a free audit
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
@@ -92,7 +93,7 @@ export default function Hero() {
             </button>
           </MagneticButton>
           <MagneticButton>
-            <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))} className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full border border-border hover:bg-card transition-all cursor-pointer">
+            <button onClick={() => { trackEvent("click_start_project", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }} className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full border border-border hover:bg-card transition-all cursor-pointer">
               Start a project
             </button>
           </MagneticButton>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { trackEvent } from "@/lib/analytics";
 
 const projectTypes = [
   "Webflow site",
@@ -97,6 +98,7 @@ export default function ContactModal() {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Failed to send");
+      trackEvent("form_submit", { mode, section: "contact_modal" });
       setSent(true);
     } catch {
       setError("Something went wrong. Try emailing us directly.");

@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 import MagneticButton from "./MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 const steps = [
   { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
@@ -35,7 +36,7 @@ export default function Process() {
             </p>
             <div className="process-desc">
               <MagneticButton>
-                <button onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))} className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer">
+                <button onClick={() => { trackEvent("click_start_project", { section: "process" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }} className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer">
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
