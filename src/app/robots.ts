@@ -9,7 +9,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: "https://kodo.build/sitemap.xml",
-    host: "https://kodo.build",
   };
 }
-

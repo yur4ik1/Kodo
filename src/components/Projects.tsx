@@ -79,8 +79,8 @@ export default function Projects() {
     );
     gsap.fromTo(
       el.querySelectorAll(".project-card"),
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power3.out", delay: 0.15 }
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: "power3.out", delay: 0.15 }
     );
   }, []);
 
@@ -120,7 +120,7 @@ export default function Projects() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           {project.url && (
-            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-sm">
+            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
               <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
               </svg>
@@ -128,7 +128,7 @@ export default function Projects() {
           )}
         </div>
         <div className="space-y-2.5">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 flex-wrap">
             <h3 className="text-lg font-bold tracking-tight">{project.title}</h3>
             <div className="flex flex-wrap gap-1.5">
               {project.tags.map((tag) => (
@@ -174,7 +174,10 @@ export default function Projects() {
     <section ref={ref} id="work" className="py-24 md:py-32 bg-surface">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-14 max-w-2xl">
-          <p className="projects-label text-sm font-semibold text-accent uppercase tracking-wider mb-3">Selected work</p>
+          <p className="projects-label inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
+            <span className="w-5 h-px bg-accent" />
+            Selected work
+          </p>
           <h2 className="projects-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-4 text-balance">
             Projects we&apos;re proud of
           </h2>

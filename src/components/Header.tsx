@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 const navLinks = [
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
-
+  { href: "#process", label: "Process" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -73,23 +73,24 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-white/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
+          ? "bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16 md:h-[72px]">
-        <Link href="/" className="select-none">
+        <Link href="/" className="select-none" aria-label="Kodo — Home">
           <Image src="/logo.svg" alt="Kodo" width={100} height={32} priority />
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200"
+              className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
             >
               {link.label}
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
             </a>
           ))}
         </nav>

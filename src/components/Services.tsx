@@ -29,7 +29,6 @@ const services = [
     description: "Launch your marketing site in weeks — not months.",
     tags: ["Fast and responsive", "Easy to manage", "Built for conversions"],
     icon: <WebflowIcon />,
-    accent: "from-blue-500/20 to-indigo-500/10",
     iconBg: "bg-gradient-to-br from-blue-500 to-indigo-600",
   },
   {
@@ -38,7 +37,6 @@ const services = [
     description: "When your product needs more than a simple website.",
     tags: ["Scalable architecture", "Integrations & logic", "Built for long-term growth"],
     icon: <ReactIcon />,
-    accent: "from-cyan-400/20 to-sky-500/10",
     iconBg: "bg-gradient-to-br from-cyan-400 to-sky-600",
   },
   {
@@ -47,15 +45,22 @@ const services = [
     description: "We keep your product running — so you don't worry about it.",
     tags: ["Updates & improvements", "Performance optimization", "Long-term support"],
     icon: <SupportIcon />,
-    accent: "from-violet-500/20 to-purple-500/10",
     iconBg: "bg-gradient-to-br from-violet-500 to-purple-600",
   },
 ];
 
 export default function Services() {
   const onReveal = useCallback((el: HTMLElement) => {
-    gsap.fromTo(el.querySelectorAll(".service-label, .service-heading"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" });
-    gsap.fromTo(el.querySelectorAll(".service-card"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12, ease: "power3.out", delay: 0.15 });
+    gsap.fromTo(
+      el.querySelectorAll(".service-label, .service-heading"),
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
+    );
+    gsap.fromTo(
+      el.querySelectorAll(".service-card"),
+      { y: 50, opacity: 0, rotateX: 8 },
+      { y: 0, opacity: 1, rotateX: 0, duration: 0.8, stagger: 0.15, ease: "power3.out", delay: 0.15 }
+    );
   }, []);
 
   const ref = useReveal(onReveal, 0.08);
@@ -64,17 +69,20 @@ export default function Services() {
     <section ref={ref} id="services" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 max-w-2xl">
-          <p className="service-label text-sm font-semibold text-accent uppercase tracking-wider mb-3">What we do</p>
+          <p className="service-label inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
+            <span className="w-5 h-px bg-accent" />
+            What we do
+          </p>
           <h2 className="service-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-4 text-balance">
             Built for launch, built for scale
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ perspective: "1200px" }}>
           {services.map((s) => (
             <div
               key={s.title}
-              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-400 cursor-default"
+              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default"
             >
               <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
                 {s.icon}
