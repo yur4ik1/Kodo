@@ -15,12 +15,35 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Kodo - We build websites. fast.",
-  description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
-  keywords: ["Webflow development", "React development", "web design agency", "SaaS website development", "Next.js development", "frontend development", "website builder"],
+  metadataBase: new URL("https://kodo.build"),
+  title: {
+    default: "Kodo - Webflow & React Development Agency",
+    template: "%s | Kodo",
+  },
+  description:
+    "Kodo builds high-performing Webflow and React websites focused on speed, conversion, and scalable growth.",
+  keywords: [
+    "Webflow development agency",
+    "React development agency",
+    "Next.js development",
+    "website performance optimization",
+    "conversion-focused websites",
+    "SaaS website development",
+    "startup web development",
+  ],
   authors: [{ name: "Kodo Agency" }],
   creator: "Kodo Agency",
   publisher: "Kodo Agency",
+  category: "technology",
+  applicationName: "Kodo",
+  alternates: {
+    canonical: "/",
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   robots: {
     index: true,
     follow: true,
@@ -35,25 +58,27 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://kodo.build",
+    url: "/",
     siteName: "Kodo Agency",
-    title: "Kodo — We build websites. fast.",
-    description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
+    title: "Kodo - Webflow & React Development Agency",
+    description:
+      "Fast, scalable Webflow and React solutions built for performance, conversion, and long-term growth.",
     images: [
       {
-        url: "/logo.svg",
+        url: "/kodo-gradient-bg.png",
         width: 1200,
         height: 630,
-        alt: "Kodo Agency - Webflow & React Development",
+        alt: "Kodo Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo — We build websites. fast.",
-    description: "We build high-performing Webflow & React websites from your Figma designs — on time, every time.",
+    title: "Kodo - Webflow & React Development Agency",
+    description:
+      "Fast, scalable Webflow and React solutions built for performance and growth.",
     creator: "@kodoagency",
-    images: ["/logo.svg"],
+    images: ["/kodo-gradient-bg.png"],
   },
   verification: {
     google: "FctRn1nrWUS_VLX88ZpcqVTCcqDWi_kzfh3fC0qhIkI",
