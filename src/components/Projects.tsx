@@ -16,6 +16,7 @@ const portfolioProjects = [
     highlights: ["Built in phases", "Improved performance", "Scalable architecture"],
     image: "/portfolio/soax-v2.webp",
     url: "https://soax.com/",
+    badge: "3x faster after migration",
   },
   {
     title: "Revol",
@@ -119,6 +120,11 @@ export default function Projects() {
             className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          {project.badge && (
+            <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-accent text-white text-xs font-bold">
+              {project.badge}
+            </span>
+          )}
           {project.url && (
             <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
               <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -150,6 +156,14 @@ export default function Projects() {
               </span>
             ))}
           </div>
+          {project.url && (
+            <span className="inline-flex items-center gap-1 text-sm font-medium text-accent pt-1 group-hover:gap-2 transition-all">
+              View live site
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+              </svg>
+            </span>
+          )}
         </div>
       </>
     );

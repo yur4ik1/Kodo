@@ -6,20 +6,28 @@ import { useReveal } from "@/hooks/useReveal";
 
 const faqs = [
   {
-    q: "How fast can you build a website?",
-    a: "Most projects are delivered in 2-4 weeks.",
+    q: "Do I need a Figma design to start?",
+    a: "Not necessarily. If you have a Figma file ready, we'll build from it. If not, we offer full design + development packages.",
   },
   {
-    q: "Do I need a design?",
-    a: "Not necessarily. We can work with your design or create a simple, effective layout.",
+    q: "How much does a website cost?",
+    a: "A landing page starts at $800, a multi-page site from $2,000, React apps from $4,000. We send a clear quote within 24 hours after you describe your project.",
   },
   {
-    q: "How do I know what I need - Webflow or React?",
-    a: "We help you choose the right solution based on your goals. No unnecessary complexity.",
+    q: "How long does it take?",
+    a: "Landing page: 7–10 days. Multi-page site: 2–3 weeks. React app: 3–5 weeks. We always agree on a deadline upfront.",
   },
   {
-    q: "Can you improve my existing site?",
-    a: "Yes - we often optimize and rebuild underperforming websites.",
+    q: "What if I need design too?",
+    a: "We work with a designer and offer full-service packages — from idea to launched product.",
+  },
+  {
+    q: "Do you offer ongoing support?",
+    a: "Yes. We have monthly retainer plans for updates, improvements, and new features.",
+  },
+  {
+    q: "How do we communicate during the project?",
+    a: "Via Notion and Loom updates. You always know what's happening without scheduling calls.",
   },
 ];
 

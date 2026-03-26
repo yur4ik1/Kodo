@@ -48,15 +48,12 @@ export default function Hero() {
         <div className="mb-8">
           <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[0.96] text-balance">
             <span className="inline-block overflow-hidden">
-              <span className="hero-word inline-block">We build websites that</span>
+              <span className="hero-word inline-block">We build websites.</span>
             </span>
             <br />
-            <span className="inline-block overflow-hidden mr-[0.2em]">
-              <span className="hero-word inline-block">drive</span>
-            </span>
             <span className="relative inline-block">
               <span className="inline-block overflow-hidden">
-                <span className="hero-word inline-block text-accent">results.</span>
+                <span className="hero-word inline-block text-accent">Fast.</span>
               </span>
               <svg
                 className="hero-underline absolute left-[-4%] w-[108%] pointer-events-none"
@@ -79,23 +76,23 @@ export default function Hero() {
           </h1>
         </div>
 
-        <p className="hero-sub text-lg md:text-xl text-muted max-w-xl mx-auto mb-12 text-pretty leading-relaxed">
-          Fast, scalable Webflow &amp; React solutions - built for growth, not just looks.
+        <p className="hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
+          From Figma to launch — Webflow sites in 7–14 days, React apps in 3–5 weeks.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
           <MagneticButton>
-            <button onClick={() => { trackEvent("click_get_audit", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } })); }} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
-              Get a free audit
+            <button onClick={() => { trackEvent("click_start_project", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
+              Start a project
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
               </svg>
             </button>
           </MagneticButton>
           <MagneticButton>
-            <button onClick={() => { trackEvent("click_start_project", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }} className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full border border-border hover:bg-card transition-all cursor-pointer">
-              Start a project
-            </button>
+            <a href="#work" className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full border border-border hover:bg-card transition-all cursor-pointer">
+              See our work
+            </a>
           </MagneticButton>
         </div>
 

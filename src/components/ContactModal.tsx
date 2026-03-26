@@ -5,18 +5,28 @@ import gsap from "gsap";
 import { trackEvent } from "@/lib/analytics";
 
 const projectTypes = [
-  "Webflow site",
-  "React web app",
-  "Maintenance / Retainer",
-  "Other",
+  "Landing page",
+  "Multi-page site",
+  "React app",
+  "Design + Development",
+  "Not sure yet",
 ];
 
 const budgets = [
   "< $1,000",
   "$1,000 – $3,000",
-  "$3,000 – $5,000",
-  "$5,000 – $10,000",
-  "$10,000+",
+  "$3,000 – $8,000",
+  "$8,000+",
+];
+
+const figmaOptions = ["Yes", "No", "In progress"];
+
+const siteProblems = [
+  "Slow loading",
+  "Low conversions",
+  "Outdated design",
+  "Not mobile friendly",
+  "Other",
 ];
 
 type ModalMode = "project" | "audit";
@@ -79,17 +89,8 @@ export default function ContactModal() {
     setError("");
 
     const fd = new FormData(e.currentTarget);
-    const data = {
-      mode,
-      name: fd.get("name") as string,
-      email: fd.get("email") as string,
-      projectType: fd.get("projectType") as string,
-      budget: fd.get("budget") as string,
-      brief: fd.get("brief") as string,
-      website: fd.get("website") as string,
-      goal: fd.get("goal") as string,
-      challenges: fd.get("challenges") as string,
-    };
+    const data: Record<string, string> = { mode };
+    fd.forEach((value, key) => { data[key] = value as string; });
 
     try {
       const res = await fetch("/api/contact", {
@@ -121,7 +122,7 @@ export default function ContactModal() {
     >
       <div
         ref={panelRef}
-        className="relative w-full max-w-lg bg-card rounded-2xl shadow-2xl border border-border overflow-hidden"
+        className="relative w-full max-w-lg bg-card rounded-2xl shadow-2xl border border-border overflow-hidden max-h-[90vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between px-6 pt-6 pb-0">
           <div>
@@ -130,8 +131,8 @@ export default function ContactModal() {
             </h3>
             <p className="text-xs text-muted mt-0.5">
               {mode === "audit"
-                ? "Share your website details — we&apos;ll send honest feedback within 24h"
-                : "Fill out a quick brief — we&apos;ll reply within 24h"}
+                ? "Share your website details \u2014 we\u2019ll send honest feedback within 24h"
+                : "Fill out a quick brief \u2014 we\u2019ll reply within 24h"}
             </p>
           </div>
           <button
@@ -181,9 +182,7 @@ export default function ContactModal() {
                     <label className={labelCls}>Project type</label>
                     <select name="projectType" className={inputCls + " appearance-none cursor-pointer"}>
                       {projectTypes.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
-                        </option>
+                        <option key={t} value={t}>{t}</option>
                       ))}
                     </select>
                   </div>
@@ -191,12 +190,19 @@ export default function ContactModal() {
                     <label className={labelCls}>Budget</label>
                     <select name="budget" className={inputCls + " appearance-none cursor-pointer"}>
                       {budgets.map((b) => (
-                        <option key={b} value={b}>
-                          {b}
-                        </option>
+                        <option key={b} value={b}>{b}</option>
                       ))}
                     </select>
                   </div>
+                </div>
+
+                <div>
+                  <label className={labelCls}>Do you have a Figma design?</label>
+                  <select name="figma" className={inputCls + " appearance-none cursor-pointer"}>
+                    {figmaOptions.map((o) => (
+                      <option key={o} value={o}>{o}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>
@@ -205,7 +211,7 @@ export default function ContactModal() {
                     name="brief"
                     required
                     rows={3}
-                    placeholder="Describe your project in a few sentences — goals, timeline, anything important…"
+                    placeholder="Describe your project, goals, timeline..."
                     className={inputCls + " h-auto py-3 resize-none"}
                   />
                 </div>
@@ -217,23 +223,12 @@ export default function ContactModal() {
                   <input name="website" type="url" required placeholder="https://yourwebsite.com" className={inputCls} />
                 </div>
                 <div>
-                  <label className={labelCls}>Main goal *</label>
-                  <input
-                    name="goal"
-                    required
-                    placeholder="More leads, better conversion, faster site..."
-                    className={inputCls}
-                  />
-                </div>
-                <div>
-                  <label className={labelCls}>What feels broken? *</label>
-                  <textarea
-                    name="challenges"
-                    required
-                    rows={3}
-                    placeholder="Tell us what doesn't work now and what you want to improve."
-                    className={inputCls + " h-auto py-3 resize-none"}
-                  />
+                  <label className={labelCls}>What&apos;s the main problem? *</label>
+                  <select name="problem" required className={inputCls + " appearance-none cursor-pointer"}>
+                    {siteProblems.map((p) => (
+                      <option key={p} value={p}>{p}</option>
+                    ))}
+                  </select>
                 </div>
               </>
             )}
@@ -251,7 +246,7 @@ export default function ContactModal() {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
-                  Sending…
+                  Sending...
                 </>
               ) : (
                 mode === "audit" ? "Send for audit" : "Send brief"

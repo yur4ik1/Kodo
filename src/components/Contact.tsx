@@ -28,14 +28,11 @@ export default function Contact() {
         <div className="contact-box bg-foreground px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
           <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
           <div className="relative">
-            <p className="contact-el text-sm font-medium text-white/40 mb-6 tracking-wide">
-              Not sure if your website works? Send it to us — we&apos;ll give honest feedback.
-            </p>
             <h2 className="contact-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
               Let&apos;s build something that actually works
             </h2>
             <p className="contact-el text-white/60 max-w-2xl mx-auto mb-8 text-pretty text-lg">
-              If your website isn&apos;t bringing results — we should talk.
+              From $800. First response within 24 hours. No calls required.
             </p>
          
             <div className="contact-el">

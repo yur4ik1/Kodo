@@ -3,124 +3,130 @@
 import { useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
-import MagneticButton from "./MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 const plans = [
   {
-    name: "Webflow Site",
-    price: "$1,200",
-    period: "from",
-    description: "For businesses that need a fast, beautiful Webflow site from an existing Figma design.",
+    name: "Landing page",
+    price: "$800",
+    timeline: "7–10 days",
+    popular: false,
     features: [
-      "Figma → Webflow, pixel-perfect",
+      "Up to 5 sections",
       "Mobile responsive",
+      "Basic SEO setup",
+      "1 round of revisions",
+    ],
+  },
+  {
+    name: "Multi-page website",
+    price: "$2,000",
+    timeline: "2–3 weeks",
+    popular: true,
+    features: [
+      "Up to 10 pages",
       "CMS setup",
-      "Basic interactions & animations",
+      "Animations & interactions",
       "2 rounds of revisions",
-      "Delivered in 7–14 days",
+      "14 days post-launch support",
     ],
-    featured: false,
   },
   {
-    name: "React App",
-    price: "$3,000",
-    period: "from",
-    description: "For startups and teams that need a custom web app, SaaS interface or internal tool built in React.",
+    name: "React Web App",
+    price: "$4,000",
+    timeline: "3–5 weeks",
+    popular: false,
     features: [
-      "Custom React application",
-      "TypeScript + clean architecture",
-      "Supabase / REST API integration",
-      "Auth, dashboard, core features",
+      "Custom React / Next.js",
+      "Auth, Stripe, Supabase",
+      "Dashboard or SaaS interface",
       "2 rounds of revisions",
-      "Delivered in 3–5 weeks",
+      "30 days post-launch support",
     ],
-    featured: true,
-  },
-  {
-    name: "Monthly Retainer",
-    price: "$400",
-    period: "/mo",
-    description: "Ongoing development support for your site or app. Updates, fixes and new features on demand.",
-    features: [
-      "Up to 10 hrs of work/month",
-      "Priority response within 24h",
-      "Webflow or React — your choice",
-      "Monthly summary report",
-      "Cancel anytime",
-    ],
-    featured: false,
   },
 ];
 
 export default function Pricing() {
   const onReveal = useCallback((el: HTMLElement) => {
-    gsap.fromTo(el.querySelectorAll(".pricing-label, .pricing-heading, .pricing-sub"), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" });
-    gsap.fromTo(el.querySelectorAll(".pricing-card"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.12, ease: "power3.out", delay: 0.15 });
+    gsap.fromTo(
+      el.querySelectorAll(".pricing-label, .pricing-heading, .pricing-sub"),
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
+    );
+    gsap.fromTo(
+      el.querySelectorAll(".pricing-card"),
+      { y: 50, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power3.out", delay: 0.15 }
+    );
   }, []);
 
-  const ref = useReveal(onReveal, 0.06);
+  const ref = useReveal(onReveal, 0.08);
 
   return (
     <section ref={ref} id="pricing" className="py-24 md:py-32 bg-surface">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="text-center mb-16">
-          <p className="pricing-label text-sm font-semibold text-accent uppercase tracking-wider mb-3">Pricing</p>
+        <div className="text-center mb-16 max-w-2xl mx-auto">
+          <p className="pricing-label inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
+            <span className="w-5 h-px bg-accent" />
+            Pricing
+            <span className="w-5 h-px bg-accent" />
+          </p>
           <h2 className="pricing-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-4 text-balance">
-            Transparent pricing, no surprises
+            Simple pricing
           </h2>
-          <p className="pricing-sub text-muted max-w-lg mx-auto text-pretty text-lg">
-            All prices are starting points. Final quote depends on scope — we&apos;ll tell you exactly what it costs before we start.
+          <p className="pricing-sub text-muted text-lg">
+            No hidden fees. No surprises.
           </p>
         </div>
 
-            <div className="grid gap-4 md:grid-cols-3 items-start">
+        <div className="grid md:grid-cols-3 gap-5">
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`pricing-card rounded-2xl p-7 md:p-8 border transition-all duration-700 ${
-                plan.featured
-                  ? "bg-foreground text-white border-foreground shadow-[0_24px_64px_-16px_rgba(0,0,0,0.25)] md:scale-[1.03]"
-                  : "bg-white hover:shadow-xl"
-              }`}
+              className={`pricing-card relative rounded-2xl p-8 bg-white transition-shadow duration-300 ${plan.popular ? "ring-2 ring-accent shadow-lg" : "hover:shadow-lg"}`}
             >
-              <h3 className="text-lg font-semibold mb-1">{plan.name}</h3>
-              <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-3xl md:text-4xl font-extrabold tracking-[-0.03em]" style={{ fontFamily: 'var(--font-bricolage), system-ui, sans-serif' }}>
-                  {plan.price}
+              {plan.popular && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">
+                  Popular
                 </span>
-                <span className={`text-sm ${plan.featured ? "text-white/60" : "text-muted"}`}>{plan.period}</span>
+              )}
+              <h3 className="text-lg font-bold tracking-tight mb-1">{plan.name}</h3>
+              <div className="flex items-baseline gap-1 mb-1">
+                <span className="text-xs text-muted">from</span>
+                <span className="text-3xl font-extrabold tracking-tight">{plan.price}</span>
               </div>
-              <p className={`text-sm mb-6 leading-relaxed ${plan.featured ? "text-white/70" : "text-muted"}`}>{plan.description}</p>
+              <p className="text-sm text-muted mb-6">{plan.timeline}</p>
 
-              <ul className="space-y-3.5 mb-8">
+              <ul className="space-y-3 mb-8">
                 {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm">
-                    <svg className={`w-4 h-4 mt-0.5 flex-none ${plan.featured ? "text-white/50" : "text-accent"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M20 6L9 17l-5-5" />
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/80">
+                    <svg className="w-4 h-4 text-accent mt-0.5 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    <span className={plan.featured ? "text-white/80" : "text-muted"}>{f}</span>
+                    {f}
                   </li>
                 ))}
               </ul>
 
-              <MagneticButton strength={0.2}>
-                <button
-                  onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
-                  className={`flex items-center justify-center gap-2 w-full h-11 rounded-full text-sm font-semibold transition-all hover:opacity-90 active:scale-[0.97] cursor-pointer ${
-                    plan.featured
-                      ? "bg-white text-foreground"
-                      : "bg-foreground text-white"
-                  }`}
-                >
-                  Get started
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-                  </svg>
-                </button>
-              </MagneticButton>
+              <button
+                onClick={() => { trackEvent("click_pricing_cta", { plan: plan.name }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+                className={`w-full h-11 rounded-full text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer ${plan.popular ? "bg-accent text-white hover:bg-accent/90" : "bg-foreground text-white hover:bg-foreground/90"}`}
+              >
+                Start for {plan.price}
+              </button>
             </div>
           ))}
         </div>
+
+        <p className="pricing-sub text-center text-sm text-muted mt-8">
+          Need design too? We offer full-service packages.{" "}
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
+            className="text-accent hover:underline cursor-pointer font-medium"
+          >
+            Get in touch for a custom quote.
+          </button>
+        </p>
       </div>
     </section>
   );
