@@ -50,7 +50,7 @@ export default function Hero() {
             <span className="inline-block overflow-hidden">
               <span className="hero-word inline-block">We build websites.</span>
             </span>
-            <br />
+            {" "}
             <span className="relative inline-block">
               <span className="inline-block overflow-hidden">
                 <span className="hero-word inline-block text-accent">Fast.</span>
