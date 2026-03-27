@@ -11,6 +11,8 @@ const plans = [
     price: "$800",
     timeline: "7–10 days",
     popular: false,
+    projectType: "Landing page",
+    budget: "< $1,000",
     features: [
       "Up to 5 sections",
       "Mobile responsive",
@@ -23,6 +25,8 @@ const plans = [
     price: "$2,000",
     timeline: "2–3 weeks",
     popular: true,
+    projectType: "Multi-page site",
+    budget: "$1,000 – $3,000",
     features: [
       "Up to 10 pages",
       "CMS setup",
@@ -36,6 +40,8 @@ const plans = [
     price: "$4,000",
     timeline: "3–5 weeks",
     popular: false,
+    projectType: "React app",
+    budget: "$3,000 – $8,000",
     features: [
       "Custom React / Next.js",
       "Auth, Stripe, Supabase",
@@ -109,7 +115,7 @@ export default function Pricing() {
               </ul>
 
               <button
-                onClick={() => { trackEvent("click_pricing_cta", { plan: plan.name }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+                onClick={() => { trackEvent("click_pricing_cta", { plan: plan.name }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project", projectType: plan.projectType, budget: plan.budget } })); }}
                 className={`w-full h-11 rounded-full text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer ${plan.popular ? "bg-accent text-white hover:bg-accent/90" : "bg-foreground text-white hover:bg-foreground/90"}`}
               >
                 Start for {plan.price}

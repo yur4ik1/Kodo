@@ -34,6 +34,7 @@ type ModalMode = "project" | "audit";
 export default function ContactModal() {
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ModalMode>("project");
+  const [prefill, setPrefill] = useState<{ projectType?: string; budget?: string }>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -42,8 +43,9 @@ export default function ContactModal() {
 
   useEffect(() => {
     const handler = (event: Event) => {
-      const detail = (event as CustomEvent<{ mode?: ModalMode }>).detail;
+      const detail = (event as CustomEvent<{ mode?: ModalMode; projectType?: string; budget?: string }>).detail;
       setMode(detail?.mode === "audit" ? "audit" : "project");
+      setPrefill({ projectType: detail?.projectType, budget: detail?.budget });
       setOpen(true);
     };
     window.addEventListener("openContactModal", handler as EventListener);
@@ -180,7 +182,7 @@ export default function ContactModal() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className={labelCls}>Project type</label>
-                    <select name="projectType" className={inputCls + " appearance-none cursor-pointer"}>
+                    <select key={prefill.projectType ?? "pt"} name="projectType" defaultValue={prefill.projectType || projectTypes[0]} className={inputCls + " appearance-none cursor-pointer"}>
                       {projectTypes.map((t) => (
                         <option key={t} value={t}>{t}</option>
                       ))}
@@ -188,7 +190,7 @@ export default function ContactModal() {
                   </div>
                   <div>
                     <label className={labelCls}>Budget</label>
-                    <select name="budget" className={inputCls + " appearance-none cursor-pointer"}>
+                    <select key={prefill.budget ?? "bg"} name="budget" defaultValue={prefill.budget || budgets[0]} className={inputCls + " appearance-none cursor-pointer"}>
                       {budgets.map((b) => (
                         <option key={b} value={b}>{b}</option>
                       ))}
