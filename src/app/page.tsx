@@ -66,11 +66,11 @@ export default function Home() {
           </section>
 
           <Services />
-          <Pricing />
           <Projects />
           <SocialProof />
           <ValueBlock />
           <Process />
+          <Pricing />
           <FAQ />
           <Contact />
         </main>
