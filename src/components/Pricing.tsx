@@ -8,7 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 const plans = [
   {
     name: "Landing page",
-    price: "500",
+    price: "$500",
     timeline: "7–10 days",
     popular: false,
     projectType: "Landing page",
