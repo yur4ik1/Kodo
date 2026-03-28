@@ -25,6 +25,7 @@ const portfolioProjects = [
       "Conversion-focused landing page with bold visual direction, reusable sections, and a clean React component structure.",
     highlights: ["Fast launch", "Reusable sections", "Conversion-focused UX"],
     image: "/portfolio/revol-v1.webp",
+    url: "https://yur4ik1.github.io/html/Revol/index.html",
   },
   {
     title: "God of Prompt",
