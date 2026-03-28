@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     images: ["/kodo-gradient-bg.png"],
   },
   verification: {
-    google: "FctRn1nrWUS_VLX88ZpcqVTCcqDWi_kzfh3fC0qhIkI",
+    google: "AjGCYrOzh2mRg1cvbMg5D119tQU4UoQhqRn6aRic6nU",
   },
   icons: {
     icon: "/favicon.svg",
