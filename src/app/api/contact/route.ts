@@ -3,10 +3,26 @@ import { NextResponse } from "next/server";
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN ?? "";
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID ?? "";
 
+function h(s: string) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
 export async function POST(req: Request) {
   try {
-    const { mode = "project", name, email, projectType, budget, brief, website, goal, challenges } =
-      await req.json();
+    const body = await req.json();
+    const {
+      mode = "project",
+      name,
+      email,
+      contactMethod,
+      whatsapp,
+      telegram,
+      projectType,
+      budget,
+      brief,
+      website,
+      problem,
+    } = body;
 
     if (!name || !email) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -14,8 +30,8 @@ export async function POST(req: Request) {
     if (mode === "project" && !brief) {
       return NextResponse.json({ error: "Missing project brief" }, { status: 400 });
     }
-    if (mode === "audit" && (!website || !goal || !challenges)) {
-      return NextResponse.json({ error: "Missing audit fields" }, { status: 400 });
+    if (mode === "audit" && !website) {
+      return NextResponse.json({ error: "Missing website URL" }, { status: 400 });
     }
 
     if (!BOT_TOKEN || !CHAT_ID) {
@@ -23,30 +39,35 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Server misconfigured" }, { status: 500 });
     }
 
+    const contactLine = buildContactLine(contactMethod, whatsapp, telegram);
+
     const text =
       mode === "audit"
         ? [
-            `🔎 *New free audit request*`,
+            `🔎 <b>New free audit request</b>`,
             ``,
-            `*Name:* ${esc(name)}`,
-            `*Email:* ${esc(email)}`,
-            `*Website:* ${esc(website)}`,
-            `*Goal:* ${esc(goal)}`,
-            ``,
-            `*Challenges:*`,
-            esc(challenges),
-          ].join("\n")
+            `<b>Name:</b> ${h(name)}`,
+            `<b>Email:</b> ${h(email)}`,
+            contactLine,
+            `<b>Website:</b> ${h(website)}`,
+            `<b>Problem:</b> ${h(problem || "Not specified")}`,
+          ]
+            .filter(Boolean)
+            .join("\n")
         : [
-            `🔔 *New project request*`,
+            `🔔 <b>New project request</b>`,
             ``,
-            `*Name:* ${esc(name)}`,
-            `*Email:* ${esc(email)}`,
-            `*Type:* ${esc(projectType || "Not specified")}`,
-            `*Budget:* ${esc(budget || "Not specified")}`,
+            `<b>Name:</b> ${h(name)}`,
+            `<b>Email:</b> ${h(email)}`,
+            contactLine,
+            `<b>Type:</b> ${h(projectType || "Not specified")}`,
+            `<b>Budget:</b> ${h(budget || "Not specified")}`,
             ``,
-            `*Brief:*`,
-            esc(brief),
-          ].join("\n");
+            `<b>Brief:</b>`,
+            h(brief),
+          ]
+            .filter(Boolean)
+            .join("\n");
 
     const tgRes = await fetch(
       `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
@@ -56,7 +77,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           chat_id: CHAT_ID,
           text,
-          parse_mode: "Markdown",
+          parse_mode: "HTML",
         }),
       }
     );
@@ -74,6 +95,16 @@ export async function POST(req: Request) {
   }
 }
 
-function esc(s: string) {
-  return s.replace(/[_*[\]()~`>#+\-=|{}.!]/g, "\\$&");
+function buildContactLine(
+  method?: string,
+  whatsapp?: string,
+  telegram?: string
+): string {
+  if (method === "whatsapp" && whatsapp) {
+    return `<b>Preferred contact:</b> WhatsApp ${h(whatsapp)}`;
+  }
+  if (method === "telegram" && telegram) {
+    return `<b>Preferred contact:</b> Telegram ${h(telegram)}`;
+  }
+  return "";
 }
