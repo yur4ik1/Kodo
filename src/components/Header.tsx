@@ -139,12 +139,12 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 transition-all duration-500 ${
           menuOpen
-            ? "bg-background"
+            ? "z-[60] bg-background"
             : scrolled
-              ? "bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
-              : "bg-transparent"
+              ? "z-50 bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
+              : "z-50 bg-transparent"
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16 md:h-[72px]">

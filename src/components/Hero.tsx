@@ -33,8 +33,10 @@ export default function Hero() {
       ref={sectionRef}
       className="relative min-h-screen flex flex-col justify-center pt-24 pb-16 bg-background text-foreground overflow-hidden"
     >
-      <div className="absolute inset-0 z-0 hidden md:block">
-        <FluidCanvas className="w-full h-full" />
+      <div className="absolute inset-0 z-0" aria-hidden="true" suppressHydrationWarning>
+        <div className="hidden md:block w-full h-full" suppressHydrationWarning>
+          <FluidCanvas className="w-full h-full" />
+        </div>
       </div>
 
       <div className="absolute inset-0 z-0 md:hidden overflow-hidden" aria-hidden="true">
