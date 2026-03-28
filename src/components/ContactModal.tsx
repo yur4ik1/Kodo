@@ -30,7 +30,7 @@ const siteProblems = [
 type ModalMode = "project" | "audit";
 type ContactMethod = "email" | "whatsapp" | "telegram";
 
-const contactMethods: { id: ContactMethod; label: string; icon: JSX.Element }[] = [
+const contactMethods: { id: ContactMethod; label: string; icon: React.ReactNode }[] = [
   {
     id: "email",
     label: "Email",
