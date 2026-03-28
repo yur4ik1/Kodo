@@ -37,6 +37,37 @@ export default function Hero() {
         <FluidCanvas className="w-full h-full" />
       </div>
 
+      <div className="absolute inset-0 z-0 md:hidden overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute w-[70vw] h-[70vw] rounded-full opacity-[0.07] blur-[80px]"
+          style={{
+            background: "var(--color-accent)",
+            top: "10%",
+            left: "-15%",
+            animation: "orbFloat1 12s ease-in-out infinite",
+          }}
+        />
+        <div
+          className="absolute w-[50vw] h-[50vw] rounded-full opacity-[0.05] blur-[60px]"
+          style={{
+            background: "var(--color-accent)",
+            bottom: "5%",
+            right: "-10%",
+            animation: "orbFloat2 15s ease-in-out infinite",
+          }}
+        />
+        <div
+          className="absolute w-[40vw] h-[40vw] rounded-full opacity-[0.04] blur-[50px]"
+          style={{
+            background: "var(--color-accent)",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            animation: "orbFloat3 10s ease-in-out infinite",
+          }}
+        />
+      </div>
+
       <div className="relative z-10 mx-auto max-w-5xl px-6 w-full text-center">
         <div className="hero-badge mb-10">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-sm font-medium">
