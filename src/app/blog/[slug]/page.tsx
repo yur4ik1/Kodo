@@ -14,6 +14,7 @@ import MagneticButton from "@/components/MagneticButton";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
 import { getPost } from "@/lib/blog";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 export default function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -49,30 +50,12 @@ export default function BlogPostPage() {
       <SmoothScroll>
         <Header />
         <main>
+          <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: post.title }]} />
           <article
             ref={articleRef}
-            className="pt-32 pb-16 md:pt-40 md:pb-20"
+            className="pt-6 pb-16 md:pt-8 md:pb-20"
           >
             <div className="mx-auto max-w-3xl px-6">
-              <Link
-                href="/blog"
-                className="article-meta inline-flex items-center gap-2 text-sm text-muted hover:text-foreground transition-colors mb-8"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19 12H5m0 0l7 7m-7-7l7-7"
-                  />
-                </svg>
-                Back to blog
-              </Link>
 
               <h1 className="article-title text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-6 text-balance">
                 {post.title}

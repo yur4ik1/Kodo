@@ -11,6 +11,7 @@ import ContactModal from "@/components/ContactModal";
 import MagneticButton from "@/components/MagneticButton";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 /* ─── data ─── */
 
@@ -155,7 +156,7 @@ function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[80vh] flex flex-col justify-center pt-32 pb-20 text-center"
+      className="relative min-h-[80vh] flex flex-col justify-center pt-8 pb-20 text-center"
     >
       <div className="mx-auto max-w-4xl px-6">
         <div className="wf-hero-badge mb-8">
@@ -569,6 +570,7 @@ export default function WebflowDevelopmentPage() {
       <SmoothScroll>
         <Header />
         <main>
+          <Breadcrumbs items={[{ label: "Webflow Development" }]} />
           <HeroSection />
           <TrustBar />
           <FeaturesSection />

@@ -10,6 +10,7 @@ import CustomCursor from "@/components/CustomCursor";
 import ContactModal from "@/components/ContactModal";
 import { useReveal } from "@/hooks/useReveal";
 import { getAllPosts } from "@/lib/blog";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const posts = getAllPosts();
 
@@ -46,7 +47,8 @@ export default function BlogPage() {
       <SmoothScroll>
         <Header />
         <main>
-          <section ref={heroRef} className="pt-32 pb-16 md:pt-40 md:pb-20">
+          <Breadcrumbs items={[{ label: "Blog" }]} />
+          <section ref={heroRef} className="pt-6 pb-16 md:pt-8 md:pb-20">
             <div className="mx-auto max-w-7xl px-6">
               <p className="blog-badge inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
                 <span className="w-5 h-px bg-accent" />
