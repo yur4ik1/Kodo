@@ -13,20 +13,35 @@ export default function Hero() {
 
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power4.out", force3D: true },
-        delay: isMobile ? 1.2 : 1.4,
-      });
 
-      tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 })
-        .from(".hero-word", { y: isMobile ? 60 : 120, opacity: 0, duration: isMobile ? 0.8 : 1.2, stagger: 0.06 }, "-=0.2")
-        .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.5")
-        .from(".hero-sub", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
-        .from(".hero-buttons", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
-        .from(".hero-note", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2");
-    }, sectionRef);
-    return () => ctx.revert();
+    const startAnimation = () => {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power4.out", force3D: true },
+        });
+
+        if (isMobile) {
+          gsap.set(".hero-underline path", { strokeDashoffset: 0 });
+          tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.4 })
+            .from(".hero-word", { y: 40, opacity: 0, duration: 0.6, stagger: 0.04 }, "-=0.15")
+            .from(".hero-sub", { y: 15, opacity: 0, duration: 0.5 }, "-=0.2")
+            .from(".hero-buttons", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2")
+            .from(".hero-note", { y: 8, opacity: 0, duration: 0.3 }, "-=0.15");
+        } else {
+          tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 })
+            .from(".hero-word", { y: 120, opacity: 0, duration: 1.2, stagger: 0.06 }, "-=0.2")
+            .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.5")
+            .from(".hero-sub", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
+            .from(".hero-buttons", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
+            .from(".hero-note", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2");
+        }
+      }, sectionRef);
+      return () => ctx.revert();
+    };
+
+    const delay = isMobile ? 2000 : 1400;
+    const timer = setTimeout(startAnimation, delay);
+    return () => clearTimeout(timer);
   }, []);
 
   return (
