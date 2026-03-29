@@ -47,19 +47,19 @@ const portfolioProjects = [
   },
   {
     title: "Ninjable",
-    tags: ["Next.js", "React"],
+    tags: ["HubSpot", "Custom Modules"],
     description:
-      "Product marketing website for a gamified HR platform, optimized for clear messaging, performance, and future scaling.",
-    highlights: ["Clear positioning", "Responsive build", "Scalable components"],
+      "HubSpot-powered marketing site for a gamified HR platform — custom theme, reusable modules, and CMS-driven content for easy team management.",
+    highlights: ["Custom HubSpot theme", "Reusable modules", "CMS-driven content"],
     image: "/portfolio/ninjable-v1.webp",
     url: "https://ninjable.io/",
   },
   {
     title: "TIA",
-    tags: ["Webflow"],
+    tags: ["HubSpot", "Custom Theme"],
     description:
-      "Creative agency website in Webflow with expressive visuals, playful motion, and an easy-to-manage content structure.",
-    highlights: ["Custom interactions", "Strong visual identity", "Easy content editing"],
+      "Creative agency site built on HubSpot CMS with a fully custom theme, expressive visuals, playful interactions, and easy content editing for the team.",
+    highlights: ["Custom HubSpot theme", "Interactive modules", "Easy content editing"],
     image: "/portfolio/tia-v1.webp",
     url: "https://tia.gr/",
   },
