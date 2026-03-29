@@ -27,19 +27,22 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (loading) {
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
-      document.body.style.touchAction = "none";
-    } else {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-      document.body.style.touchAction = "";
-    }
+    if (!loading) return;
+
+    const prevent = (e: Event) => e.preventDefault();
+    const preventKey = (e: KeyboardEvent) => {
+      const keys = ["ArrowUp", "ArrowDown", "Space", "PageUp", "PageDown", "Home", "End"];
+      if (keys.includes(e.code)) e.preventDefault();
+    };
+
+    document.addEventListener("wheel", prevent, { passive: false });
+    document.addEventListener("touchmove", prevent, { passive: false });
+    document.addEventListener("keydown", preventKey);
+
     return () => {
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
-      document.body.style.touchAction = "";
+      document.removeEventListener("wheel", prevent);
+      document.removeEventListener("touchmove", prevent);
+      document.removeEventListener("keydown", preventKey);
     };
   }, [loading]);
 
