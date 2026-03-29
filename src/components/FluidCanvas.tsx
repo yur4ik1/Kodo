@@ -23,24 +23,22 @@ interface FluidConfig {
   BLOOM_SOFT_KNEE: number;
 }
 
-const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-
 const defaultConfig: FluidConfig = {
-  SIM_RESOLUTION: isMobile ? 64 : 128,
-  DYE_RESOLUTION: isMobile ? 256 : 512,
+  SIM_RESOLUTION: 64,
+  DYE_RESOLUTION: 256,
   DENSITY_DISSIPATION: 0.97,
   VELOCITY_DISSIPATION: 0.98,
   PRESSURE_DISSIPATION: 0.8,
-  PRESSURE_ITERATIONS: isMobile ? 10 : 20,
+  PRESSURE_ITERATIONS: 10,
   CURL: 5,
   SPLAT_RADIUS: 0.2,
-  SHADING: !isMobile,
+  SHADING: false,
   COLORFUL: true,
   BACK_COLOR: { r: 255, g: 255, b: 255 },
   TRANSPARENT: false,
-  BLOOM: !isMobile,
-  BLOOM_ITERATIONS: isMobile ? 4 : 8,
-  BLOOM_RESOLUTION: 256,
+  BLOOM: false,
+  BLOOM_ITERATIONS: 4,
+  BLOOM_RESOLUTION: 128,
   BLOOM_INTENSITY: 0.8,
   BLOOM_THRESHOLD: 0.6,
   BLOOM_SOFT_KNEE: 0.7,
