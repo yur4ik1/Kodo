@@ -29,6 +29,10 @@ export default function Home() {
   useEffect(() => {
     if (!loading) return;
 
+    const { getLenis } = require("@/components/SmoothScroll");
+    const lenis = getLenis();
+    if (lenis) lenis.stop();
+
     const prevent = (e: Event) => e.preventDefault();
     const preventKey = (e: KeyboardEvent) => {
       const keys = ["ArrowUp", "ArrowDown", "Space", "PageUp", "PageDown", "Home", "End"];
@@ -43,6 +47,8 @@ export default function Home() {
       document.removeEventListener("wheel", prevent);
       document.removeEventListener("touchmove", prevent);
       document.removeEventListener("keydown", preventKey);
+      const l = getLenis();
+      if (l) l.start();
     };
   }, [loading]);
 
