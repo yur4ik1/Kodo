@@ -14,34 +14,29 @@ export default function Hero() {
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
 
-    const startAnimation = () => {
-      const ctx = gsap.context(() => {
-        const tl = gsap.timeline({
-          defaults: { ease: "power4.out", force3D: true },
-        });
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: "power4.out", force3D: true },
+        delay: 1.4,
+      });
 
-        if (isMobile) {
-          gsap.set(".hero-underline path", { strokeDashoffset: 0 });
-          tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.4 })
-            .from(".hero-word", { y: 40, opacity: 0, duration: 0.6, stagger: 0.04 }, "-=0.15")
-            .from(".hero-sub", { y: 15, opacity: 0, duration: 0.5 }, "-=0.2")
-            .from(".hero-buttons", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2")
-            .from(".hero-note", { y: 8, opacity: 0, duration: 0.3 }, "-=0.15");
-        } else {
-          tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 })
-            .from(".hero-word", { y: 120, opacity: 0, duration: 1.2, stagger: 0.06 }, "-=0.2")
-            .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.5")
-            .from(".hero-sub", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
-            .from(".hero-buttons", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
-            .from(".hero-note", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2");
-        }
-      }, sectionRef);
-      return () => ctx.revert();
-    };
-
-    const delay = isMobile ? 2000 : 1400;
-    const timer = setTimeout(startAnimation, delay);
-    return () => clearTimeout(timer);
+      if (isMobile) {
+        gsap.set(".hero-underline path", { strokeDashoffset: 0 });
+        tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.4 })
+          .from(".hero-word", { y: 40, opacity: 0, duration: 0.6, stagger: 0.04 }, "-=0.15")
+          .from(".hero-sub", { y: 15, opacity: 0, duration: 0.5 }, "-=0.2")
+          .from(".hero-buttons", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2")
+          .from(".hero-note", { y: 8, opacity: 0, duration: 0.3 }, "-=0.15");
+      } else {
+        tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 })
+          .from(".hero-word", { y: 120, opacity: 0, duration: 1.2, stagger: 0.06 }, "-=0.2")
+          .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.5")
+          .from(".hero-sub", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
+          .from(".hero-buttons", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
+          .from(".hero-note", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2");
+      }
+    }, sectionRef);
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -53,17 +48,6 @@ export default function Hero() {
         <div className="hidden md:block w-full h-full" suppressHydrationWarning>
           <FluidCanvas className="w-full h-full" />
         </div>
-      </div>
-
-      <div className="absolute inset-0 z-0 md:hidden" aria-hidden="true">
-        <div
-          className="absolute w-[80vw] h-[80vw] rounded-full blur-[80px]"
-          style={{ background: "var(--color-accent)", opacity: 0.12, top: "5%", left: "-20%" }}
-        />
-        <div
-          className="absolute w-[60vw] h-[60vw] rounded-full blur-[60px]"
-          style={{ background: "var(--color-accent)", opacity: 0.08, bottom: "0%", right: "-15%" }}
-        />
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 w-full text-center">
