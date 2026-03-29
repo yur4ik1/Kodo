@@ -1,12 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#process", label: "Process" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+const sectionLinks = [
+  { href: "/#services", label: "Services" },
+  { href: "/#work", label: "Work" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#contact", label: "Contact" },
+];
+
+const pageLinks = [
+  { href: "/webflow-development", label: "Webflow" },
+  { href: "/react-development", label: "React" },
+  { href: "/hubspot-development", label: "HubSpot" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Footer() {
@@ -17,11 +23,16 @@ export default function Footer() {
           <Image src="/logo.svg" alt="Kodo" width={88} height={28} />
         </Link>
 
-        <nav className="flex items-center gap-6" aria-label="Footer navigation">
-          {navLinks.map((link) => (
+        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Footer navigation">
+          {sectionLinks.map((link) => (
             <a key={link.href} href={link.href} className="text-sm text-muted hover:text-foreground transition-colors">
               {link.label}
             </a>
+          ))}
+          {pageLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="text-sm text-muted hover:text-foreground transition-colors">
+              {link.label}
+            </Link>
           ))}
         </nav>
 
