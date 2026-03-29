@@ -36,11 +36,25 @@ const plans = [
     ],
   },
   {
+    name: "HubSpot Theme",
+    price: "$800",
+    timeline: "7–10 days",
+    popular: false,
+    projectType: "HubSpot theme",
+    budget: "$1,000 – $3,000",
+    features: [
+      "Custom theme from Figma",
+      "Reusable modules",
+      "CMS setup",
+      "1 round of revisions",
+    ],
+  },
+  {
     name: "React Web App",
     price: "$3,000",
     timeline: "3–5 weeks",
     popular: false,
-    projectType: "React app",
+    projectType: "React web app",
     budget: "$3,000 – $8,000",
     features: [
       "Custom React / Next.js",
@@ -85,7 +99,7 @@ export default function Pricing() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {plans.map((plan) => (
             <div
               key={plan.name}
