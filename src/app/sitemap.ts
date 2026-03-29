@@ -8,5 +8,41 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: "https://kodo.build/webflow-development",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://kodo.build/react-development",
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: "https://kodo.build/blog",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: "https://kodo.build/blog/soax-case-study",
+      lastModified: new Date("2026-03-15"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://kodo.build/blog/webflow-vs-react",
+      lastModified: new Date("2026-03-10"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://kodo.build/blog/how-we-build-sites-2026",
+      lastModified: new Date("2026-03-05"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
   ];
 }

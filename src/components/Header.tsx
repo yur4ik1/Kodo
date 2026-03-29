@@ -2,14 +2,19 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import gsap from "gsap";
 import MagneticButton from "./MagneticButton";
 import { getLenis } from "./SmoothScroll";
 import { trackEvent } from "@/lib/analytics";
 
+const serviceLinks = [
+  { href: "/webflow-development", label: "Webflow Development" },
+  { href: "/react-development", label: "React Development" },
+];
+
 const navLinks = [
-  { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
   { href: "#process", label: "Process" },
   { href: "#pricing", label: "Pricing" },
@@ -17,8 +22,12 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const isAnimating = useRef(false);
 
@@ -153,16 +162,46 @@ export default function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+            <div
+              className="relative"
+              onMouseEnter={() => { if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current); setServicesOpen(true); }}
+              onMouseLeave={() => { dropdownTimeout.current = setTimeout(() => setServicesOpen(false), 150); }}
+            >
+              <a
+                href={isHome ? "#services" : "/#services"}
+                className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group inline-flex items-center gap-1"
+              >
+                Services
+                <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
+              </a>
+              <div className={`absolute top-full left-0 pt-2 transition-all duration-200 ${servicesOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"}`}>
+                <div className="bg-white rounded-xl shadow-lg border border-border/50 py-2 min-w-[220px]">
+                  {serviceLinks.map((s) => (
+                    <Link key={s.href} href={s.href} className="flex items-center px-4 py-2.5 text-sm text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors">
+                      {s.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={isHome ? link.href : `/${link.href}`}
                 className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
               >
                 {link.label}
                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
               </a>
             ))}
+            <Link
+              href="/blog"
+              className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
+            >
+              Blog
+              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
+            </Link>
           </nav>
 
           <div className="hidden md:flex items-center gap-2">
@@ -213,10 +252,26 @@ export default function Header() {
         <div className="h-16 flex-none" />
 
         <div className="flex-1 flex flex-col justify-center px-8 gap-1 overflow-hidden">
+          <a
+            href={isHome ? "#services" : "/#services"}
+            onClick={handleNavClick}
+            className="mob-link group flex items-center justify-between py-4 border-b border-border/50"
+          >
+            <span className="text-[1.75rem] font-bold tracking-tight group-active:text-accent transition-colors">Services</span>
+            <svg className="w-5 h-5 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+          </a>
+          <div className="mob-link flex flex-col pl-4 gap-0">
+            {serviceLinks.map((s) => (
+              <Link key={s.href} href={s.href} onClick={() => closeMenu()} className="group flex items-center justify-between py-2.5 border-b border-border/30">
+                <span className="text-lg font-medium text-muted group-active:text-accent transition-colors">{s.label}</span>
+                <svg className="w-4 h-4 text-border group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+              </Link>
+            ))}
+          </div>
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={isHome ? link.href : `/${link.href}`}
               onClick={handleNavClick}
               className="mob-link group flex items-center justify-between py-4 border-b border-border/50"
             >
@@ -234,6 +289,14 @@ export default function Header() {
               </svg>
             </a>
           ))}
+          <Link
+            href="/blog"
+            onClick={() => closeMenu()}
+            className="mob-link group flex items-center justify-between py-4 border-b border-border/50"
+          >
+            <span className="text-[1.75rem] font-bold tracking-tight group-active:text-accent transition-colors">Blog</span>
+            <svg className="w-5 h-5 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+          </Link>
 
           <button
             onClick={() => {
