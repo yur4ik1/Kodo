@@ -39,36 +39,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="absolute inset-0 z-0 md:hidden overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 z-0 md:hidden" aria-hidden="true">
         <div
-          className="absolute w-[80vw] h-[80vw] rounded-full blur-[60px]"
-          style={{
-            background: "var(--color-accent)",
-            opacity: 0.15,
-            top: "5%",
-            left: "-20%",
-            animation: "orbFloat1 8s ease-in-out infinite",
-          }}
+          className="absolute w-[80vw] h-[80vw] rounded-full blur-[80px]"
+          style={{ background: "var(--color-accent)", opacity: 0.12, top: "5%", left: "-20%" }}
         />
         <div
-          className="absolute w-[60vw] h-[60vw] rounded-full blur-[50px]"
-          style={{
-            background: "var(--color-accent)",
-            opacity: 0.1,
-            bottom: "0%",
-            right: "-15%",
-            animation: "orbFloat2 11s ease-in-out infinite",
-          }}
-        />
-        <div
-          className="absolute w-[45vw] h-[45vw] rounded-full blur-[40px]"
-          style={{
-            background: "var(--color-accent)",
-            opacity: 0.08,
-            top: "45%",
-            left: "40%",
-            animation: "orbFloat3 9s ease-in-out infinite",
-          }}
+          className="absolute w-[60vw] h-[60vw] rounded-full blur-[60px]"
+          style={{ background: "var(--color-accent)", opacity: 0.08, bottom: "0%", right: "-15%" }}
         />
       </div>
 
