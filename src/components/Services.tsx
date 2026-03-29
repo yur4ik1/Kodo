@@ -106,8 +106,33 @@ export default function Services() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5" style={{ perspective: "1200px" }}>
-          {services.map((s) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ perspective: "1200px" }}>
+          {services.slice(0, 3).map((s) => (
+            <div
+              key={s.title}
+              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default"
+            >
+              <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
+                {s.icon}
+              </div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-accent mb-2">{s.label}</p>
+              <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
+              <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {s.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-full bg-foreground/[0.05] text-foreground/60 text-xs font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="grid sm:grid-cols-2 gap-5 mt-5 lg:max-w-[calc(66.666%+0.625rem)] lg:mx-auto" style={{ perspective: "1200px" }}>
+          {services.slice(3).map((s) => (
             <div
               key={s.title}
               className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default"
