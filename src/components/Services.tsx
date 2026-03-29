@@ -22,6 +22,12 @@ const SupportIcon = () => (
   </svg>
 );
 
+const HubSpotIcon = () => (
+  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M18.16 5.67V3.39a1.7 1.7 0 0 0 1-1.55V1.8A1.8 1.8 0 0 0 17.36 0h-.04a1.8 1.8 0 0 0-1.8 1.8v.04a1.7 1.7 0 0 0 1 1.55v2.28a5.55 5.55 0 0 0-2.9 1.44l-8.39-6.53a2.1 2.1 0 0 0 .06-.5 2.1 2.1 0 1 0-2.1 2.1c.36 0 .69-.1.98-.26l8.24 6.42a5.54 5.54 0 0 0-.43 2.15 5.6 5.6 0 0 0 .6 2.52l-2.49 2.49a1.78 1.78 0 0 0-.52-.08 1.8 1.8 0 1 0 1.8 1.8 1.77 1.77 0 0 0-.08-.52l2.44-2.44a5.57 5.57 0 1 0 4.43-8.89zm0 8.84a3.27 3.27 0 1 1 0-6.54 3.27 3.27 0 0 1 0 6.54z" />
+  </svg>
+);
+
 const DesignIcon = () => (
   <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
@@ -52,6 +58,14 @@ const services = [
     tags: ["Updates & improvements", "Performance optimization", "Long-term support"],
     icon: <SupportIcon />,
     iconBg: "bg-gradient-to-br from-violet-500 to-purple-600",
+  },
+  {
+    label: "HubSpot Development",
+    title: "HubSpot Themes & Modules",
+    description: "Custom HubSpot themes and modules built from scratch — any design, any functionality, fully integrated with HubSpot CMS.",
+    tags: ["Custom themes", "Custom modules", "HubSpot CMS"],
+    icon: <HubSpotIcon />,
+    iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
   },
   {
     label: "From scratch",
@@ -92,7 +106,7 @@ export default function Services() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5" style={{ perspective: "1200px" }}>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5" style={{ perspective: "1200px" }}>
           {services.map((s) => (
             <div
               key={s.title}

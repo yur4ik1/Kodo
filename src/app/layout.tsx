@@ -18,14 +18,17 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kodo.build"),
   title: {
-    default: "Kodo — Webflow & React Development Agency",
+    default: "Kodo — Webflow, HubSpot & React Development Agency",
     template: "%s | Kodo",
   },
   description:
-    "Kodo builds high-performing Webflow and React websites focused on speed, conversion, and scalable growth. Fast launch, no agency overhead.",
+    "Kodo builds high-performing Webflow, HubSpot, and React websites focused on speed, conversion, and scalable growth. Fast launch, no agency overhead.",
   keywords: [
     "Webflow development agency",
     "React development agency",
+    "HubSpot development agency",
+    "HubSpot theme development",
+    "HubSpot custom modules",
     "Next.js development",
     "website performance optimization",
     "conversion-focused websites",
@@ -64,23 +67,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Kodo",
-    title: "Kodo — Webflow & React Development Agency",
+    title: "Kodo — Webflow, HubSpot & React Development Agency",
     description:
-      "Fast, scalable Webflow and React solutions built for performance, conversion, and long-term growth.",
+      "Fast, scalable Webflow, HubSpot, and React solutions built for performance, conversion, and long-term growth.",
     images: [
       {
         url: "/kodo-gradient-bg.png",
         width: 1200,
         height: 630,
-        alt: "Kodo — Webflow & React Development Agency",
+        alt: "Kodo — Webflow, HubSpot & React Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo — Webflow & React Development Agency",
+    title: "Kodo — Webflow, HubSpot & React Development Agency",
     description:
-      "Fast, scalable Webflow and React solutions built for performance and growth.",
+      "Fast, scalable Webflow, HubSpot, and React solutions built for performance and growth.",
     images: ["/kodo-gradient-bg.png"],
   },
   verification: {
@@ -126,7 +129,7 @@ const jsonLd = {
       name: "Kodo",
       publisher: { "@id": "https://kodo.build/#organization" },
       description:
-        "Kodo builds high-performing Webflow and React websites focused on speed, conversion, and scalable growth.",
+        "Kodo builds high-performing Webflow, HubSpot, and React websites focused on speed, conversion, and scalable growth.",
     },
     {
       "@type": "FAQPage",

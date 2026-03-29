@@ -118,6 +118,45 @@ export const posts: BlogPost[] = [
 <p>Want to see how we'd approach your project with our current workflow? <strong>Get in touch — we'll share a clear plan and timeline within 24 hours.</strong></p>
 `,
   },
+  {
+    slug: "hubspot-vs-webflow",
+    title:
+      "HubSpot CMS vs Webflow — which one is right for your marketing team?",
+    description:
+      "A practical comparison of HubSpot CMS and Webflow — when each platform makes sense and how to choose based on your team's workflow.",
+    date: "2026-03-20",
+    readingTime: "4 min",
+    tags: ["HubSpot", "Webflow", "Guide"],
+    content: `
+<h2>When to choose HubSpot CMS</h2>
+<p>HubSpot CMS is the natural choice when your team is already embedded in the HubSpot ecosystem. Here's when it makes the most sense:</p>
+<ul>
+<li><strong>Your team already uses HubSpot for CRM and marketing</strong> — everything lives in one place: contacts, emails, landing pages, and analytics</li>
+<li><strong>You need deep marketing automation</strong> — smart content, personalization, A/B testing, and workflows built into the CMS</li>
+<li><strong>Sales and marketing need to be tightly connected</strong> — form submissions, lead scoring, and pipeline management are native</li>
+<li><strong>Enterprise company with complex workflows</strong> — multi-team permissions, content staging, and approval flows</li>
+</ul>
+
+<h2>When to choose Webflow</h2>
+<p>Webflow shines when design flexibility and development speed are your top priorities:</p>
+<ul>
+<li><strong>You need maximum design flexibility</strong> — pixel-perfect control over every element without platform constraints</li>
+<li><strong>Smaller team without HubSpot ecosystem</strong> — no need to pay for the full HubSpot suite just for a website</li>
+<li><strong>Budget is more limited</strong> — Webflow hosting starts much lower than HubSpot CMS Hub</li>
+<li><strong>Speed of development matters</strong> — visual development means faster iteration and lower development costs</li>
+</ul>
+
+<h2>What about custom modules?</h2>
+<p>Both platforms support custom development, and this is where things get interesting. HubSpot modules can be built with any functionality your team needs — from simple content blocks to complex interactive tools like pricing calculators, ROI calculators, and dynamic product demos.</p>
+<p>Webflow has its own component system and interactions engine. The trade-off: Webflow gives you more visual control out of the box, while HubSpot gives you deeper integration with marketing and sales data.</p>
+
+<h2>Our experience</h2>
+<p>We've built on both platforms extensively and have even migrated clients in both directions — from HubSpot to modern stacks like Next.js, and from other platforms to HubSpot when the CRM integration made it the right choice.</p>
+<p>The right platform depends on your team's workflow, not just the website. If your marketing team lives in HubSpot every day, fighting against that by using a separate CMS creates friction. If you need maximum design freedom and don't need the HubSpot ecosystem, Webflow will get you there faster and cheaper.</p>
+
+<p>Not sure which platform is right for you? <strong>Send us a quick message and we'll give you an honest recommendation based on your specific situation — no strings attached.</strong></p>
+`,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

@@ -6,8 +6,10 @@ import { trackEvent } from "@/lib/analytics";
 
 const projectTypes = [
   "Landing page",
-  "Multi-page site",
-  "React app",
+  "Multi-page website",
+  "React web app",
+  "HubSpot theme",
+  "HubSpot custom module",
   "Design + Development",
   "Not sure yet",
 ];

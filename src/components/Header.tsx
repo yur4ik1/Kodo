@@ -12,6 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 const serviceLinks = [
   { href: "/webflow-development", label: "Webflow Development" },
   { href: "/react-development", label: "React Development" },
+  { href: "/hubspot-development", label: "HubSpot Development" },
 ];
 
 const navLinks = [

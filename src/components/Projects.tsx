@@ -197,7 +197,7 @@ export default function Projects() {
             Projects we&apos;re proud of
           </h2>
           <p className="projects-sub text-muted text-lg text-pretty">
-            Recent launches — Webflow sites and React / Next.js products we shipped end-to-end.
+            Recent launches — Webflow, HubSpot, and React / Next.js products we shipped end-to-end.
           </p>
         </div>
 

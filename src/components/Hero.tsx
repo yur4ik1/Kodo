@@ -90,7 +90,7 @@ export default function Hero() {
         </div>
 
         <p className="hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          From Figma to launch — Webflow sites in 7–14 days, React apps in 3–5 weeks.
+          From Figma to launch — Webflow, HubSpot, and React sites in days, not months.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
