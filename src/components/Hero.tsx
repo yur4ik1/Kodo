@@ -112,6 +112,25 @@ export default function Hero() {
         <p className="hero-note text-sm text-muted">
           We help startups and businesses launch faster, convert better, and scale without tech headaches.
         </p>
+
+        <div className="hero-note mt-10 flex flex-col items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            <div className="flex items-center gap-2">
+              <span className="text-2xl font-extrabold tracking-tight">50+</span>
+              <span className="text-xs text-muted leading-tight">projects<br/>delivered</span>
+            </div>
+            <span className="w-px h-8 bg-border hidden sm:block" />
+            <div className="flex items-center gap-2">
+              <span className="text-2xl font-extrabold tracking-tight">4+</span>
+              <span className="text-xs text-muted leading-tight">years of<br/>experience</span>
+            </div>
+            <span className="w-px h-8 bg-border hidden sm:block" />
+            <div className="flex items-center gap-2">
+              <span className="text-2xl font-extrabold tracking-tight">24h</span>
+              <span className="text-xs text-muted leading-tight">first reply<br/>guaranteed</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

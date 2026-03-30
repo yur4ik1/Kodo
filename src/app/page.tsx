@@ -18,6 +18,8 @@ const Process = dynamic(() => import("@/components/Process"));
 const FAQ = dynamic(() => import("@/components/FAQ"));
 const Contact = dynamic(() => import("@/components/Contact"));
 const Footer = dynamic(() => import("@/components/Footer"));
+const ExitIntentPopup = dynamic(() => import("@/components/ExitIntentPopup"), { ssr: false });
+const StickyMobileCTA = dynamic(() => import("@/components/StickyMobileCTA"), { ssr: false });
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -56,6 +58,8 @@ export default function Home() {
     <>
       <CustomCursor />
       <ContactModal />
+      <ExitIntentPopup />
+      <StickyMobileCTA />
       {loading && <Preloader onComplete={handlePreloaderComplete} />}
       <SmoothScroll>
         <Header />

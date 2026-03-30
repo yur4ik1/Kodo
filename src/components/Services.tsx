@@ -3,6 +3,7 @@
 import { useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
+import { trackEvent } from "@/lib/analytics";
 
 const WebflowIcon = () => (
   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -110,7 +111,7 @@ export default function Services() {
           {services.slice(0, 3).map((s) => (
             <div
               key={s.title}
-              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default"
+              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default flex flex-col"
             >
               <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
                 {s.icon}
@@ -118,7 +119,7 @@ export default function Services() {
               <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-accent mb-2">{s.label}</p>
               <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
               <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-6">
                 {s.tags.map((tag) => (
                   <span
                     key={tag}
@@ -128,6 +129,13 @@ export default function Services() {
                   </span>
                 ))}
               </div>
+              <button
+                onClick={() => { trackEvent("click_service_estimate", { service: s.title }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
+              >
+                Get an estimate
+                <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+              </button>
             </div>
           ))}
         </div>
@@ -135,7 +143,7 @@ export default function Services() {
           {services.slice(3).map((s) => (
             <div
               key={s.title}
-              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default"
+              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default flex flex-col"
             >
               <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
                 {s.icon}
@@ -143,7 +151,7 @@ export default function Services() {
               <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-accent mb-2">{s.label}</p>
               <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
               <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-6">
                 {s.tags.map((tag) => (
                   <span
                     key={tag}
@@ -153,6 +161,13 @@ export default function Services() {
                   </span>
                 ))}
               </div>
+              <button
+                onClick={() => { trackEvent("click_service_estimate", { service: s.title }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
+              >
+                Get an estimate
+                <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+              </button>
             </div>
           ))}
         </div>

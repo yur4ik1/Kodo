@@ -12,6 +12,8 @@ import MagneticButton from "@/components/MagneticButton";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ExitIntentPopup from "@/components/ExitIntentPopup";
+import StickyMobileCTA from "@/components/StickyMobileCTA";
 
 /* ─── data ─── */
 
@@ -198,6 +200,17 @@ function HeroSection() {
             >
               See our work
             </Link>
+          </MagneticButton>
+          <MagneticButton>
+            <button
+              onClick={() => {
+                trackEvent("click_free_audit", { section: "webflow_hero" });
+                window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } }));
+              }}
+              className="inline-flex items-center h-12 px-7 text-base font-semibold rounded-full text-accent hover:bg-accent/5 transition-all cursor-pointer"
+            >
+              Get a free audit
+            </button>
           </MagneticButton>
         </div>
       </div>
@@ -567,6 +580,8 @@ export default function WebflowDevelopmentPage() {
     <>
       <CustomCursor />
       <ContactModal />
+      <ExitIntentPopup />
+      <StickyMobileCTA />
       <SmoothScroll>
         <Header />
         <main>

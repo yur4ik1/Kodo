@@ -105,6 +105,7 @@ export default function ChatWidget() {
   const panelRef = useRef<HTMLDivElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement>(null);
+  const [showBubble, setShowBubble] = useState(false);
 
   const scrollToBottom = useCallback(() => {
     requestAnimationFrame(() => {
@@ -164,6 +165,13 @@ export default function ChatWidget() {
         .to(fabRef.current, { scale: 1, duration: 0.3, ease: "power2.in" });
       return () => { tl.kill(); };
     }
+  }, [open]);
+
+  // Proactive bubble after 30 seconds
+  useEffect(() => {
+    if (open) { setShowBubble(false); return; }
+    const timer = setTimeout(() => setShowBubble(true), 30000);
+    return () => clearTimeout(timer);
   }, [open]);
 
   const handleClose = () => {
@@ -323,16 +331,33 @@ export default function ChatWidget() {
   return (
     <>
       {!open && (
-        <button
-          ref={fabRef}
-          onClick={() => { setOpen(true); trackEvent("chat_widget_opened"); }}
-          className="fixed bottom-6 right-6 z-[9990] w-14 h-14 rounded-full bg-accent text-white shadow-lg shadow-accent/30 flex items-center justify-center hover:shadow-xl hover:shadow-accent/40 transition-shadow cursor-pointer"
-          aria-label="Open chat"
-        >
-          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-        </button>
+        <div className="fixed bottom-6 right-6 z-[9990] flex items-end gap-3">
+          {showBubble && (
+            <div
+              className="bg-white rounded-2xl shadow-lg border border-border px-4 py-3 max-w-[200px] relative mb-1"
+              style={{ animation: "fadeSlideIn 0.4s ease" }}
+            >
+              <button
+                onClick={() => setShowBubble(false)}
+                className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-foreground/10 flex items-center justify-center hover:bg-foreground/20 transition-colors cursor-pointer"
+                aria-label="Dismiss"
+              >
+                <svg className="w-2.5 h-2.5 text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+              <p className="text-sm font-medium text-foreground">Need help choosing a plan? 💬</p>
+            </div>
+          )}
+          <button
+            ref={fabRef}
+            onClick={() => { setOpen(true); setShowBubble(false); trackEvent("chat_widget_opened"); }}
+            className="flex-none w-14 h-14 rounded-full bg-accent text-white shadow-lg shadow-accent/30 flex items-center justify-center hover:shadow-xl hover:shadow-accent/40 transition-shadow cursor-pointer"
+            aria-label="Open chat"
+          >
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+          </button>
+        </div>
       )}
 
       {open && (

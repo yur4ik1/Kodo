@@ -3,6 +3,8 @@
 import { useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
+import MagneticButton from "./MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 export default function ValueBlock() {
   const onReveal = useCallback((el: HTMLElement) => {
@@ -46,6 +48,17 @@ export default function ValueBlock() {
                   {pill}
                 </span>
               ))}
+            </div>
+            <div className="value-pill mt-10">
+              <MagneticButton>
+                <button
+                  onClick={() => { trackEvent("click_start_project", { section: "value_block" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
+                >
+                  Start a project
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+                </button>
+              </MagneticButton>
             </div>
           </div>
         </div>

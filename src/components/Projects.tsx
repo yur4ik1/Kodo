@@ -4,6 +4,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
+import MagneticButton from "./MagneticButton";
 
 const INITIAL_VISIBLE = 4;
 
@@ -219,6 +220,19 @@ export default function Projects() {
             </button>
           </div>
         )}
+
+        <div className="mt-16 text-center">
+          <p className="text-lg text-muted mb-5">Like what you see?</p>
+          <MagneticButton>
+            <button
+              onClick={() => { trackEvent("click_start_project", { section: "after_projects" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+              className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+            >
+              Let&apos;s build yours
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+            </button>
+          </MagneticButton>
+        </div>
       </div>
     </section>
   );

@@ -149,7 +149,7 @@ const jsonLd = {
           name: "How much does a website cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "A landing page starts at $800, a multi-page site from $2,000, React apps from $4,000. We send a clear quote within 24 hours after you describe your project.",
+            text: "A landing page starts at $500, a multi-page site from $1,000, React apps from $3,000. We send a clear quote within 24 hours after you describe your project.",
           },
         },
         {

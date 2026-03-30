@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
+import MagneticButton from "./MagneticButton";
+import { trackEvent } from "@/lib/analytics";
 
 const faqs = [
   {
@@ -11,7 +13,7 @@ const faqs = [
   },
   {
     q: "How much does a website cost?",
-    a: "A landing page starts at $800, a multi-page site from $2,000, React apps from $4,000. We send a clear quote within 24 hours after you describe your project.",
+    a: "A landing page starts at $500, a multi-page site from $1,000, React apps from $3,000. We send a clear quote within 24 hours after you describe your project.",
   },
   {
     q: "How long does it take?",
@@ -100,6 +102,19 @@ export default function FAQ() {
               <FAQItem q={faq.q} a={faq.a} />
             </div>
           ))}
+        </div>
+
+        <div className="faq-item text-center mt-10">
+          <p className="text-muted mb-4">Still have questions?</p>
+          <MagneticButton>
+            <button
+              onClick={() => { trackEvent("click_start_project", { section: "after_faq" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
+              className="inline-flex items-center gap-2 h-11 px-7 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+            >
+              Let&apos;s talk
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+            </button>
+          </MagneticButton>
         </div>
       </div>
     </section>
