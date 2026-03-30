@@ -252,20 +252,20 @@ export default function Header() {
       >
         <div className="h-16 flex-none" />
 
-        <div className="flex-1 flex flex-col justify-center px-8 gap-1 overflow-hidden">
+        <div className="flex-1 flex flex-col justify-center px-8 gap-0 overflow-hidden">
           <a
             href={isHome ? "#services" : "/#services"}
             onClick={handleNavClick}
-            className="mob-link group flex items-center justify-between py-4 border-b border-border/50"
+            className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
           >
-            <span className="text-[1.75rem] font-bold tracking-tight group-active:text-accent transition-colors">Services</span>
-            <svg className="w-5 h-5 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+            <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">Services</span>
+            <svg className="w-4 h-4 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
           </a>
           <div className="mob-link flex flex-col pl-4 gap-0">
             {serviceLinks.map((s) => (
-              <Link key={s.href} href={s.href} onClick={() => closeMenu()} className="group flex items-center justify-between py-2.5 border-b border-border/30">
-                <span className="text-lg font-medium text-muted group-active:text-accent transition-colors">{s.label}</span>
-                <svg className="w-4 h-4 text-border group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+              <Link key={s.href} href={s.href} onClick={() => closeMenu()} className="group flex items-center justify-between py-2 border-b border-border/30">
+                <span className="text-sm font-medium text-muted group-active:text-accent transition-colors">{s.label}</span>
+                <svg className="w-3.5 h-3.5 text-border group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
               </Link>
             ))}
           </div>
@@ -274,13 +274,13 @@ export default function Header() {
               key={link.href}
               href={isHome ? link.href : `/${link.href}`}
               onClick={handleNavClick}
-              className="mob-link group flex items-center justify-between py-4 border-b border-border/50"
+              className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
             >
-              <span className="text-[1.75rem] font-bold tracking-tight group-active:text-accent transition-colors">
+              <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">
                 {link.label}
               </span>
               <svg
-                className="w-5 h-5 text-muted group-active:text-accent transition-all"
+                className="w-4 h-4 text-muted group-active:text-accent transition-all"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -293,10 +293,10 @@ export default function Header() {
           <Link
             href="/blog"
             onClick={() => closeMenu()}
-            className="mob-link group flex items-center justify-between py-4 border-b border-border/50"
+            className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
           >
-            <span className="text-[1.75rem] font-bold tracking-tight group-active:text-accent transition-colors">Blog</span>
-            <svg className="w-5 h-5 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+            <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">Blog</span>
+            <svg className="w-4 h-4 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
           </Link>
 
           <button
@@ -306,10 +306,10 @@ export default function Header() {
                 window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
               });
             }}
-            className="mob-cta mt-8 w-full h-14 rounded-full bg-foreground text-white text-base font-semibold active:scale-[0.98] transition-transform cursor-pointer flex items-center justify-center gap-2"
+            className="mob-cta mt-6 w-full h-12 rounded-full bg-foreground text-white text-sm font-semibold active:scale-[0.98] transition-transform cursor-pointer flex items-center justify-center gap-2"
           >
             Start a project
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
             </svg>
           </button>
