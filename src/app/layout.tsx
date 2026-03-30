@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
+import ChatWidget from "@/components/ChatWidget";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -236,6 +237,7 @@ export default function RootLayout({
       </head>
       <body className="overflow-x-hidden">
         {children}
+        <ChatWidget />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV9RPB7R6L"
           strategy="afterInteractive"
