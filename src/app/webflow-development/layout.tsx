@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Webflow Development Agency for Startups",
   description:
-    "We build pixel-perfect Webflow sites from Figma — landing pages in 7 days, multi-page sites in 2 weeks. Fast, clean, SEO-ready.",
+    "We build pixel-perfect Webflow sites from Figma - landing pages in 7 days, multi-page sites in 2 weeks. Fast, clean, SEO-ready.",
   keywords: [
     "Webflow development",
     "Webflow agency",
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     url: "/webflow-development",
     title: "Webflow Development Agency for Startups | Kodo",
     description:
-      "Pixel-perfect Webflow sites from Figma — landing pages in 7 days, multi-page sites in 2 weeks.",
-    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo — Webflow Development" }],
+      "Pixel-perfect Webflow sites from Figma - landing pages in 7 days, multi-page sites in 2 weeks.",
+    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - Webflow Development" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Webflow Development Agency for Startups | Kodo",
     description:
-      "Pixel-perfect Webflow sites from Figma — fast, clean, SEO-ready.",
+      "Pixel-perfect Webflow sites from Figma - fast, clean, SEO-ready.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -41,7 +41,7 @@ const jsonLd = {
       name: "Webflow Website Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "We build pixel-perfect Webflow sites from Figma — landing pages in 7 days, multi-page sites in 2 weeks. Fast, clean, SEO-ready.",
+        "We build pixel-perfect Webflow sites from Figma - landing pages in 7 days, multi-page sites in 2 weeks. Fast, clean, SEO-ready.",
       serviceType: "Web Development",
       url: "https://kodo.build/webflow-development",
       offers: [

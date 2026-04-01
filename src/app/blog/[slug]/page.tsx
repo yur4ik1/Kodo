@@ -101,7 +101,7 @@ export default function BlogPostPage() {
                   Have a project in mind?
                 </h2>
                 <p className="text-white/60 mb-8 max-w-md mx-auto">
-                  Tell us about your idea — we&apos;ll get back to you with a
+                  Tell us about your idea - we&apos;ll get back to you with a
                   clear plan and timeline within 24 hours.
                 </p>
                 <MagneticButton strength={0.25}>

@@ -21,17 +21,17 @@ const features = [
   {
     title: "Custom HubSpot themes",
     description:
-      "We build fully custom HubSpot themes from your Figma design — pixel-perfect, responsive, and easy for your team to manage.",
+      "We build fully custom HubSpot themes from your Figma design - pixel-perfect, responsive, and easy for your team to manage.",
   },
   {
     title: "Custom modules",
     description:
-      "Need specific functionality? We build custom HubSpot modules — pricing tables, interactive tools, dynamic content, anything you need.",
+      "Need specific functionality? We build custom HubSpot modules - pricing tables, interactive tools, dynamic content, anything you need.",
   },
   {
     title: "Full-service delivery",
     description:
-      "From Figma to live HubSpot site — we handle design implementation, module development, and CMS setup so your team can hit the ground running.",
+      "From Figma to live HubSpot site - we handle design implementation, module development, and CMS setup so your team can hit the ground running.",
   },
 ];
 
@@ -56,8 +56,8 @@ const buildItems = [
 ];
 
 const steps = [
-  { number: "01", title: "You share your Figma design or brief", description: "Send us your design file, references, or a written brief — we'll take it from there." },
-  { number: "02", title: "We review and send a proposal in 24h", description: "Clear scope, timeline, and price — no guesswork." },
+  { number: "01", title: "You share your Figma design or brief", description: "Send us your design file, references, or a written brief - we'll take it from there." },
+  { number: "02", title: "We review and send a proposal in 24h", description: "Clear scope, timeline, and price - no guesswork." },
   { number: "03", title: "We build the theme or module", description: "Development with regular async updates so you always know what's happening." },
   { number: "04", title: "You test in HubSpot sandbox", description: "Review everything in your own HubSpot environment before going live." },
   { number: "05", title: "We launch and hand off with documentation", description: "Your team gets full documentation so they can manage everything independently." },
@@ -94,11 +94,11 @@ const plans = [
 const faqs = [
   {
     q: "Can you build any design in HubSpot?",
-    a: "Yes. If you have a Figma file, we can build it as a HubSpot theme or set of modules — any layout, any design style.",
+    a: "Yes. If you have a Figma file, we can build it as a HubSpot theme or set of modules - any layout, any design style.",
   },
   {
     q: "Can you build custom functionality in HubSpot?",
-    a: "Yes. We build custom modules with any functionality — interactive tools, dynamic content, custom forms, pricing calculators and more.",
+    a: "Yes. We build custom modules with any functionality - interactive tools, dynamic content, custom forms, pricing calculators and more.",
   },
   {
     q: "Do you work with existing HubSpot sites?",
@@ -201,7 +201,7 @@ function HeroSection() {
         </h1>
 
         <p className="hs-hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          We build HubSpot themes and custom modules from scratch — any design from
+          We build HubSpot themes and custom modules from scratch - any design from
           Figma, any functionality your marketing team needs.
         </p>
 
@@ -435,7 +435,7 @@ function ProcessSection() {
               From Figma to live HubSpot site
             </h2>
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
-              A clear, efficient process — you always know what&apos;s happening.
+              A clear, efficient process - you always know what&apos;s happening.
             </p>
             <div className="process-desc">
               <MagneticButton>
@@ -515,10 +515,10 @@ function CaseStudySection() {
               </span>
             </div>
             <h3 className="case-el text-2xl md:text-3xl font-bold tracking-tight text-white mb-4 leading-[1.15] text-balance">
-              SOAX — migrated from HubSpot to Next.js
+              SOAX - migrated from HubSpot to Next.js
             </h3>
             <p className="case-el text-white/60 text-lg leading-relaxed mb-6 text-pretty">
-              We know HubSpot inside and out — we&apos;ve both built on it and migrated away
+              We know HubSpot inside and out - we&apos;ve both built on it and migrated away
               from it when clients needed more flexibility. This gives us a unique perspective
               on when HubSpot is the right tool and when it&apos;s not.
             </p>
@@ -699,7 +699,7 @@ function BottomCTA() {
               Need a custom HubSpot theme or module?
             </h2>
             <p className="cta-el text-white/60 max-w-2xl mx-auto mb-8 text-pretty text-lg">
-              Tell us what you need — we&apos;ll get back within 24 hours. From $500.
+              Tell us what you need - we&apos;ll get back within 24 hours. From $500.
             </p>
             <div className="cta-el">
               <MagneticButton>

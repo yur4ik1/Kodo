@@ -26,7 +26,36 @@ export default function Contact() {
     <section ref={ref} id="contact" className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="contact-box bg-foreground px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
+          {/* Aurora animated background */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl md:rounded-[2.5rem]">
+            <div
+              className="absolute w-[500px] h-[500px] rounded-full opacity-[0.12] blur-[100px]"
+              style={{
+                background: "radial-gradient(circle, var(--color-accent), transparent 70%)",
+                top: "-20%",
+                left: "-10%",
+                animation: "orbFloat1 12s ease-in-out infinite",
+              }}
+            />
+            <div
+              className="absolute w-[400px] h-[400px] rounded-full opacity-[0.08] blur-[80px]"
+              style={{
+                background: "radial-gradient(circle, #06b6d4, transparent 70%)",
+                bottom: "-15%",
+                right: "-5%",
+                animation: "orbFloat2 15s ease-in-out infinite",
+              }}
+            />
+            <div
+              className="absolute w-[350px] h-[350px] rounded-full opacity-[0.06] blur-[90px]"
+              style={{
+                background: "radial-gradient(circle, #f59e0b, transparent 70%)",
+                top: "30%",
+                left: "50%",
+                animation: "orbFloat3 18s ease-in-out infinite",
+              }}
+            />
+          </div>
           <div className="relative">
             <h2 className="contact-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
               Let&apos;s build something that actually works

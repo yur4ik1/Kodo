@@ -54,7 +54,7 @@ export default function Footer() {
   return (
     <footer className="py-10 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 flex flex-col items-center gap-6 md:flex-row md:justify-between">
-        <Link href="/" aria-label="Kodo — Home">
+        <Link href="/" aria-label="Kodo - Home">
           <Image src="/logo.svg" alt="Kodo" width={88} height={28} />
         </Link>
 

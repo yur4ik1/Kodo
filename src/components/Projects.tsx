@@ -50,7 +50,7 @@ const portfolioProjects = [
     title: "Ninjable",
     tags: ["HubSpot", "Custom Modules"],
     description:
-      "HubSpot-powered marketing site for a gamified HR platform — custom theme, reusable modules, and CMS-driven content for easy team management.",
+      "HubSpot-powered marketing site for a gamified HR platform - custom theme, reusable modules, and CMS-driven content for easy team management.",
     highlights: ["Custom HubSpot theme", "Reusable modules", "CMS-driven content"],
     image: "/portfolio/ninjable-v1.webp",
     url: "https://ninjable.io/",
@@ -198,7 +198,7 @@ export default function Projects() {
             Projects we&apos;re proud of
           </h2>
           <p className="projects-sub text-muted text-lg text-pretty">
-            Recent launches — Webflow, HubSpot, and React / Next.js products we shipped end-to-end.
+            Recent launches - Webflow, HubSpot, and React / Next.js products we shipped end-to-end.
           </p>
         </div>
 

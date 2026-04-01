@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "React & Next.js Development Agency",
   description:
-    "We build custom React and Next.js web apps for startups and SaaS — dashboards, integrations, and scalable interfaces in 3–5 weeks.",
+    "We build custom React and Next.js web apps for startups and SaaS - dashboards, integrations, and scalable interfaces in 3–5 weeks.",
   keywords: [
     "React development agency",
     "Next.js development",
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
     url: "/react-development",
     title: "React & Next.js Development Agency | Kodo",
     description:
-      "Custom React and Next.js web apps for startups and SaaS — dashboards, interfaces, and products built to scale.",
-    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo — React Development" }],
+      "Custom React and Next.js web apps for startups and SaaS - dashboards, interfaces, and products built to scale.",
+    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - React Development" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "React & Next.js Development Agency | Kodo",
     description:
-      "Custom React and Next.js web apps — dashboards, integrations, built to scale.",
+      "Custom React and Next.js web apps - dashboards, integrations, built to scale.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -41,7 +41,7 @@ const jsonLd = {
       name: "Custom React & Next.js App Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "We build custom React and Next.js web apps for startups and SaaS — dashboards, integrations, and scalable interfaces.",
+        "We build custom React and Next.js web apps for startups and SaaS - dashboards, integrations, and scalable interfaces.",
       serviceType: "Web Development",
       url: "https://kodo.build/react-development",
       offers: [

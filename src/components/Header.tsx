@@ -189,7 +189,7 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16 md:h-[72px]">
-          <Link href="/" className="select-none relative z-[60]" aria-label="Kodo — Home">
+          <Link href="/" className="select-none relative z-[60]" aria-label="Kodo - Home">
             <Image src="/logo.svg" alt="Kodo" width={100} height={32} priority />
           </Link>
 

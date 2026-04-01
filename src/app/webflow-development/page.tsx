@@ -21,12 +21,12 @@ const features = [
   {
     title: "Figma to Webflow",
     description:
-      "We build from your Figma file — pixel-perfect, responsive, and ready to launch.",
+      "We build from your Figma file - pixel-perfect, responsive, and ready to launch.",
   },
   {
     title: "CMS & interactions",
     description:
-      "Blog, portfolio, dynamic pages — we set up CMS so your team can manage content without touching code.",
+      "Blog, portfolio, dynamic pages - we set up CMS so your team can manage content without touching code.",
   },
   {
     title: "Fast turnaround",
@@ -42,11 +42,11 @@ const audience = [
 ];
 
 const steps = [
-  { number: "01", title: "You share your Figma file", description: "Send us your design and a brief — we take it from there." },
-  { number: "02", title: "We review and send a proposal in 24h", description: "Clear scope, timeline, and price — no guesswork." },
-  { number: "03", title: "Development starts — daily async updates", description: "You see progress every day via Notion and Loom." },
+  { number: "01", title: "You share your Figma file", description: "Send us your design and a brief - we take it from there." },
+  { number: "02", title: "We review and send a proposal in 24h", description: "Clear scope, timeline, and price - no guesswork." },
+  { number: "03", title: "Development starts - daily async updates", description: "You see progress every day via Notion and Loom." },
   { number: "04", title: "You review and request changes", description: "We iterate until everything is exactly right." },
-  { number: "05", title: "We launch", description: "Your site goes live — fast, responsive, and SEO-ready." },
+  { number: "05", title: "We launch", description: "Your site goes live - fast, responsive, and SEO-ready." },
 ];
 
 const plans = [
@@ -71,11 +71,11 @@ const plans = [
 const faqs = [
   {
     q: "Do I need a Figma file to start?",
-    a: "Not necessarily. If you have a Figma file, we\u2019ll build from it exactly. If not, we can work from a brief and reference sites — or offer a full design + development package.",
+    a: "Not necessarily. If you have a Figma file, we\u2019ll build from it exactly. If not, we can work from a brief and reference sites - or offer a full design + development package.",
   },
   {
     q: "Can you work with my existing Webflow site?",
-    a: "Yes — we can extend, redesign, or optimize existing Webflow projects. We\u2019ll review your current setup and propose the best path forward.",
+    a: "Yes - we can extend, redesign, or optimize existing Webflow projects. We\u2019ll review your current setup and propose the best path forward.",
   },
   {
     q: "Do you set up the CMS?",
@@ -174,7 +174,7 @@ function HeroSection() {
         </h1>
 
         <p className="wf-hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          We turn your Figma designs into fast, responsive Webflow sites — with clean
+          We turn your Figma designs into fast, responsive Webflow sites - with clean
           structure, CMS setup, and animations that actually work.
         </p>
 
@@ -359,7 +359,7 @@ function ProcessSection() {
               From Figma to live site in days
             </h2>
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
-              A clear, efficient process — you always know what&apos;s happening.
+              A clear, efficient process - you always know what&apos;s happening.
             </p>
             <div className="process-desc">
               <MagneticButton>

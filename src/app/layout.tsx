@@ -19,7 +19,7 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kodo.build"),
   title: {
-    default: "Kodo — Webflow, HubSpot & React Development Agency",
+    default: "Kodo - Webflow, HubSpot & React Development Agency",
     template: "%s | Kodo",
   },
   description:
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Kodo",
-    title: "Kodo — Webflow, HubSpot & React Development Agency",
+    title: "Kodo - Webflow, HubSpot & React Development Agency",
     description:
       "Fast, scalable Webflow, HubSpot, and React solutions built for performance, conversion, and long-term growth.",
     images: [
@@ -76,13 +76,13 @@ export const metadata: Metadata = {
         url: "/kodo-gradient-bg.png",
         width: 1200,
         height: 630,
-        alt: "Kodo — Webflow, HubSpot & React Development Agency",
+        alt: "Kodo - Webflow, HubSpot & React Development Agency",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo — Webflow, HubSpot & React Development Agency",
+    title: "Kodo - Webflow, HubSpot & React Development Agency",
     description:
       "Fast, scalable Webflow, HubSpot, and React solutions built for performance and growth.",
     images: ["/kodo-gradient-bg.png"],
@@ -165,7 +165,7 @@ const jsonLd = {
           name: "What if I need design too?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "We work with a designer and offer full-service packages — from idea to launched product.",
+            text: "We work with a designer and offer full-service packages - from idea to launched product.",
           },
         },
         {
@@ -192,7 +192,7 @@ const jsonLd = {
       name: "Webflow Website Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Launch your marketing site in weeks — not months. Fast, responsive, and easy to manage.",
+        "Launch your marketing site in weeks - not months. Fast, responsive, and easy to manage.",
       serviceType: "Web Development",
       url: "https://kodo.build/webflow-development",
     },
@@ -202,7 +202,7 @@ const jsonLd = {
       name: "Custom React App Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Custom React applications — dashboards, SaaS interfaces, and internal tools with scalable architecture.",
+        "Custom React applications - dashboards, SaaS interfaces, and internal tools with scalable architecture.",
       serviceType: "Web Development",
       url: "https://kodo.build/react-development",
     },
@@ -212,7 +212,7 @@ const jsonLd = {
       name: "HubSpot Theme & Module Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Custom HubSpot themes and modules built from scratch — any design, any functionality, fully integrated with HubSpot CMS.",
+        "Custom HubSpot themes and modules built from scratch - any design, any functionality, fully integrated with HubSpot CMS.",
       serviceType: "Web Development",
       url: "https://kodo.build/hubspot-development",
     },

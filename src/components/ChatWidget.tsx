@@ -78,7 +78,7 @@ const BOT_QUESTIONS: Partial<Record<Step, string>> = {
   service: "What kind of project are you looking for?",
   budget: "What's your estimated budget?",
   timeline: "When do you need it done?",
-  brief: "Tell us a bit about your project — what are you building and what's the goal?",
+  brief: "Tell us a bit about your project - what are you building and what's the goal?",
   name: "What's your name?",
   email: "And your email?",
   "contact-method": "How would you prefer us to reach you?",
@@ -139,7 +139,7 @@ export default function ChatWidget() {
   useEffect(() => {
     if (open && step === "welcome" && messages.length === 0) {
       setTimeout(() => {
-        addBotMessage("Hey! 👋 I'm here to help you get started. Let's put together a quick brief — it'll take under a minute.");
+        addBotMessage("Hey! 👋 I'm here to help you get started. Let's put together a quick brief - it'll take under a minute.");
         setTimeout(() => {
           setStep("service");
           addBotMessage(BOT_QUESTIONS.service!);

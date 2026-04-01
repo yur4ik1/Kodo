@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "HubSpot Theme & Module Development",
   description:
-    "Custom HubSpot themes and modules built from your Figma design. Any layout, any functionality — delivered in days, not months.",
+    "Custom HubSpot themes and modules built from your Figma design. Any layout, any functionality - delivered in days, not months.",
   keywords: [
     "HubSpot development",
     "HubSpot theme development",
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
     title: "HubSpot Theme & Module Development | Kodo",
     description:
       "Custom HubSpot themes and modules built from your Figma design. Any layout, any functionality.",
-    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo — HubSpot Development" }],
+    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - HubSpot Development" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "HubSpot Theme & Module Development | Kodo",
     description:
-      "Custom HubSpot themes and modules — any design, any functionality.",
+      "Custom HubSpot themes and modules - any design, any functionality.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -41,7 +41,7 @@ const jsonLd = {
       name: "HubSpot Theme & Module Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Custom HubSpot themes and modules built from scratch — any design from Figma, any functionality your marketing team needs.",
+        "Custom HubSpot themes and modules built from scratch - any design from Figma, any functionality your marketing team needs.",
       serviceType: "Web Development",
       url: "https://kodo.build/hubspot-development",
       offers: [
@@ -56,12 +56,12 @@ const jsonLd = {
         {
           "@type": "Question",
           name: "Can you build any design in HubSpot?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. If you have a Figma file, we can build it as a HubSpot theme or set of modules — any layout, any design style." },
+          acceptedAnswer: { "@type": "Answer", text: "Yes. If you have a Figma file, we can build it as a HubSpot theme or set of modules - any layout, any design style." },
         },
         {
           "@type": "Question",
           name: "Can you build custom functionality in HubSpot?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. We build custom modules with any functionality — interactive tools, dynamic content, custom forms, pricing calculators and more." },
+          acceptedAnswer: { "@type": "Answer", text: "Yes. We build custom modules with any functionality - interactive tools, dynamic content, custom forms, pricing calculators and more." },
         },
         {
           "@type": "Question",

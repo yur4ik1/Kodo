@@ -26,14 +26,43 @@ export default function ValueBlock() {
     <section ref={ref} className="py-20 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="value-box rounded-3xl bg-foreground text-white p-8 md:p-12 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
+          {/* Aurora animated background */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div
+              className="absolute w-[500px] h-[500px] rounded-full opacity-[0.12] blur-[100px]"
+              style={{
+                background: "radial-gradient(circle, var(--color-accent), transparent 70%)",
+                top: "-20%",
+                left: "-10%",
+                animation: "orbFloat1 12s ease-in-out infinite",
+              }}
+            />
+            <div
+              className="absolute w-[400px] h-[400px] rounded-full opacity-[0.08] blur-[80px]"
+              style={{
+                background: "radial-gradient(circle, #06b6d4, transparent 70%)",
+                bottom: "-15%",
+                right: "-5%",
+                animation: "orbFloat2 15s ease-in-out infinite",
+              }}
+            />
+            <div
+              className="absolute w-[350px] h-[350px] rounded-full opacity-[0.06] blur-[90px]"
+              style={{
+                background: "radial-gradient(circle, #f59e0b, transparent 70%)",
+                top: "30%",
+                left: "50%",
+                animation: "orbFloat3 18s ease-in-out infinite",
+              }}
+            />
+          </div>
           <div className="relative">
             <p className="value-label inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/60 mb-4">
               <span className="w-5 h-px bg-accent" />
               Value
             </p>
             <h2 className="value-heading text-3xl md:text-5xl font-bold leading-[1.05] mb-5 text-balance">
-              We don&apos;t just build websites — we build systems.
+              We don&apos;t just build websites - we build systems.
             </h2>
             <p className="value-copy text-white/75 text-lg max-w-3xl leading-relaxed">
               Most agencies focus on design. We focus on performance, scalability, and real business

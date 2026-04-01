@@ -97,7 +97,7 @@ export default function ExitIntentPopup() {
             Before you go...
           </h3>
           <p className="text-muted text-sm leading-relaxed mb-6 max-w-sm mx-auto">
-            Get a <strong className="text-foreground">free website audit</strong> — we&apos;ll review your site&apos;s 
+            Get a <strong className="text-foreground">free website audit</strong> - we&apos;ll review your site&apos;s 
             performance, SEO, and conversion potential. No strings attached.
           </p>
 

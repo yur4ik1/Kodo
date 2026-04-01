@@ -21,17 +21,17 @@ const features = [
   {
     title: "SaaS interfaces",
     description:
-      "Dashboards, admin panels, and customer-facing UIs — designed for clarity and performance.",
+      "Dashboards, admin panels, and customer-facing UIs - designed for clarity and performance.",
   },
   {
     title: "Full-stack integrations",
     description:
-      "Supabase, Stripe, OAuth, third-party APIs — we wire up the backend so everything just works.",
+      "Supabase, Stripe, OAuth, third-party APIs - we wire up the backend so everything just works.",
   },
   {
     title: "Clean, scalable code",
     description:
-      "TypeScript, modular architecture, tested components — built for your team to maintain and extend.",
+      "TypeScript, modular architecture, tested components - built for your team to maintain and extend.",
   },
 ];
 
@@ -43,7 +43,7 @@ const audience = [
 
 const steps = [
   { number: "01", title: "Discovery call", description: "We understand your product, users, and technical requirements." },
-  { number: "02", title: "Architecture & proposal", description: "You get a clear plan — tech stack, timeline, and milestones." },
+  { number: "02", title: "Architecture & proposal", description: "You get a clear plan - tech stack, timeline, and milestones." },
   { number: "03", title: "Sprint-based development", description: "We build in weekly sprints with demos and async updates." },
   { number: "04", title: "Testing & iteration", description: "QA, performance testing, and your feedback baked into every cycle." },
   { number: "05", title: "Launch & handoff", description: "Deployed, documented, and ready for your team to own." },
@@ -84,7 +84,7 @@ const plans = [
 const faqs = [
   {
     q: "What tech stack do you use?",
-    a: "React and Next.js with TypeScript. For backends we typically use Supabase or custom Node.js APIs. Payments go through Stripe. We pick the best tools for your project — no unnecessary complexity.",
+    a: "React and Next.js with TypeScript. For backends we typically use Supabase or custom Node.js APIs. Payments go through Stripe. We pick the best tools for your project - no unnecessary complexity.",
   },
   {
     q: "Can you migrate our existing app?",
@@ -187,7 +187,7 @@ function HeroSection() {
         </h1>
 
         <p className="rx-hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          We build React and Next.js web apps for startups and SaaS — from MVP to production,
+          We build React and Next.js web apps for startups and SaaS - from MVP to production,
           with clean code, real integrations, and fast delivery.
         </p>
 
@@ -376,7 +376,7 @@ function CaseStudySection() {
 
         <div className="case-card bg-white rounded-2xl p-8 md:p-12 max-w-3xl">
           <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-            SOAX — 3x faster after migration
+            SOAX - 3x faster after migration
           </h3>
           <p className="text-muted leading-relaxed mb-6 text-pretty max-w-xl">
             We migrated SOAX&apos;s marketing site from a legacy stack to Next.js with Storyblok CMS.
@@ -438,7 +438,7 @@ function ProcessSection() {
               Structured sprints. Real progress.
             </h2>
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
-              We work in focused cycles — you see real output every week.
+              We work in focused cycles - you see real output every week.
             </p>
             <div className="process-desc">
               <MagneticButton>

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 /* =============================================
-   BRAND COLOR — change --color-accent to restyle 
+   BRAND COLOR - change --color-accent to restyle 
    the entire site AND the fluid smoke animation.
    
    Try:
-     #7c3aed — purple
-     #e85d30 — orange
-     #0ea5e9 — sky blue
-     #10b981 — emerald
-     #f43f5e — rose
-     #eab308 — yellow
-     #6366f1 — indigo
+     #7c3aed - purple
+     #e85d30 - orange
+     #0ea5e9 - sky blue
+     #10b981 - emerald
+     #f43f5e - rose
+     #eab308 - yellow
+     #6366f1 - indigo
    ============================================= */
 
 @theme {
@@ -112,6 +112,8 @@ body {
 .animate-blink {
   animation: blink 1.5s ease-in-out infinite;
 }
+
+
 
 h1, h2, h3, h4 {
   font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;

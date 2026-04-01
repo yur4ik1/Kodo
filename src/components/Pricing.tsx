@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
@@ -66,6 +66,72 @@ const plans = [
   },
 ];
 
+type Plan = (typeof plans)[number];
+
+function GlowCard({ plan }: { plan: Plan }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current || !glowRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    glowRef.current.style.opacity = "1";
+    glowRef.current.style.background = `radial-gradient(300px circle at ${x}px ${y}px, var(--color-accent), transparent 70%)`;
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (glowRef.current) glowRef.current.style.opacity = "0";
+  }, []);
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`pricing-card relative rounded-2xl p-8 bg-white transition-shadow duration-300 ${plan.popular ? "ring-2 ring-accent shadow-lg" : "hover:shadow-lg"}`}
+    >
+      <div
+        ref={glowRef}
+        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 pointer-events-none"
+        style={{ opacity: 0, mixBlendMode: "soft-light" }}
+      />
+      {plan.popular && (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">
+          Popular
+        </span>
+      )}
+      <div className="relative z-[1]">
+        <h3 className="text-lg font-bold tracking-tight mb-1">{plan.name}</h3>
+        <div className="flex items-baseline gap-1 mb-1">
+          <span className="text-xs text-muted">from</span>
+          <span className="text-3xl font-extrabold tracking-tight">{plan.price}</span>
+        </div>
+        <p className="text-sm text-muted mb-6">{plan.timeline}</p>
+
+        <ul className="space-y-3 mb-8">
+          {plan.features.map((f) => (
+            <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/80">
+              <svg className="w-4 h-4 text-accent mt-0.5 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+
+        <button
+          onClick={() => { trackEvent("click_pricing_cta", { plan: plan.name }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project", projectType: plan.projectType, budget: plan.budget } })); }}
+          className={`w-full h-11 rounded-full text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer ${plan.popular ? "bg-accent text-white hover:bg-accent/90" : "bg-foreground text-white hover:bg-foreground/90"}`}
+        >
+          Start for {plan.price}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function Pricing() {
   const onReveal = useCallback((el: HTMLElement) => {
     gsap.fromTo(
@@ -101,40 +167,7 @@ export default function Pricing() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`pricing-card relative rounded-2xl p-8 bg-white transition-shadow duration-300 ${plan.popular ? "ring-2 ring-accent shadow-lg" : "hover:shadow-lg"}`}
-            >
-              {plan.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">
-                  Popular
-                </span>
-              )}
-              <h3 className="text-lg font-bold tracking-tight mb-1">{plan.name}</h3>
-              <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-xs text-muted">from</span>
-                <span className="text-3xl font-extrabold tracking-tight">{plan.price}</span>
-              </div>
-              <p className="text-sm text-muted mb-6">{plan.timeline}</p>
-
-              <ul className="space-y-3 mb-8">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/80">
-                    <svg className="w-4 h-4 text-accent mt-0.5 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                onClick={() => { trackEvent("click_pricing_cta", { plan: plan.name }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project", projectType: plan.projectType, budget: plan.budget } })); }}
-                className={`w-full h-11 rounded-full text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer ${plan.popular ? "bg-accent text-white hover:bg-accent/90" : "bg-foreground text-white hover:bg-foreground/90"}`}
-              >
-                Start for {plan.price}
-              </button>
-            </div>
+            <GlowCard key={plan.name} plan={plan} />
           ))}
         </div>
 

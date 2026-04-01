@@ -10,6 +10,9 @@ const FluidCanvas = dynamic(() => import("./FluidCanvas"), { ssr: false });
 
 export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const stat1Ref = useRef<HTMLSpanElement>(null);
+  const stat2Ref = useRef<HTMLSpanElement>(null);
+  const stat3Ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
@@ -26,14 +29,36 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
           .from(".hero-word", { y: 40, opacity: 0, duration: 0.6, stagger: 0.04 }, "-=0.15")
           .from(".hero-sub", { y: 15, opacity: 0, duration: 0.5 }, "-=0.2")
           .from(".hero-buttons", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2")
-          .from(".hero-note", { y: 8, opacity: 0, duration: 0.3 }, "-=0.15");
+          .from(".hero-note", { y: 8, opacity: 0, duration: 0.3 }, "-=0.15")
+          .add(() => animateCounters(), "-=0.3");
       } else {
         tl.from(".hero-badge", { y: 15, opacity: 0, duration: 0.5 })
           .from(".hero-word", { y: 120, opacity: 0, duration: 1.2, stagger: 0.06 }, "-=0.2")
           .fromTo(".hero-underline path", { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" }, "-=0.5")
           .from(".hero-sub", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4")
           .from(".hero-buttons", { y: 15, opacity: 0, duration: 0.5 }, "-=0.3")
-          .from(".hero-note", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2");
+          .from(".hero-note", { y: 10, opacity: 0, duration: 0.4 }, "-=0.2")
+          .add(() => animateCounters(), "-=0.4");
+      }
+
+      function animateCounters() {
+        const counters = [
+          { ref: stat1Ref, target: 50, suffix: "+" },
+          { ref: stat2Ref, target: 4, suffix: "+" },
+          { ref: stat3Ref, target: 24, suffix: "h" },
+        ];
+        counters.forEach(({ ref, target, suffix }) => {
+          if (!ref.current) return;
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.2,
+            ease: "power2.out",
+            onUpdate: () => {
+              if (ref.current) ref.current.textContent = `${Math.round(obj.val)}${suffix}`;
+            },
+          });
+        });
       }
     }, sectionRef);
     return () => ctx.revert();
@@ -90,7 +115,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         </div>
 
         <p className="hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          From Figma to launch — Webflow, HubSpot, and React sites in days, not months.
+          From Figma to launch - Webflow, HubSpot, and React sites in days, not months.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
@@ -116,17 +141,17 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         <div className="hero-note mt-10 flex flex-col items-center gap-5">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-extrabold tracking-tight">50+</span>
+              <span ref={stat1Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0+</span>
               <span className="text-xs text-muted leading-tight">projects<br/>delivered</span>
             </div>
             <span className="w-px h-8 bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-extrabold tracking-tight">4+</span>
+              <span ref={stat2Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0+</span>
               <span className="text-xs text-muted leading-tight">years of<br/>experience</span>
             </div>
             <span className="w-px h-8 bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span className="text-2xl font-extrabold tracking-tight">24h</span>
+              <span ref={stat3Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0h</span>
               <span className="text-xs text-muted leading-tight">first reply<br/>guaranteed</span>
             </div>
           </div>

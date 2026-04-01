@@ -39,7 +39,7 @@ const services = [
   {
     label: "For fast launch",
     title: "Webflow Websites",
-    description: "Launch your marketing site in weeks — not months.",
+    description: "Launch your marketing site in weeks - not months.",
     tags: ["Fast and responsive", "Easy to manage", "Built for conversions"],
     icon: <WebflowIcon />,
     iconBg: "bg-gradient-to-br from-blue-500 to-indigo-600",
@@ -55,7 +55,7 @@ const services = [
   {
     label: "Ongoing support",
     title: "Maintenance & Retainer",
-    description: "We keep your product running — so you don't worry about it.",
+    description: "We keep your product running - so you don't worry about it.",
     tags: ["Updates & improvements", "Performance optimization", "Long-term support"],
     icon: <SupportIcon />,
     iconBg: "bg-gradient-to-br from-violet-500 to-purple-600",
@@ -63,7 +63,7 @@ const services = [
   {
     label: "HubSpot Development",
     title: "HubSpot Themes & Modules",
-    description: "Custom HubSpot themes and modules built from scratch — any design, any functionality, fully integrated with HubSpot CMS.",
+    description: "Custom HubSpot themes and modules built from scratch - any design, any functionality, fully integrated with HubSpot CMS.",
     tags: ["Custom themes", "Custom modules", "HubSpot CMS"],
     icon: <HubSpotIcon />,
     iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
