@@ -1,16 +1,19 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReveal } from "@/hooks/useReveal";
 import MagneticButton from "./MagneticButton";
 import { trackEvent } from "@/lib/analytics";
 
+gsap.registerPlugin(ScrollTrigger);
+
 const steps = [
   { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
-  { number: "02", title: "Clear plan", description: "You get a simple, structured solution — no overengineering." },
+  { number: "02", title: "Clear plan", description: "You get a simple, structured solution - no overengineering." },
   { number: "03", title: "Build", description: "We develop fast, with focus on performance." },
-  { number: "04", title: "Launch", description: "Your website goes live — ready to bring results." },
+  { number: "04", title: "Launch", description: "Your website goes live - ready to bring results." },
   { number: "05", title: "Support", description: "We stay with you if needed." },
 ];
 
@@ -29,6 +32,65 @@ export default function Process() {
   }, []);
 
   const ref = useReveal(onReveal, 0.06);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!timelineRef.current || !lineRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Animate the progress line growing as user scrolls
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: timelineRef.current,
+            start: "top 70%",
+            end: "bottom 60%",
+            scrub: 0.5,
+          },
+        }
+      );
+
+      // Activate each dot as the line reaches it
+      const dots = timelineRef.current!.querySelectorAll(".timeline-dot");
+      dots.forEach((dot, i) => {
+        gsap.to(dot, {
+          scale: 1,
+          backgroundColor: "var(--color-accent)",
+          scrollTrigger: {
+            trigger: dot,
+            start: "top 70%",
+            toggleActions: "play none none reverse",
+          },
+          duration: 0.4,
+          ease: "back.out(2)",
+        });
+
+        // Pulse ring animation
+        const ring = dot.querySelector(".dot-ring");
+        if (ring) {
+          gsap.to(ring, {
+            scale: 1.8,
+            opacity: 0,
+            scrollTrigger: {
+              trigger: dot,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+            duration: 0.6,
+            ease: "power2.out",
+            delay: 0.15,
+          });
+        }
+      });
+    }, timelineRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section ref={ref} id="process" className="py-24 md:py-32">
@@ -60,13 +122,27 @@ export default function Process() {
             </div>
           </div>
 
-          <div className="relative">
+          <div ref={timelineRef} className="relative md:pl-10">
+            {/* Animated progress line */}
+            <div className="absolute left-[15px] top-[56px] bottom-[56px] w-[2px] bg-border hidden md:block">
+              <div
+                ref={lineRef}
+                className="absolute inset-0 w-full bg-accent origin-top"
+                style={{ transformOrigin: "top", transform: "scaleY(0)" }}
+              />
+            </div>
+
             <div className="space-y-0">
               {steps.map((step, i) => (
                 <div
                   key={step.number}
-                  className={`process-step group relative flex gap-6 py-7 ${i < steps.length - 1 ? "border-b border-border" : ""}`}
+                  className={`process-step group relative flex gap-6 py-7 ${i < steps.length - 1 ? "border-b border-border md:border-b-0" : ""}`}
                 >
+                  {/* Timeline dot */}
+                  <div className="timeline-dot absolute left-[-32.5px] top-[47.5px] w-[17px] h-[17px] rounded-full bg-border border-4 border-background z-10 hidden md:flex items-center justify-center" style={{ transform: "scale(0.6)" }}>
+                    <div className="dot-ring absolute w-[240%] h-[240%] rounded-full bg-accent/20" />
+                  </div>
+                  
                   <div className="relative flex-none">
                     <span className="block w-14 h-14 rounded-2xl bg-accent/[0.08] text-accent font-bold text-xl flex items-center justify-center group-hover:bg-accent/[0.14] transition-colors duration-300">
                       {step.number}
