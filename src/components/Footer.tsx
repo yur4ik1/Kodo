@@ -1,4 +1,8 @@
+"use client";
+
+import { useCallback } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 
 const sectionLinks = [
@@ -16,6 +20,37 @@ const pageLinks = [
 ];
 
 export default function Footer() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
+
+  const handleSectionClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      const href = e.currentTarget.getAttribute("href") || "";
+      const hash = href.includes("#") ? "#" + href.split("#")[1] : "";
+      if (!hash) return;
+
+      const id = hash.replace("#", "");
+      const tryScroll = (attempts = 0) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        } else if (attempts < 20) {
+          setTimeout(() => tryScroll(attempts + 1), 100);
+        }
+      };
+
+      if (isHome) {
+        tryScroll();
+      } else {
+        router.push("/");
+        setTimeout(tryScroll, 300);
+      }
+    },
+    [isHome, router]
+  );
+
   return (
     <footer className="py-10 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 flex flex-col items-center gap-6 md:flex-row md:justify-between">
@@ -25,7 +60,7 @@ export default function Footer() {
 
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Footer navigation">
           {sectionLinks.map((link) => (
-            <a key={link.href} href={link.href} className="text-sm text-muted hover:text-foreground transition-colors">
+            <a key={link.href} href={link.href} onClick={handleSectionClick} className="text-sm text-muted hover:text-foreground transition-colors">
               {link.label}
             </a>
           ))}

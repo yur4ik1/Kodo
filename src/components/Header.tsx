@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import gsap from "gsap";
 import MagneticButton from "./MagneticButton";
@@ -24,6 +24,7 @@ const navLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -132,18 +133,48 @@ export default function Header() {
     };
   }, []);
 
+  const scrollToHash = useCallback((hash: string) => {
+    const id = hash.replace(/^\/?#/, "");
+    const tryScroll = (attempts = 0) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+      } else if (attempts < 20) {
+        setTimeout(() => tryScroll(attempts + 1), 100);
+      }
+    };
+    tryScroll();
+  }, []);
+
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>) => {
       e.preventDefault();
-      const href = e.currentTarget.getAttribute("href");
-      closeMenu(() => {
-        if (href) {
-          const el = document.querySelector(href);
-          if (el) el.scrollIntoView({ behavior: "smooth" });
+      const href = e.currentTarget.getAttribute("href") || "";
+      const hash = href.includes("#") ? "#" + href.split("#")[1] : "";
+
+      const doScroll = () => {
+        if (hash) scrollToHash(hash);
+      };
+
+      if (menuOpen) {
+        closeMenu(() => {
+          if (!isHome && hash) {
+            router.push("/");
+            setTimeout(doScroll, 300);
+          } else {
+            doScroll();
+          }
+        });
+      } else {
+        if (!isHome && hash) {
+          router.push("/");
+          setTimeout(doScroll, 300);
+        } else {
+          doScroll();
         }
-      });
+      }
     },
-    [closeMenu]
+    [closeMenu, menuOpen, isHome, router, scrollToHash]
   );
 
   return (
@@ -170,6 +201,7 @@ export default function Header() {
             >
               <a
                 href={isHome ? "#services" : "/#services"}
+                onClick={handleNavClick}
                 className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group inline-flex items-center gap-1"
               >
                 Services
@@ -190,6 +222,7 @@ export default function Header() {
               <a
                 key={link.href}
                 href={isHome ? link.href : `/${link.href}`}
+                onClick={handleNavClick}
                 className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
               >
                 {link.label}

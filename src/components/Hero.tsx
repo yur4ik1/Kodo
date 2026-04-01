@@ -8,7 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 
 const FluidCanvas = dynamic(() => import("./FluidCanvas"), { ssr: false });
 
-export default function Hero() {
+export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "power4.out", force3D: true },
-        delay: 1.4,
+        delay: skipDelay ? 0 : 1.4,
       });
 
       if (isMobile) {

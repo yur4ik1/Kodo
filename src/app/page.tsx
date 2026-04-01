@@ -21,11 +21,15 @@ const Footer = dynamic(() => import("@/components/Footer"));
 const ExitIntentPopup = dynamic(() => import("@/components/ExitIntentPopup"), { ssr: false });
 const StickyMobileCTA = dynamic(() => import("@/components/StickyMobileCTA"), { ssr: false });
 
+/* Resets on page refresh (JS reloads), persists during client-side navigation */
+let hasLoadedOnce = false;
+
 export default function Home() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!hasLoadedOnce);
 
   const handlePreloaderComplete = useCallback(() => {
     setLoading(false);
+    hasLoadedOnce = true;
   }, []);
 
   useEffect(() => {
@@ -64,7 +68,7 @@ export default function Home() {
       <SmoothScroll>
         <Header />
         <main>
-          <Hero />
+          <Hero skipDelay={!loading} />
 
           <Services />
           <Projects />
