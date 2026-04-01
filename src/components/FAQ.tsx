@@ -99,22 +99,7 @@ export default function FAQ() {
               Everything you need to know about the product, billing, and our workflow.
             </p>
 
-            {/* Abstract animated Illustration */}
-            <div className="faq-heading relative w-full aspect-square max-w-[280px] hidden md:block opacity-80 mix-blend-multiply dark:mix-blend-screen">
-              <div className="absolute inset-0 bg-accent/20 blur-[60px] rounded-full animate-pulse-slow"></div>
-              <svg className="w-full h-full animate-[spin_40s_linear_infinite]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g className="origin-center">
-                  <path d="M100 10C149.706 10 190 50.2944 190 100C190 149.706 149.706 190 100 190C50.2944 190 10 149.706 10 100C10 50.2944 50.2944 10 100 10Z" stroke="var(--color-accent)" strokeWidth="1" strokeDasharray="4 8" className="opacity-30 animate-[spin_20s_linear_infinite_reverse] origin-center" />
-                  <path d="M100 25C141.421 25 175 58.5786 175 100C175 141.421 141.421 175 100 175C58.5786 175 25 141.421 25 100C25 58.5786 58.5786 25 100 25Z" stroke="currentColor" strokeWidth="2" className="text-border origin-center" />
-                  <path d="M100 40C133.137 40 160 66.8629 160 100C160 133.137 133.137 160 100 160C66.8629 160 40 133.137 40 100C40 66.8629 66.8629 40 100 40Z" stroke="var(--color-accent)" strokeWidth="2" className="opacity-50 origin-center animate-[spin_10s_linear_infinite]" />
-                  <ellipse cx="100" cy="100" rx="90" ry="30" stroke="currentColor" strokeWidth="1" transform="rotate(45 100 100)" className="text-border" />
-                  <ellipse cx="100" cy="100" rx="90" ry="30" stroke="currentColor" strokeWidth="1" transform="rotate(-45 100 100)" className="text-border" />
-                  <ellipse cx="100" cy="100" rx="90" ry="30" stroke="var(--color-accent)" strokeWidth="1.5" transform="rotate(90 100 100)" className="opacity-70" />
-                  {/* Glowing core */}
-                  <circle cx="100" cy="100" r="10" fill="var(--color-accent)" className="animate-pulse" />
-                </g>
-              </svg>
-            </div>
+
 
             <div className="faq-heading mt-10">
               <p className="text-sm font-semibold mb-3">Still have questions?</p>
