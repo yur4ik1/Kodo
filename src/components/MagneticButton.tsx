@@ -41,7 +41,7 @@ export default function MagneticButton({ children, className = "", strength = 0.
     <div
       ref={ref}
       data-magnetic
-      className={`transition-transform duration-300 ease-out ${className}`}
+      className={`inline-block transition-transform duration-300 ease-out ${className}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
