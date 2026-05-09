@@ -72,7 +72,7 @@ export default function ExitIntentPopup() {
         className="fixed inset-0 z-[9999] flex items-center justify-center p-4 pointer-events-none"
       >
         <div
-          className="bg-white rounded-2xl md:rounded-3xl shadow-2xl max-w-md w-full p-8 md:p-10 text-center pointer-events-auto relative"
+          className="bg-card border border-border rounded-2xl md:rounded-3xl shadow-2xl max-w-md w-full p-8 md:p-10 text-center pointer-events-auto relative"
           style={{ animation: "fadeSlideIn 0.4s ease" }}
         >
           {/* Close button */}
@@ -103,7 +103,7 @@ export default function ExitIntentPopup() {
 
           <button
             onClick={handleCTA}
-            className="w-full h-12 rounded-full bg-foreground text-white font-semibold text-base hover:bg-foreground/90 transition-all active:scale-[0.98] cursor-pointer mb-3"
+            className="w-full h-12 rounded-full btn--gold font-semibold text-base transition-all active:scale-[0.98] cursor-pointer mb-3"
           >
             Get my free audit →
           </button>

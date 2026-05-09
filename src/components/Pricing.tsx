@@ -90,15 +90,17 @@ function GlowCard({ plan }: { plan: Plan }) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className={`pricing-card relative rounded-2xl p-8 bg-white transition-shadow duration-300 ${plan.popular ? "ring-2 ring-accent shadow-lg" : "hover:shadow-lg"}`}
+      className={`pricing-card relative rounded-2xl p-8 bg-card border border-border/40 ${
+        plan.popular ? "ring-2 ring-accent shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]" : ""
+      }`}
     >
       <div
         ref={glowRef}
-        className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 pointer-events-none"
-        style={{ opacity: 0, mixBlendMode: "soft-light" }}
+        className="pricing-glow-layer absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 pointer-events-none"
+        style={{ opacity: 0 }}
       />
       {plan.popular && (
-        <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-accent text-white text-xs font-bold uppercase tracking-wider">
+        <span className="pricing-popular-badge absolute -top-3 left-1/2 -translate-x-1/2 z-[2] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
           Popular
         </span>
       )}
@@ -123,7 +125,7 @@ function GlowCard({ plan }: { plan: Plan }) {
 
         <button
           onClick={() => { trackEvent("click_pricing_cta", { plan: plan.name }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project", projectType: plan.projectType, budget: plan.budget } })); }}
-          className={`w-full h-11 rounded-full text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer ${plan.popular ? "bg-accent text-white hover:bg-accent/90" : "bg-foreground text-white hover:bg-foreground/90"}`}
+          className={`w-full h-11 rounded-full text-sm font-semibold transition-all active:scale-[0.98] cursor-pointer btn--gold`}
         >
           Start for {plan.price}
         </button>
@@ -162,6 +164,10 @@ export default function Pricing() {
           </h2>
           <p className="pricing-sub text-muted text-lg">
             No hidden fees. No surprises.
+          </p>
+          <p className="pricing-sub text-muted text-sm max-w-xl mx-auto mt-4 leading-relaxed">
+            Each tier lists what&apos;s included and how many revision rounds you get. Scope is fixed before kickoff; if
+            you need more later, we quote it separately so you always know what you&apos;re paying for.
           </p>
         </div>
 

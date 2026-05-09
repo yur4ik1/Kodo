@@ -61,7 +61,7 @@ export default function Testimonials() {
               <Stars />
               <p className="text-[15px] leading-relaxed mb-8 text-pretty">&ldquo;{t.quote}&rdquo;</p>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-foreground text-white text-xs font-bold flex items-center justify-center">{t.initials}</div>
+                <div className="w-10 h-10 rounded-full bg-accent text-accent-foreground text-xs font-bold flex items-center justify-center">{t.initials}</div>
                 <div>
                   <p className="text-sm font-semibold leading-tight">{t.name}</p>
                   <p className="text-xs text-muted mt-0.5">{t.title}</p>

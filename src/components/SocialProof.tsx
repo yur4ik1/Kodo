@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 
@@ -37,10 +38,20 @@ const stats = [
   { value: "3x", label: "Faster load times (SOAX case)" },
 ];
 
+const trustLinks = [
+  {
+    href: "https://www.linkedin.com/in/yurii-kachan-37919a224/",
+    label: "LinkedIn",
+    external: true,
+  },
+  { href: "/blog/soax-case-study", label: "SOAX case study", external: false },
+  { href: "/about", label: "How we work", external: false },
+] as const;
+
 export default function SocialProof() {
   const onReveal = useCallback((el: HTMLElement) => {
     gsap.fromTo(
-      el.querySelectorAll(".sp-label, .sp-heading"),
+      el.querySelectorAll(".sp-label, .sp-heading, .sp-trust, .sp-trust-note"),
       { y: 30, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
     );
@@ -70,11 +81,43 @@ export default function SocialProof() {
           <h2 className="sp-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] text-balance">
             Trusted by builders
           </h2>
+          <nav
+            className="sp-trust mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3"
+            aria-label="Trust and proof"
+          >
+            {trustLinks.map((item) =>
+              item.external ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-card px-4 py-2 text-xs font-medium text-foreground/80 hover:border-accent/40 hover:text-accent transition-colors"
+                >
+                  {item.label}
+                  <svg className="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center rounded-full border border-border/60 bg-card px-4 py-2 text-xs font-medium text-foreground/80 hover:border-accent/40 hover:text-accent transition-colors"
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
+          </nav>
+          <p className="sp-trust-note mt-4 text-xs text-muted max-w-md mx-auto leading-relaxed">
+            Published migration write-up plus direct profile — so you can verify who you&apos;re hiring.
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-5 mb-16">
           {testimonials.map((t) => (
-            <div key={t.name} className="sp-card bg-white rounded-2xl p-8">
+            <div key={t.name} className="sp-card bg-card border border-border/40 rounded-2xl p-8">
               <svg className="w-7 h-7 text-accent/25 mb-4" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
               </svg>
@@ -102,6 +145,11 @@ export default function SocialProof() {
             </div>
           ))}
         </div>
+
+        <p className="text-center text-xs text-muted mt-12 max-w-lg mx-auto leading-relaxed">
+          Quotes reflect feedback from real client work. Outcomes depend on scope, timeline, and market — we&apos;ll
+          always be upfront about what&apos;s realistic.
+        </p>
       </div>
     </section>
   );

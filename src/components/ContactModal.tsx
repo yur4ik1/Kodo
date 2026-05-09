@@ -192,7 +192,7 @@ export default function ContactModal() {
             <p className="text-sm text-muted mb-6">We&apos;ll get back to you within 24 hours.</p>
             <button
               onClick={close}
-              className="h-10 px-6 rounded-full bg-foreground text-white text-sm font-semibold hover:bg-foreground/90 transition-all cursor-pointer"
+              className="h-10 px-6 rounded-full btn--gold text-sm font-semibold transition-all cursor-pointer"
             >
               Close
             </button>
@@ -269,7 +269,7 @@ export default function ContactModal() {
                     onClick={() => setContactMethod(m.id)}
                     className={`flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                       contactMethod === m.id
-                        ? "bg-accent text-white border-accent"
+                        ? "bg-accent text-accent-foreground border-accent"
                         : "bg-surface text-foreground/70 border-border hover:border-foreground/20"
                     }`}
                   >
@@ -310,7 +310,7 @@ export default function ContactModal() {
             <button
               type="submit"
               disabled={sending}
-              className="w-full h-11 rounded-full bg-foreground text-white text-sm font-semibold hover:bg-foreground/90 transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
+              className="w-full h-11 rounded-full btn--gold text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
             >
               {sending ? (
                 <>

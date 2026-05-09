@@ -34,7 +34,7 @@ const defaultConfig: FluidConfig = {
   SPLAT_RADIUS: 0.2,
   SHADING: true,
   COLORFUL: true,
-  BACK_COLOR: { r: 255, g: 255, b: 255 },
+  BACK_COLOR: { r: 10, g: 10, b: 10 },
   TRANSPARENT: false,
   BLOOM: true,
   BLOOM_ITERATIONS: 8,
@@ -52,7 +52,17 @@ export default function FluidCanvas({ className = "" }: { className?: string }) 
     canvas.width = canvas.clientWidth;
     canvas.height = canvas.clientHeight;
 
-    const config = { ...defaultConfig };
+    const config = {
+      ...defaultConfig,
+      BACK_COLOR: (() => {
+        const s = getComputedStyle(document.documentElement);
+        const r = parseInt(s.getPropertyValue("--fluid-back-r").trim(), 10);
+        const g = parseInt(s.getPropertyValue("--fluid-back-g").trim(), 10);
+        const b = parseInt(s.getPropertyValue("--fluid-back-b").trim(), 10);
+        if ([r, g, b].every((n) => Number.isFinite(n))) return { r, g, b };
+        return { r: 247, g: 247, b: 247 };
+      })(),
+    };
 
     const pointers = [
       {

@@ -5,10 +5,12 @@ import gsap from "gsap";
 import dynamic from "next/dynamic";
 import MagneticButton from "./MagneticButton";
 import { trackEvent } from "@/lib/analytics";
+import { useTheme } from "./ThemeProvider";
 
 const FluidCanvas = dynamic(() => import("./FluidCanvas"), { ssr: false });
 
 export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
+  const { resolvedTheme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
   const stat1Ref = useRef<HTMLSpanElement>(null);
   const stat2Ref = useRef<HTMLSpanElement>(null);
@@ -71,7 +73,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
     >
       <div className="absolute inset-0 z-0" aria-hidden="true" suppressHydrationWarning>
         <div className="hidden md:block w-full h-full" suppressHydrationWarning>
-          <FluidCanvas className="w-full h-full" />
+          <FluidCanvas key={resolvedTheme} className="w-full h-full" />
         </div>
       </div>
 
@@ -120,7 +122,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
           <MagneticButton>
-            <button onClick={() => { trackEvent("click_start_project", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer">
+            <button onClick={() => { trackEvent("click_start_project", { section: "hero" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }} className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer">
               Start a project
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />

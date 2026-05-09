@@ -96,11 +96,11 @@ export default function BlogPostPage() {
 
           <section ref={ctaRef} className="pb-24 md:pb-32">
             <div className="mx-auto max-w-3xl px-6">
-              <div className="bg-foreground rounded-2xl p-8 md:p-12 text-center">
+              <div className="rounded-2xl p-8 md:p-12 text-center premium-panel">
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-3">
                   Have a project in mind?
                 </h2>
-                <p className="text-white/60 mb-8 max-w-md mx-auto">
+                <p className="text-neutral-300 mb-8 max-w-md mx-auto">
                   Tell us about your idea - we&apos;ll get back to you with a
                   clear plan and timeline within 24 hours.
                 </p>
@@ -116,7 +116,7 @@ export default function BlogPostPage() {
                         })
                       );
                     }}
-                    className="inline-flex items-center gap-2 h-12 px-8 text-sm font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
+                    className="inline-flex items-center gap-2 h-12 px-8 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                   >
                     Start a project
                     <svg

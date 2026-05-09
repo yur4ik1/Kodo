@@ -148,7 +148,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
           }`}
         >
           <svg
-            className={`w-3.5 h-3.5 transition-colors ${open ? "text-white" : "text-muted"}`}
+            className={`w-3.5 h-3.5 transition-colors ${open ? "text-accent-foreground" : "text-muted"}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -212,7 +212,7 @@ function HeroSection() {
                 trackEvent("click_start_project", { section: "hubspot_hero" });
                 openContactModal();
               }}
-              className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
             >
               Start a project
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -299,7 +299,7 @@ function FeaturesSection() {
 
         <div className="grid md:grid-cols-3 gap-5">
           {features.map((f) => (
-            <div key={f.title} className="feat-card bg-white rounded-2xl p-8">
+            <div key={f.title} className="feat-card bg-card border border-border/40 rounded-2xl p-8">
               <h3 className="text-xl font-bold mb-3 tracking-tight">{f.title}</h3>
               <p className="text-sm text-muted leading-relaxed text-pretty">{f.description}</p>
             </div>
@@ -444,7 +444,7 @@ function ProcessSection() {
                     trackEvent("click_start_project", { section: "hubspot_process" });
                     openContactModal();
                   }}
-                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -505,19 +505,20 @@ function CaseStudySection() {
   return (
     <section ref={ref} className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="case-card bg-foreground rounded-2xl md:rounded-[2.5rem] px-6 py-12 md:px-16 md:py-16 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
+        <div
+          className="case-card premium-panel rounded-2xl md:rounded-[2.5rem] px-6 py-12 md:px-16 md:py-16 relative overflow-hidden"
+        >
           <div className="relative max-w-2xl">
             <div className="case-el mb-6">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 text-sm font-medium text-white/60">
-                <span className="w-2 h-2 rounded-full bg-accent" />
+                <span className="w-2 h-2 rounded-full bg-amber-300" />
                 CASE STUDY
               </span>
             </div>
             <h3 className="case-el text-2xl md:text-3xl font-bold tracking-tight text-white mb-4 leading-[1.15] text-balance">
               SOAX - migrated from HubSpot to Next.js
             </h3>
-            <p className="case-el text-white/60 text-lg leading-relaxed mb-6 text-pretty">
+            <p className="case-el text-neutral-300 text-lg leading-relaxed mb-6 text-pretty">
               We know HubSpot inside and out - we&apos;ve both built on it and migrated away
               from it when clients needed more flexibility. This gives us a unique perspective
               on when HubSpot is the right tool and when it&apos;s not.
@@ -526,7 +527,7 @@ function CaseStudySection() {
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-full bg-white/[0.08] text-white/70 text-sm font-medium"
+                  className="px-3 py-1 rounded-full bg-black/35 border border-white/10 text-white/75 text-sm font-medium"
                 >
                   {tag}
                 </span>
@@ -535,7 +536,7 @@ function CaseStudySection() {
             <div className="case-el">
               <Link
                 href="/blog/soax-case-study"
-                className="inline-flex items-center gap-2 text-accent font-semibold hover:underline"
+                className="inline-flex items-center gap-2 text-amber-300 font-semibold hover:underline"
               >
                 Read the case study
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -583,12 +584,12 @@ function PricingSection() {
           {plans.map((plan) => (
             <div
               key={plan.name}
-              className={`pricing-card bg-white rounded-2xl p-8 relative ${
-                plan.popular ? "ring-2 ring-accent" : ""
+              className={`pricing-card bg-card border border-border/40 rounded-2xl p-8 relative ${
+                plan.popular ? "ring-2 ring-accent shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]" : ""
               }`}
             >
               {plan.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-accent text-white text-xs font-semibold">
+                <span className="pricing-popular-badge absolute -top-3 left-1/2 -translate-x-1/2 z-[2] px-3 py-0.5 rounded-full text-xs font-semibold">
                   Most popular
                 </span>
               )}
@@ -621,7 +622,7 @@ function PricingSection() {
                   trackEvent("click_pricing_cta", { plan: plan.name, page: "hubspot" });
                   openContactModal({ projectType: plan.projectType, budget: plan.budget });
                 }}
-                className="w-full h-11 rounded-full text-sm font-semibold bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full h-11 rounded-full text-sm font-semibold btn--gold transition-all active:scale-[0.98] cursor-pointer"
               >
                 Start for {plan.price}
               </button>
@@ -662,7 +663,7 @@ function FAQSection() {
           </h2>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 md:p-8">
+        <div className="bg-card border border-border/40 rounded-2xl p-6 md:p-8">
           {faqs.map((faq) => (
             <div key={faq.q} className="faq-item">
               <FAQItem q={faq.q} a={faq.a} />
@@ -692,13 +693,12 @@ function BottomCTA() {
   return (
     <section ref={ref} className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="cta-box bg-foreground px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
+        <div className="cta-box premium-panel px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
           <div className="relative">
             <h2 className="cta-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
               Need a custom HubSpot theme or module?
             </h2>
-            <p className="cta-el text-white/60 max-w-2xl mx-auto mb-8 text-pretty text-lg">
+            <p className="cta-el text-neutral-300 max-w-2xl mx-auto mb-8 text-pretty text-lg">
               Tell us what you need - we&apos;ll get back within 24 hours. From $500.
             </p>
             <div className="cta-el">
@@ -708,7 +708,7 @@ function BottomCTA() {
                     trackEvent("click_start_project", { section: "hubspot_bottom_cta" });
                     openContactModal();
                   }}
-                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -728,7 +728,7 @@ function BottomCTA() {
 
 export default function HubSpotDevelopmentPage() {
   return (
-    <div style={{ "--color-accent": "#FF7A59" } as React.CSSProperties}>
+    <div>
       <CustomCursor />
       <ContactModal />
       <ExitIntentPopup />

@@ -1,27 +1,127 @@
 @import "tailwindcss";
 
-/* =============================================
-   BRAND COLOR - change --color-accent to restyle 
-   the entire site AND the fluid smoke animation.
-   
-   Try:
-     #7c3aed - purple
-     #e85d30 - orange
-     #0ea5e9 - sky blue
-     #10b981 - emerald
-     #f43f5e - rose
-     #eab308 - yellow
-     #6366f1 - indigo
-   ============================================= */
+/* Class-based dark mode (html.dark) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens — light default; .dark overrides. */
+
+:root {
+  /* Warm light theme — paper / stone, not cold gray */
+  --app-background: #faf8f5;
+  --app-foreground: #1c1917;
+  --app-surface: #f4f0eb;
+  --app-card: #fffcf9;
+  --app-muted: #78716c;
+  --app-border: #e7e0d9;
+  /* Brand accent — same in light & dark (amber-400) */
+  --app-accent: #fbbf24;
+  --app-accent-foreground: #0c0a09;
+
+  /* Fluid simulation canvas clear color (0–255) — match warm light bg */
+  --fluid-back-r: 250;
+  --fluid-back-g: 248;
+  --fluid-back-b: 245;
+
+  /* Premium / CTA panels — dark card + subtle gold tint (God-of-Prompt style, not solid yellow) */
+  --premium-panel-fill: #161616;
+  --gradient-card-featured: linear-gradient(135deg, rgba(253, 195, 2, 0.14), rgba(253, 195, 2, 0.04));
+  --border-card-featured: rgba(253, 195, 2, 0.35);
+  --shadow-card-featured:
+    0 2px 12px rgba(28, 25, 23, 0.12),
+    0 20px 48px -20px rgba(28, 25, 23, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 28px 80px -30px rgba(253, 195, 2, 0.12);
+
+  /* Standard “product” matte card on dark UI (devtools: .products-card) */
+  --gradient-card-matte: linear-gradient(180deg, #221814 0%, #140e0a 100%);
+  --border-card-matte: 1px solid rgba(255, 255, 255, 0.06);
+  --shadow-card-matte:
+    0 12px 28px rgba(0, 0, 0, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+
+  /* CTA / section panels use same stack as featured by default */
+  --gradient-cta-panel: var(--gradient-card-featured);
+  --border-cta-panel: var(--border-card-featured);
+  --shadow-cta-panel: var(--shadow-card-featured);
+
+  --gradient-gold-brand: linear-gradient(#ffd83a 0%, #fdc302 100%);
+  --gradient-button-primary: linear-gradient(#ffd83a 0%, #fdc302 100%);
+  --btn-primary-bg: #fdc302;
+  --btn-primary-text: #0a0a0a;
+  --btn-primary-border: rgba(0, 0, 0, 0.06);
+  --btn-primary-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 2px 8px rgba(0, 0, 0, 0.18),
+    0 6px 20px -2px rgba(253, 195, 2, 0.22),
+    0 0 28px -4px rgba(255, 216, 58, 0.16);
+  --btn-primary-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 4px 14px rgba(0, 0, 0, 0.2),
+    0 8px 26px -2px rgba(253, 195, 2, 0.28),
+    0 0 34px -4px rgba(255, 216, 58, 0.2);
+  /* Pricing “Popular” pill — same stack as gold CTA + stronger ambient bloom */
+  --badge-popular-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.42) inset,
+    0 2px 6px rgba(0, 0, 0, 0.14),
+    0 5px 18px -2px rgba(253, 195, 2, 0.4),
+    0 0 26px rgba(255, 216, 58, 0.36);
+}
+
+.dark {
+  --app-background: #0a0a0a;
+  --app-foreground: #f5f5f4;
+  --app-surface: #141414;
+  --app-card: #1a1a1a;
+  --app-muted: #a3a3a3;
+  --app-border: #2e2e2e;
+
+  --btn-primary-bg: #fdc302;
+  --btn-primary-text: #0a0a0a;
+  --btn-primary-border: rgba(0, 0, 0, 0.1);
+  --btn-primary-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 2px 10px rgba(0, 0, 0, 0.4),
+    0 6px 22px -2px rgba(253, 195, 2, 0.26),
+    0 0 30px -4px rgba(255, 216, 58, 0.18);
+  --btn-primary-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.42) inset,
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    0 9px 30px -2px rgba(253, 195, 2, 0.32),
+    0 0 38px -4px rgba(255, 216, 58, 0.22);
+  --badge-popular-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.38) inset,
+    0 2px 10px rgba(0, 0, 0, 0.42),
+    0 7px 24px -2px rgba(253, 195, 2, 0.45),
+    0 0 36px rgba(255, 216, 58, 0.32);
+  --gradient-button-primary: linear-gradient(#ffd83a 0%, #fdc302 100%);
+
+  --premium-panel-fill: #121212;
+  --gradient-card-featured: linear-gradient(135deg, rgba(253, 195, 2, 0.12), rgba(253, 195, 2, 0.03));
+  --border-card-featured: rgba(253, 195, 2, 0.32);
+  --shadow-card-featured:
+    0 2px 10px rgba(0, 0, 0, 0.5),
+    0 24px 56px -24px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 32px 90px -36px rgba(253, 195, 2, 0.16);
+
+  --gradient-cta-panel: var(--gradient-card-featured);
+  --border-cta-panel: var(--border-card-featured);
+  --shadow-cta-panel: var(--shadow-card-featured);
+
+  --fluid-back-r: 10;
+  --fluid-back-g: 10;
+  --fluid-back-b: 10;
+}
 
 @theme {
-  --color-background: #f0f1f6;
-  --color-foreground: #0a0a0a;
-  --color-surface: #e8e9ed;
-  --color-card: #ffffff;
-  --color-muted: #525252;
-  --color-border: #d4d5d9;
-  --color-accent: #7c3aed;
+  --color-background: var(--app-background);
+  --color-foreground: var(--app-foreground);
+  --color-surface: var(--app-surface);
+  --color-card: var(--app-card);
+  --color-muted: var(--app-muted);
+  --color-border: var(--app-border);
+  --color-accent: var(--app-accent);
+  --color-accent-foreground: var(--app-accent-foreground);
 }
 
 @theme inline {
@@ -30,6 +130,43 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light dark;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    transition: color-scheme 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    transition:
+      background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Surfaces that follow theme tokens (Tailwind bg-* on these classes) */
+  .bg-background,
+  .bg-card,
+  .bg-surface,
+  .border-border,
+  .text-foreground,
+  .text-muted {
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.45s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .premium-panel {
+    transition:
+      background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+      box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,7 +179,9 @@ html {
 }
 
 body {
-  background: var(--color-background);
+  background-color: var(--color-background);
+  background-image: radial-gradient(rgba(28, 25, 23, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
@@ -50,9 +189,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.dark body {
+  background-image: none;
+}
+
 ::selection {
-  background: var(--color-foreground);
-  color: var(--color-background);
+  background: var(--color-accent);
+  color: var(--color-accent-foreground);
 }
 
 ::-webkit-scrollbar {
@@ -70,6 +213,106 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-muted);
+}
+
+/* Accent surface — same shell as Featured case study (amber border, depth, gold wash) */
+.accent-surface-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--app-card);
+  border: 1px solid rgb(245 158 11 / 0.2);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.2);
+}
+
+.dark .accent-surface-card {
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+}
+
+.accent-surface-card__wash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background:
+    linear-gradient(135deg, rgba(253, 195, 2, 0.35), transparent 55%),
+    radial-gradient(80% 60% at 100% 0%, rgba(253, 195, 2, 0.2), transparent);
+}
+
+.dark .accent-surface-card__wash {
+  opacity: 0.12;
+}
+
+/* Optional utility classes — copy/paste or compose in components */
+.premium-panel {
+  background-color: var(--premium-panel-fill);
+  background-image: var(--gradient-card-featured);
+  border: 1px solid var(--border-card-featured);
+  box-shadow: var(--shadow-card-featured);
+  color: #fafafa;
+}
+
+.card-matte {
+  background: var(--gradient-card-matte);
+  border: var(--border-card-matte);
+  box-shadow: var(--shadow-card-matte);
+  color: #fff;
+  border-radius: 22px;
+}
+
+/* Pricing — spotlight follows cursor; multiply reads on light cards, soft-light on dark */
+.pricing-card {
+  isolation: isolate;
+}
+
+.pricing-card .pricing-glow-layer {
+  mix-blend-mode: multiply;
+}
+
+.dark .pricing-card .pricing-glow-layer {
+  mix-blend-mode: soft-light;
+}
+
+.pricing-popular-badge {
+  background-color: var(--btn-primary-bg);
+  background-image: var(--gradient-button-primary);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--badge-popular-shadow);
+}
+
+.btn--gold,
+.btn-gradient-primary {
+  background-color: var(--btn-primary-bg);
+  background-image: var(--gradient-button-primary);
+  color: var(--btn-primary-text);
+  border: 1px solid var(--btn-primary-border);
+  box-shadow: var(--btn-primary-shadow);
+  font-weight: 600;
+  transition: filter 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn--gold:hover,
+.btn-gradient-primary:hover {
+  filter: brightness(0.96);
+  box-shadow: var(--btn-primary-shadow-hover);
+}
+
+.btn--gold:active,
+.btn-gradient-primary:active {
+  filter: brightness(0.92);
+  box-shadow: var(--btn-primary-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--gold,
+  .btn-gradient-primary {
+    transition: none;
+  }
+}
+
+.dark .site-logo {
+  filter: invert(1);
 }
 
 @keyframes blink {
@@ -121,8 +364,6 @@ body {
 .animate-pulse-slow {
   animation: pulse-slow 8s ease-in-out infinite;
 }
-
-
 
 h1, h2, h3, h4 {
   font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;

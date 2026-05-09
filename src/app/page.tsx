@@ -12,6 +12,7 @@ import ContactModal from "@/components/ContactModal";
 const Services = dynamic(() => import("@/components/Services"));
 const Pricing = dynamic(() => import("@/components/Pricing"));
 const Projects = dynamic(() => import("@/components/Projects"));
+const CaseHighlight = dynamic(() => import("@/components/CaseHighlight"));
 const SocialProof = dynamic(() => import("@/components/SocialProof"));
 const ValueBlock = dynamic(() => import("@/components/ValueBlock"));
 const Process = dynamic(() => import("@/components/Process"));
@@ -72,6 +73,7 @@ export default function Home() {
 
           <Services />
           <Projects />
+          <CaseHighlight />
           <SocialProof />
           <ValueBlock />
           <Process />

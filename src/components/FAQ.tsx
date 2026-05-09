@@ -54,7 +54,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
       >
         <span className="text-base font-semibold group-hover:text-accent transition-colors">{q}</span>
         <span className={`flex-none w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${open ? "bg-accent rotate-45" : "bg-foreground/[0.06] group-hover:bg-foreground/10"}`}>
-          <svg className={`w-3.5 h-3.5 transition-colors ${open ? "text-white" : "text-muted"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <svg className={`w-3.5 h-3.5 transition-colors ${open ? "text-accent-foreground" : "text-muted"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
           </svg>
         </span>
@@ -106,7 +106,7 @@ export default function FAQ() {
               <MagneticButton>
                 <button
                   onClick={() => { trackEvent("click_start_project", { section: "after_faq" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Let&apos;s talk
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
@@ -116,7 +116,7 @@ export default function FAQ() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-card border border-border/60 rounded-[2rem] p-6 md:p-10 shadow-sm">
+            <div className="bg-card border border-border/60 rounded-[2rem] p-6 md:p-10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.4)]">
               {faqs.map((faq) => (
                 <div key={faq.q} className="faq-item">
                   <FAQItem q={faq.q} a={faq.a} />

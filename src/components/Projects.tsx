@@ -112,7 +112,7 @@ export default function Projects() {
     const isReveal = showAll && index >= INITIAL_VISIBLE;
     const inner = (
       <>
-        <div className="rounded-2xl overflow-hidden bg-white mb-5 relative">
+        <div className="rounded-2xl overflow-hidden bg-card border border-border/40 mb-5 relative">
           <img
             src={project.image}
             alt={project.title}
@@ -122,12 +122,12 @@ export default function Projects() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           {project.badge && (
-            <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-accent text-white text-xs font-bold">
+            <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-bold">
               {project.badge}
             </span>
           )}
           {project.url && (
-            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-sm">
+            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-card/95 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
               <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
               </svg>
@@ -225,7 +225,7 @@ export default function Projects() {
           <MagneticButton>
             <button
               onClick={() => { trackEvent("click_start_project", { section: "after_projects" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-              className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
             >
               Let&apos;s build yours
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>

@@ -4,8 +4,8 @@
   "description": "Fast, scalable Webflow and React solutions built for performance, conversion, and long-term growth.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f0f1f6",
-  "theme_color": "#7c3aed",
+  "background_color": "#f7f7f7",
+  "theme_color": "#fdc302",
   "icons": [
     {
       "src": "/favicon.svg",

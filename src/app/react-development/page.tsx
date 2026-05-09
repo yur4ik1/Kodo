@@ -134,7 +134,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
           }`}
         >
           <svg
-            className={`w-3.5 h-3.5 transition-colors ${open ? "text-white" : "text-muted"}`}
+            className={`w-3.5 h-3.5 transition-colors ${open ? "text-accent-foreground" : "text-muted"}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -198,7 +198,7 @@ function HeroSection() {
                 trackEvent("click_start_project", { section: "react_hero" });
                 openContactModal();
               }}
-              className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+              className="inline-flex items-center gap-2 h-12 px-7 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
             >
               Start a project
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -285,7 +285,7 @@ function FeaturesSection() {
 
         <div className="grid md:grid-cols-3 gap-5">
           {features.map((f) => (
-            <div key={f.title} className="feat-card bg-white rounded-2xl p-8">
+            <div key={f.title} className="feat-card bg-card border border-border/40 rounded-2xl p-8">
               <h3 className="text-xl font-bold mb-3 tracking-tight">{f.title}</h3>
               <p className="text-sm text-muted leading-relaxed text-pretty">{f.description}</p>
             </div>
@@ -374,7 +374,7 @@ function CaseStudySection() {
           </h2>
         </div>
 
-        <div className="case-card bg-white rounded-2xl p-8 md:p-12 max-w-3xl">
+        <div className="case-card bg-card border border-border/40 rounded-2xl p-8 md:p-12 max-w-3xl">
           <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
             SOAX - 3x faster after migration
           </h3>
@@ -447,7 +447,7 @@ function ProcessSection() {
                     trackEvent("click_start_project", { section: "react_process" });
                     openContactModal();
                   }}
-                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -519,7 +519,7 @@ function PricingSection() {
 
         <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
           {plans.map((plan) => (
-            <div key={plan.name} className="pricing-card bg-white rounded-2xl p-8">
+            <div key={plan.name} className="pricing-card bg-card border border-border/40 rounded-2xl p-8">
               <h3 className="text-lg font-bold tracking-tight mb-1">{plan.name}</h3>
               <div className="flex items-baseline gap-1 mb-1">
                 {!plan.isCustom && <span className="text-xs text-muted">from</span>}
@@ -549,7 +549,7 @@ function PricingSection() {
                   trackEvent("click_pricing_cta", { plan: plan.name, page: "react" });
                   openContactModal({ projectType: plan.projectType, budget: plan.budget });
                 }}
-                className="w-full h-11 rounded-full text-sm font-semibold bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.98] cursor-pointer"
+                className="w-full h-11 rounded-full text-sm font-semibold btn--gold transition-all active:scale-[0.98] cursor-pointer"
               >
                 {plan.isCustom ? "Get a quote" : `Start for ${plan.price}`}
               </button>
@@ -590,7 +590,7 @@ function FAQSection() {
           </h2>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 md:p-8">
+        <div className="bg-card border border-border/40 rounded-2xl p-6 md:p-8">
           {faqs.map((faq) => (
             <div key={faq.q} className="faq-item">
               <FAQItem q={faq.q} a={faq.a} />
@@ -620,13 +620,12 @@ function BottomCTA() {
   return (
     <section ref={ref} className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="cta-box bg-foreground px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
-          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
+        <div className="cta-box premium-panel px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
           <div className="relative">
             <h2 className="cta-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
               Ready to build your React app?
             </h2>
-            <p className="cta-el text-white/60 max-w-2xl mx-auto mb-8 text-pretty text-lg">
+            <p className="cta-el text-neutral-300 max-w-2xl mx-auto mb-8 text-pretty text-lg">
               From $3,000. First response within 24 hours. No calls required.
             </p>
             <div className="cta-el">
@@ -636,7 +635,7 @@ function BottomCTA() {
                     trackEvent("click_start_project", { section: "react_bottom_cta" });
                     openContactModal();
                   }}
-                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full bg-white text-foreground hover:bg-white/90 transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

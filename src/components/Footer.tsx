@@ -13,10 +13,12 @@ const sectionLinks = [
 ];
 
 const pageLinks = [
+  { href: "/about", label: "About" },
   { href: "/webflow-development", label: "Webflow" },
   { href: "/react-development", label: "React" },
   { href: "/hubspot-development", label: "HubSpot" },
   { href: "/blog", label: "Blog" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
 export default function Footer() {
@@ -55,7 +57,7 @@ export default function Footer() {
     <footer className="py-10 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 flex flex-col items-center gap-6 md:flex-row md:justify-between">
         <Link href="/" aria-label="Kodo - Home">
-          <Image src="/logo.svg" alt="Kodo" width={88} height={28} />
+          <Image src="/logo.svg" alt="Kodo" width={88} height={28} className="site-logo" />
         </Link>
 
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Footer navigation">

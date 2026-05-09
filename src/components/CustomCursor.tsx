@@ -87,7 +87,7 @@ export default function CustomCursor() {
       <div ref={cursorRef} className="fixed top-0 left-0">
         <div
           ref={dotRef}
-          className="rounded-full bg-white -translate-x-1/2 -translate-y-1/2"
+          className="rounded-full bg-accent -translate-x-1/2 -translate-y-1/2"
           style={{ width: 10, height: 10, opacity: 0.9 }}
         />
       </div>

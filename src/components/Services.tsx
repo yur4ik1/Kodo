@@ -78,6 +78,50 @@ const services = [
   },
 ];
 
+type Service = (typeof services)[number];
+
+function ServiceCard({ s }: { s: Service }) {
+  return (
+    <div className="service-card accent-surface-card p-8 cursor-default flex flex-col">
+      <div className="accent-surface-card__wash" aria-hidden />
+      <div className="relative z-[1] flex flex-col flex-1 min-h-0">
+        <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
+          {s.icon}
+        </div>
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-300 mb-2">
+          <span className="w-5 h-px bg-amber-500/80 shrink-0" />
+          {s.label}
+        </p>
+        <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
+        <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {s.tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-3 py-1.5 rounded-full border border-border/60 bg-background/60 dark:bg-black/25 text-foreground/75 text-xs font-medium"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            trackEvent("click_service_estimate", { service: s.title });
+            window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
+          }}
+          className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
+        >
+          Get an estimate
+          <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function Services() {
   const onReveal = useCallback((el: HTMLElement) => {
     gsap.fromTo(
@@ -109,66 +153,12 @@ export default function Services() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ perspective: "1200px" }}>
           {services.slice(0, 3).map((s) => (
-            <div
-              key={s.title}
-              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default flex flex-col"
-            >
-              <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
-                {s.icon}
-              </div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-accent mb-2">{s.label}</p>
-              <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
-              <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {s.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1.5 rounded-full bg-foreground/[0.05] text-foreground/60 text-xs font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <button
-                onClick={() => { trackEvent("click_service_estimate", { service: s.title }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
-              >
-                Get an estimate
-                <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
-              </button>
-            </div>
+            <ServiceCard key={s.title} s={s} />
           ))}
         </div>
         <div className="grid sm:grid-cols-2 gap-5 mt-5 lg:max-w-[calc(66.666%+0.625rem)] lg:mx-auto" style={{ perspective: "1200px" }}>
           {services.slice(3).map((s) => (
-            <div
-              key={s.title}
-              className="service-card group rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow duration-300 cursor-default flex flex-col"
-            >
-              <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
-                {s.icon}
-              </div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-accent mb-2">{s.label}</p>
-              <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
-              <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
-              <div className="flex flex-wrap gap-2 mb-6">
-                {s.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1.5 rounded-full bg-foreground/[0.05] text-foreground/60 text-xs font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <button
-                onClick={() => { trackEvent("click_service_estimate", { service: s.title }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
-              >
-                Get an estimate
-                <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
-              </button>
-            </div>
+            <ServiceCard key={s.title} s={s} />
           ))}
         </div>
       </div>

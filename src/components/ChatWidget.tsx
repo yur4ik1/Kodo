@@ -334,7 +334,7 @@ export default function ChatWidget() {
         <div className="fixed bottom-6 right-6 z-[9990] flex items-end gap-3">
           {showBubble && (
             <div
-              className="bg-white rounded-2xl shadow-lg border border-border px-4 py-3 max-w-[200px] relative mb-1"
+              className="bg-card rounded-2xl shadow-lg border border-border px-4 py-3 max-w-[200px] relative mb-1"
               style={{ animation: "fadeSlideIn 0.4s ease" }}
             >
               <button
@@ -350,7 +350,7 @@ export default function ChatWidget() {
           <button
             ref={fabRef}
             onClick={() => { setOpen(true); setShowBubble(false); trackEvent("chat_widget_opened"); }}
-            className="flex-none w-14 h-14 rounded-full bg-accent text-white shadow-lg shadow-accent/30 flex items-center justify-center hover:shadow-xl hover:shadow-accent/40 transition-shadow cursor-pointer"
+            className="flex-none w-14 h-14 rounded-full btn--gold flex items-center justify-center transition-all cursor-pointer"
             aria-label="Open chat"
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -365,12 +365,12 @@ export default function ChatWidget() {
           ref={panelRef}
           className="fixed bottom-6 right-6 z-[9990] w-[380px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100vh-3rem)] rounded-2xl bg-card border border-border shadow-2xl flex flex-col overflow-hidden"
         >
-          <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-foreground text-white rounded-t-2xl">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-surface text-foreground rounded-t-2xl">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-accent flex items-center justify-center text-sm font-bold">K</div>
               <div>
                 <p className="text-sm font-semibold leading-tight">Kodo</p>
-                <p className="text-[11px] text-white/50 flex items-center gap-1">
+                <p className="text-[11px] text-muted flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
                   Usually replies instantly
                 </p>
@@ -396,7 +396,7 @@ export default function ChatWidget() {
                 <div
                   className={`max-w-[80%] px-4 py-2.5 text-sm leading-relaxed animate-[fadeSlideIn_0.3s_ease-out] ${
                     msg.from === "user"
-                      ? "bg-accent text-white rounded-2xl rounded-br-md"
+                      ? "bg-accent text-accent-foreground rounded-2xl rounded-br-md"
                       : "bg-surface text-foreground rounded-2xl rounded-bl-md"
                   }`}
                 >
@@ -421,7 +421,7 @@ export default function ChatWidget() {
                   <button
                     key={s.id}
                     onClick={() => handleSelectOption("service", s.label, s.id)}
-                    className="self-start px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-white transition-all cursor-pointer"
+                    className="self-start px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer"
                   >
                     {s.label}
                   </button>
@@ -435,7 +435,7 @@ export default function ChatWidget() {
                   <button
                     key={b.id}
                     onClick={() => handleSelectOption("budget", b.label, b.id)}
-                    className="px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-white transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer"
                   >
                     {b.label}
                   </button>
@@ -449,7 +449,7 @@ export default function ChatWidget() {
                   <button
                     key={t.id}
                     onClick={() => handleSelectOption("timeline", t.label, t.id)}
-                    className="px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-white transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer"
                   >
                     {t.label}
                   </button>
@@ -463,7 +463,7 @@ export default function ChatWidget() {
                   <button
                     key={m.id}
                     onClick={() => handleSelectOption("contact-method", m.label, m.id)}
-                    className="px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-white transition-all cursor-pointer"
+                    className="px-4 py-2 rounded-full border border-accent/30 text-sm font-medium text-accent hover:bg-accent hover:text-accent-foreground transition-all cursor-pointer"
                   >
                     {m.label}
                   </button>
@@ -512,7 +512,7 @@ export default function ChatWidget() {
                 <button
                   onClick={handleTextSubmit}
                   disabled={!inputValue.trim()}
-                  className="flex-none w-10 h-10 rounded-xl bg-accent text-white flex items-center justify-center hover:bg-accent/90 disabled:opacity-40 transition-all cursor-pointer"
+                  className="flex-none w-10 h-10 rounded-xl btn--gold flex items-center justify-center disabled:opacity-40 transition-all cursor-pointer"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />

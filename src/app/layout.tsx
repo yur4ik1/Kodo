@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
 import ChatWidget from "@/components/ChatWidget";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import ThemeScript from "@/components/ThemeScript";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -96,7 +98,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   other: {
-    "theme-color": "#7c3aed",
+    "theme-color": "#fdc302",
   },
 };
 
@@ -225,8 +227,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${bricolage.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${jakarta.variable} ${bricolage.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
+        <ThemeScript />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -236,8 +243,10 @@ export default function RootLayout({
         />
       </head>
       <body className="overflow-x-hidden">
-        {children}
-        <ChatWidget />
+        <ThemeProvider>
+          {children}
+          <ChatWidget />
+        </ThemeProvider>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV9RPB7R6L"
           strategy="afterInteractive"

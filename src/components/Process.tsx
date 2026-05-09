@@ -104,14 +104,19 @@ export default function Process() {
             <h2 className="process-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-5 text-balance">
               Simple. Fast. No bullshit.
             </h2>
-            <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
+            <p className="process-desc text-muted mb-4 text-pretty max-w-md text-lg leading-relaxed">
               Clear steps, fast execution, and zero unnecessary complexity.
+            </p>
+            <p className="process-desc text-muted mb-10 text-pretty max-w-md text-sm leading-relaxed border-l-2 border-accent/30 pl-4">
+              <span className="font-medium text-foreground/90">What you can expect:</span> first substantive reply within{" "}
+              <strong className="text-foreground font-semibold">24 hours</strong> on business days, scope and deliverables
+              in writing before we invoice, and revision rounds exactly as agreed — no surprise add-ons.
             </p>
             <div className="process-desc">
               <MagneticButton>
                 <button
                   onClick={() => { trackEvent("click_start_project", { section: "process" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full bg-foreground text-white hover:bg-foreground/90 transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
