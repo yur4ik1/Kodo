@@ -344,6 +344,25 @@ function AudienceSection() {
   );
 }
 
+const reactCaseStudies = [
+  {
+    title: "SOAX — 3× faster after migration",
+    body:
+      "We migrated SOAX's marketing site from a legacy stack to Next.js with Storyblok CMS. The result: 3× faster page loads, better SEO rankings, and a content workflow the marketing team actually enjoys using.",
+    tags: ["Next.js", "Storyblok", "Performance"],
+    href: "https://soax.com",
+    cta: "Visit soax.com",
+  },
+  {
+    title: "God of Prompt — built for product storytelling",
+    body:
+      "A React / Next.js marketing site with modular sections, fast performance, and polished interactions — structured for growth and easy iteration as the product evolved.",
+    tags: ["React", "Next.js", "Performance"],
+    href: "https://www.godofprompt.ai/",
+    cta: "Visit godofprompt.ai",
+  },
+] as const;
+
 function CaseStudySection() {
   const onReveal = useCallback((el: HTMLElement) => {
     gsap.fromTo(
@@ -352,14 +371,12 @@ function CaseStudySection() {
       { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
     );
     gsap.fromTo(
-      el.querySelector(".case-card"),
+      el.querySelectorAll(".case-card"),
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", delay: 0.15 }
+      { y: 0, opacity: 1, duration: 0.8, stagger: 0.12, ease: "power3.out", delay: 0.15 }
     );
   }, []);
   const ref = useReveal(onReveal, 0.08);
-
-  const tags = ["Next.js", "Storyblok", "Performance"];
 
   return (
     <section ref={ref} className="py-24 md:py-32">
@@ -374,36 +391,37 @@ function CaseStudySection() {
           </h2>
         </div>
 
-        <div className="case-card bg-card border border-border/40 rounded-2xl p-8 md:p-12 max-w-3xl">
-          <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-            SOAX - 3x faster after migration
-          </h3>
-          <p className="text-muted leading-relaxed mb-6 text-pretty max-w-xl">
-            We migrated SOAX&apos;s marketing site from a legacy stack to Next.js with Storyblok CMS.
-            The result: 3x faster page loads, better SEO rankings, and a content workflow the
-            marketing team actually enjoys using.
-          </p>
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1.5 rounded-full bg-accent/[0.08] text-accent text-xs font-semibold"
+        <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
+          {reactCaseStudies.map((study) => (
+            <div
+              key={study.title}
+              className="case-card bg-card border border-border/40 rounded-2xl p-8 md:p-10 flex flex-col h-full"
+            >
+              <h3 className="text-2xl md:text-3xl font-bold tracking-tight mb-4 text-balance">{study.title}</h3>
+              <p className="text-muted leading-relaxed mb-6 text-pretty flex-1">{study.body}</p>
+              <div className="flex flex-wrap items-center gap-3 mb-6">
+                {study.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-full bg-accent/[0.08] text-accent text-xs font-semibold"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <a
+                href={study.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline mt-auto"
               >
-                {tag}
-              </span>
-            ))}
-          </div>
-          <a
-            href="https://soax.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
-          >
-            Visit soax.com
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
-            </svg>
-          </a>
+                {study.cta}
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+                </svg>
+              </a>
+            </div>
+          ))}
         </div>
       </div>
     </section>
