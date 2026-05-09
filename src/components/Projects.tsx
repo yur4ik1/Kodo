@@ -30,10 +30,10 @@ const portfolioProjects = [
   },
   {
     title: "God of Prompt",
-    tags: ["Webflow", "CMS"],
+    tags: ["React", "Next.js"],
     description:
-      "Webflow build with structured CMS collections, scalable page templates, and custom interactions for product storytelling.",
-    highlights: ["Built in weeks", "CMS-driven pages", "Optimized for growth"],
+      "React / Next.js marketing site with modular sections, fast performance, and polished interactions for product storytelling.",
+    highlights: ["Built in weeks", "Component-driven pages", "Optimized for growth"],
     image: "/portfolio/gop-1.webp",
     url: "https://www.godofprompt.ai/",
   },
@@ -44,7 +44,6 @@ const portfolioProjects = [
       "AI Chrome extension + React dashboard with authentication, billing flow, and modular architecture across multiple platforms.",
     highlights: ["Multi-platform logic", "Billing integration", "Long-term maintainable code"],
     image: "/portfolio/pcp-v1.webp",
-    url: "https://promptcopilot.io/",
   },
   {
     title: "Ninjable",
