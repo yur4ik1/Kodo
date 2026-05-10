@@ -38,8 +38,8 @@ export default function CaseHighlight() {
                 SOAX - from slow HubSpot to a fast Next.js marketing site
               </h2>
               <p className="ch-copy text-muted text-base md:text-lg leading-relaxed text-pretty max-w-2xl mb-8">
-                Full rebuild with headless CMS, performance-focused delivery, and measurable lift in speed
-                and conversions - documented end-to-end in our write-up.
+                HubSpot was costing them speed; we rebuilt on Next.js + headless CMS. Load times, organic traffic, and key-page
+                conversions moved together - Core Web Vitals green (LCP under 2s). Full methodology in the write-up.
               </p>
               <div className="ch-cta flex flex-wrap gap-3">
                 <Link

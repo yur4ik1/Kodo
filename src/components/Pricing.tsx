@@ -166,8 +166,7 @@ export default function Pricing() {
             No hidden fees. No surprises.
           </p>
           <p className="pricing-sub text-muted text-sm max-w-xl mx-auto mt-4 leading-relaxed">
-            Each tier lists what&apos;s included and how many revision rounds you get. Scope is fixed before kickoff; if
-            you need more later, we quote it separately so you always know what you&apos;re paying for.
+            Numbers are starting points. You submit a short brief (not an instant calculator) - we reply within 24 hours with a fixed scope and price. Each tier lists revision rounds; anything extra gets quoted separately.
           </p>
         </div>
 

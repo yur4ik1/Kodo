@@ -2,6 +2,7 @@
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
@@ -9,16 +10,29 @@ import MagneticButton from "./MagneticButton";
 
 const INITIAL_VISIBLE = 4;
 
-const portfolioProjects = [
+type PortfolioProject = {
+  title: string;
+  tags: string[];
+  description: string;
+  highlights: string[];
+  image: string;
+  url?: string;
+  badge?: string;
+  /** When set with `url`, card uses split layout so case study link is not nested inside external link */
+  caseStudyHref?: string;
+};
+
+const portfolioProjects: PortfolioProject[] = [
   {
     title: "SOAX",
     tags: ["Next.js", "Storyblok"],
     description:
       "Full migration from HubSpot to Next.js + Storyblok with scalable content architecture and interactive tools.",
-    highlights: ["Built in phases", "Improved performance", "Scalable architecture"],
+    highlights: ["3× faster loads", "+42% organic (3 mo.)", "LCP under 2s (documented)"],
     image: "/portfolio/soax-v2.webp",
     url: "https://soax.com/",
-    badge: "3x faster after migration",
+    caseStudyHref: "/blog/soax-case-study",
+    badge: "3× faster after migration",
   },
   {
     title: "Revol",
@@ -109,81 +123,125 @@ export default function Projects() {
     prevCountRef.current = portfolioProjects.length;
   }, [showAll]);
 
-  const cardContent = (project: (typeof portfolioProjects)[0], index: number) => {
+  const cardContent = (project: PortfolioProject, index: number) => {
     const isReveal = showAll && index >= INITIAL_VISIBLE;
-    const inner = (
-      <>
-        <div className="rounded-2xl overflow-hidden bg-card border border-border/40 mb-5 relative">
-          <Image
-            src={project.image}
-            alt={`${project.title} - project preview`}
-            width={800}
-            height={600}
-            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-            className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            loading={index < 2 ? "eager" : "lazy"}
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          {project.badge && (
-            <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-bold">
-              {project.badge}
-            </span>
-          )}
-          {project.url && (
-            <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-card/95 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
-              <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
-              </svg>
-            </div>
-          )}
-        </div>
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-3 flex-wrap">
-            <h3 className="text-lg font-bold tracking-tight">{project.title}</h3>
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex px-2.5 py-0.5 rounded-full bg-foreground/[0.06] text-foreground/50 text-[11px] font-medium"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
+    const baseCls = `project-card group ${isReveal ? "project-card--reveal" : ""}`;
+
+    const imageBlock = (
+      <div className="rounded-2xl overflow-hidden bg-card border border-border/40 mb-5 relative">
+        <Image
+          src={project.image}
+          alt={`${project.title} - project preview`}
+          width={800}
+          height={600}
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        {project.badge && (
+          <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-accent text-accent-foreground text-xs font-bold">
+            {project.badge}
+          </span>
+        )}
+        {project.url && (
+          <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-card/95 backdrop-blur-sm border border-border/50 flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-lg">
+            <svg className="w-4 h-4 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 7h10v10M7 17L17 7" />
+            </svg>
           </div>
-          <p className="text-sm text-muted leading-relaxed text-pretty">{project.description}</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-            {project.highlights.map((item) => (
-              <span key={item} className="text-xs text-foreground/40 flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-accent/60" />
-                {item}
+        )}
+      </div>
+    );
+
+    const textBlock = (
+      <div className="space-y-2.5">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h3 className="text-lg font-bold tracking-tight">{project.title}</h3>
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex px-2.5 py-0.5 rounded-full bg-foreground/[0.06] text-foreground/50 text-[11px] font-medium"
+              >
+                {tag}
               </span>
             ))}
           </div>
-          {project.url && (
-            <span className="inline-flex items-center gap-1 text-sm font-medium text-accent pt-1 group-hover:gap-2 transition-all">
+        </div>
+        <p className="text-sm text-muted leading-relaxed text-pretty">{project.description}</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+          {project.highlights.map((item) => (
+            <span key={item} className="text-xs text-foreground/40 flex items-center gap-1.5">
+              <span className="w-1 h-1 rounded-full bg-accent/60" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+
+    const splitCaseAndLive = Boolean(project.url && project.caseStudyHref);
+
+    if (splitCaseAndLive && project.url && project.caseStudyHref) {
+      return (
+        <div key={project.title} className={`${baseCls} block`}>
+          <a href={project.url} target="_blank" rel="noopener noreferrer" className="block">
+            {imageBlock}
+          </a>
+          {textBlock}
+          <div className="flex flex-wrap gap-x-5 gap-y-2 pt-3">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:gap-2 transition-all"
+            >
               View live site
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
               </svg>
-            </span>
-          )}
+            </a>
+            <Link
+              href={project.caseStudyHref}
+              className="inline-flex items-center gap-1 text-sm font-medium text-foreground/60 hover:text-accent transition-colors"
+              onClick={() => trackEvent("click_project_case_study", { project: project.title })}
+            >
+              Read case study
+              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+              </svg>
+            </Link>
+          </div>
         </div>
+      );
+    }
+
+    const inner = (
+      <>
+        {imageBlock}
+        {textBlock}
+        {project.url && !splitCaseAndLive && (
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-accent pt-1 group-hover:gap-2 transition-all">
+            View live site
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+            </svg>
+          </span>
+        )}
       </>
     );
 
-    const cls = `project-card group block cursor-pointer ${isReveal ? "project-card--reveal" : ""}`;
-
     if (project.url) {
       return (
-        <a key={project.title} href={project.url} target="_blank" rel="noopener noreferrer" className={cls}>
+        <a key={project.title} href={project.url} target="_blank" rel="noopener noreferrer" className={`${baseCls} block cursor-pointer`}>
           {inner}
         </a>
       );
     }
     return (
-      <div key={project.title} className={`${cls} cursor-default`}>
+      <div key={project.title} className={`${baseCls} cursor-default`}>
         {inner}
       </div>
     );
@@ -198,10 +256,10 @@ export default function Projects() {
             Selected work
           </p>
           <h2 className="projects-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-4 text-balance">
-            Projects we&apos;re proud of
+            Real launches, not mockups
           </h2>
           <p className="projects-sub text-muted text-lg text-pretty">
-            Recent launches - Webflow, HubSpot, and React / Next.js products we shipped end-to-end.
+            Six shipped products below. SOAX has a full public write-up with Lighthouse-style outcomes; we can share performance notes on the rest when you ask.
           </p>
         </div>
 

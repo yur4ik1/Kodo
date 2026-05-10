@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "HubSpot Theme, Module & UX Implementation",
+  title: "HubSpot Theme, Module & CMS Development",
   description:
-    "Custom HubSpot themes and modules: turnkey UX/UI plus build, or implementation from approved design files. Delivered in days-not months.",
+    "Custom HubSpot themes and modules: UX/UI plus implementation, or development from approved design files. Fast timelines for templates and custom modules. HubSpot CMS experts.",
   keywords: [
-    "HubSpot development",
-    "HubSpot theme development",
+    "HubSpot development agency",
+    "HubSpot theme developer",
     "HubSpot custom modules",
-    "HubSpot CMS",
-    "HubSpot developer",
+    "HubSpot CMS development",
+    "HubSpot website design",
     "Figma to HubSpot",
-    "HubSpot UX",
-    "HubSpot agency",
+    "HubSpot UX design",
+    "HubSpot developer for hire",
   ],
   alternates: {
     canonical: "/hubspot-development",
@@ -20,16 +20,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/hubspot-development",
-    title: "HubSpot Theme, Module & UX Implementation | Kodo",
+    title: "HubSpot Themes & Custom Modules | Kodo",
     description:
-      "Turnkey HubSpot UX + engineering, or dev from your handoff. Any layout, any functionality.",
+      "Custom HubSpot CMS themes and modules. Full-service UX or dev from handoff. Marketing-ready templates.",
     images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - HubSpot Development" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "HubSpot Theme, Module & UX Implementation | Kodo",
+    title: "HubSpot Themes & Custom Modules | Kodo",
     description:
-      "Custom HubSpot themes and modules-handoff or full-service UX and build.",
+      "HubSpot themes and modules - turnkey UX or build from approved designs.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -42,7 +42,7 @@ const jsonLd = {
       name: "HubSpot Theme, Module & UX Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Custom HubSpot themes and modules: UX/UI when you need it, or build-only from approved files-any layout, any functionality your marketing team needs.",
+        "Custom HubSpot themes and modules: UX/UI when you need it, or build-only from approved files - any layout your marketing team needs.",
       serviceType: "Web Development",
       url: "https://kodo.build/hubspot-development",
       offers: [
@@ -62,7 +62,7 @@ const jsonLd = {
         {
           "@type": "Question",
           name: "Can you match complex layouts in HubSpot?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes-custom themes and modules support sophisticated marketing layouts. Share your handoff or references and we confirm feasibility in the proposal." },
+          acceptedAnswer: { "@type": "Answer", text: "Yes - custom themes and modules support sophisticated marketing layouts. Share your handoff or references and we confirm feasibility in the proposal." },
         },
         {
           "@type": "Question",

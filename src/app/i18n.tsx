@@ -19,11 +19,11 @@ const translations: Translations = {
   "nav.start": { en: "Start a project", uk: "Почати проєкт" },
   
   // Hero
-  "hero.badge": { en: "Available for new projects", uk: "Вільні для нових проєктів" },
-  "hero.subtitle": { en: "Design and engineering for Webflow, HubSpot, and React. End to end, or from your handoff - shipped fast.", uk: "Дизайн і інженерія для Webflow, HubSpot і React. Під ключ або з вашого handoff - швидко і без зайвого." },
+  "hero.badge": { en: "Senior-led studio - Webflow, HubSpot, React", uk: "Senior-led студія - Webflow, HubSpot, React" },
+  "hero.subtitle": { en: "Design and engineering for teams that care about Core Web Vitals, conversion, and shipping on a deadline.", uk: "Дизайн і інженерія для команд, яким важливі Core Web Vitals, конверсія й дедлайни." },
   "hero.cta": { en: "Start a project", uk: "Почати проєкт" },
   "hero.see": { en: "See our work", uk: "Дивитись роботу" },
-  "hero.note": { en: "No calls needed · Async-friendly · Reply within 24h", uk: "Без дзвінків · Асинхронно · Відповідаємо за 24 години" },
+  "hero.note": { en: "You work with people who write the scope and ship the code.", uk: "Ви працюєте з людьми, які пишуть scope і здають код." },
   
   // Services
   "services.label": { en: "What we do", uk: "Що ми робимо" },

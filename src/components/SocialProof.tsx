@@ -33,9 +33,9 @@ const testimonials = [
 ];
 
 const stats = [
-  { value: "50+", label: "Projects delivered" },
-  { value: "4+", label: "Years of experience" },
-  { value: "3x", label: "Faster load times (SOAX case)" },
+  { value: "3×", label: "Faster loads (SOAX, documented)" },
+  { value: "+42%", label: "Organic traffic in 3 months (SOAX)" },
+  { value: "<2s", label: "LCP on featured rebuild (CWV)" },
 ];
 
 const trustLinks = [
@@ -79,7 +79,7 @@ export default function SocialProof() {
             <span className="w-5 h-px bg-accent" />
           </p>
           <h2 className="sp-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] text-balance">
-            Trusted by builders
+            Proof you can verify
           </h2>
           <nav
             className="sp-trust mt-8 flex flex-wrap items-center justify-center gap-2 md:gap-3"
@@ -111,7 +111,7 @@ export default function SocialProof() {
             )}
           </nav>
           <p className="sp-trust-note mt-4 text-xs text-muted max-w-md mx-auto leading-relaxed">
-            Published migration write-up plus direct profile - so you can verify who you&apos;re hiring.
+            Founder LinkedIn is public; SOAX metrics come from our published case study - not a generic testimonial wall.
           </p>
         </div>
 

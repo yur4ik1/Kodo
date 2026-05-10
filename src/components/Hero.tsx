@@ -12,7 +12,6 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const stat1Ref = useRef<HTMLSpanElement>(null);
   const stat2Ref = useRef<HTMLSpanElement>(null);
-  const stat3Ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
@@ -44,8 +43,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
       function animateCounters() {
         const counters = [
           { ref: stat1Ref, target: 50, suffix: "+" },
-          { ref: stat2Ref, target: 4, suffix: "+" },
-          { ref: stat3Ref, target: 24, suffix: "h" },
+          { ref: stat2Ref, target: 24, suffix: "h" },
         ];
         counters.forEach(({ ref, target, suffix }) => {
           if (!ref.current) return;
@@ -62,7 +60,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
       }
     }, sectionRef);
     return () => ctx.revert();
-  }, []);
+  }, [skipDelay]);
 
   return (
     <section
@@ -79,22 +77,23 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         <div className="hero-badge mb-10">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-card text-sm font-medium">
             <span className="w-2 h-2 rounded-full bg-accent animate-blink" />
-            <span className="text-muted">Available for new projects</span>
+            <span className="text-muted">Senior-led studio - Webflow, HubSpot, React</span>
           </span>
         </div>
 
         <div className="mb-8">
           <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[0.96] text-balance">
             <span className="inline-block overflow-hidden">
-              <span className="hero-word inline-block">We build websites.</span>
-            </span>
-            {" "}
+              <span className="hero-word inline-block">Measured speed,</span>
+            </span>{" "}
             <span className="relative inline-block">
               <span className="inline-block overflow-hidden">
-                <span className="hero-word inline-block text-accent">Fast.</span>
+                <span className="hero-word inline-block bg-gradient-to-r from-[#e89873] to-[#d97757] bg-clip-text text-transparent">
+                  not slide decks.
+                </span>
               </span>
               <svg
-                className="hero-underline absolute left-[-4%] w-[108%] pointer-events-none"
+                className="hero-underline absolute left-[-4%] w-[108%] pointer-events-none text-accent"
                 style={{ bottom: "0.02em", height: "0.15em" }}
                 viewBox="0 0 200 12"
                 fill="none"
@@ -103,7 +102,6 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
                 <path
                   d="M2 8.5C20 3.5 45 2 70 5.5C95 9 120 4 145 6.5C165 8.5 185 4 198 6"
                   stroke="currentColor"
-                  className="text-accent"
                   strokeWidth="3.5"
                   strokeLinecap="round"
                   strokeDasharray="300"
@@ -114,8 +112,8 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
           </h1>
         </div>
 
-        <p className="hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          Design and engineering for Webflow, HubSpot, and React. End to end, or from your handoff - shipped fast.
+        <p className="hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 text-pretty leading-relaxed">
+          Design and engineering for teams that care about Core Web Vitals, conversion, and shipping on a deadline.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
@@ -134,25 +132,25 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
           </MagneticButton>
         </div>
 
-        <p className="hero-note text-sm text-muted">
-          Product-quality UX and code for teams that want speed and clarity - not meetings for meetings&apos; sake.
+        <p className="hero-note text-sm text-muted max-w-md mx-auto">
+          You work with people who write the scope and ship the code - not a rotating account team.
         </p>
 
         <div className="hero-note mt-10 flex flex-col items-center gap-5">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
             <div className="flex items-center gap-2">
               <span ref={stat1Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0+</span>
-              <span className="text-xs text-muted leading-tight">projects<br/>delivered</span>
+              <span className="text-xs text-muted leading-tight text-left">client launches<br />tracked in-house</span>
             </div>
             <span className="w-px h-8 bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span ref={stat2Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0+</span>
-              <span className="text-xs text-muted leading-tight">years of<br/>experience</span>
+              <span ref={stat2Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0h</span>
+              <span className="text-xs text-muted leading-tight text-left">first substantive<br />reply window</span>
             </div>
             <span className="w-px h-8 bg-border hidden sm:block" />
             <div className="flex items-center gap-2">
-              <span ref={stat3Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0h</span>
-              <span className="text-xs text-muted leading-tight">first reply<br/>guaranteed</span>
+              <span className="text-2xl font-extrabold tracking-tight tabular-nums">3×</span>
+              <span className="text-xs text-muted leading-tight text-left">load-time gain<br />(SOAX, documented)</span>
             </div>
           </div>
         </div>

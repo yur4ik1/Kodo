@@ -10,7 +10,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How Kodo works: design and development together-turnkey launches or build from handoff-across Webflow, HubSpot, and React / Next.js.",
+    "Meet Kodo: senior-led Webflow, HubSpot, and Next.js studio. How we scope work, async delivery, and the SOAX performance case study with measurable results.",
 };
 
 const principles = [
@@ -46,12 +46,30 @@ export default function AboutPage() {
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] mb-6 text-balance">
               Built for teams who want a site that performs - not a six-month deck.
             </h1>
-            <p className="text-lg text-muted leading-relaxed text-pretty mb-12">
+            <p className="text-lg text-muted leading-relaxed text-pretty mb-10">
               We are a senior-led studio for UI/UX and engineering on Webflow, HubSpot, and React / Next.js. Engagements can
-              be full turnkey (brief to launch) or implementation-only when your design is approved-you work directly with
+              be full turnkey (brief to launch) or implementation-only when your design is approved - you work directly with
               people who ship, with scope fixed before kickoff.
             </p>
 
+            <div className="rounded-2xl border border-border bg-card p-6 md:p-8 mb-14">
+              <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-2">Who you work with</p>
+              <p className="text-foreground font-semibold text-lg mb-2">Yurii Kachan - lead</p>
+              <p className="text-muted text-sm leading-relaxed text-pretty mb-4">
+                Small by design: you talk to the same person from brief through launch. No pitch deck team that disappears after the sale.
+              </p>
+              <a
+                href="https://www.linkedin.com/in/yurii-kachan-37919a224/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent text-sm font-semibold hover:underline inline-flex items-center gap-1.5"
+              >
+                LinkedIn (verify before you hire)
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
             <h2 className="text-xl font-bold tracking-tight mb-6">How we work</h2>
             <ul className="space-y-8 mb-14">
               {principles.map((p) => (

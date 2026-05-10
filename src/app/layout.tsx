@@ -16,25 +16,28 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://kodo.build"),
   title: {
-    default: "Kodo - Design & Web Development (Webflow, HubSpot, React)",
+    default: "Kodo | Design-Led Webflow, HubSpot & React Studio",
     template: "%s | Kodo",
   },
   description:
-    "Kodo is a design and development studio: turnkey websites and apps from brief to launch, or build-only from Figma and other handoffs. Webflow, HubSpot, and React - fast, conversion-focused, clearly scoped.",
+    "Senior-led studio for Webflow, HubSpot, and Next.js. Documented migration: SOAX 3× faster loads, +42% organic (3 mo.), strong Core Web Vitals. Turnkey UI/UX + build or dev from handoff.",
   keywords: [
     "UI UX design agency",
     "Webflow design and development",
     "Figma to Webflow",
     "HubSpot theme development",
     "HubSpot custom modules",
+    "HubSpot CMS developer",
     "React development agency",
-    "Next.js development",
+    "Next.js development agency",
+    "website migration services",
+    "Core Web Vitals optimization",
+    "headless CMS development",
     "product design and development",
-    "website performance optimization",
     "conversion-focused websites",
     "SaaS website development",
     "startup web development",
-    "Webflow developer",
+    "Webflow developer for hire",
     "React developer for hire",
     "custom web app development",
   ],
@@ -67,23 +70,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Kodo",
-    title: "Kodo - Design & Web Development (Webflow, HubSpot, React)",
+    title: "Kodo | Webflow, HubSpot & Next.js - Performance-Led Builds",
     description:
-      "Turnkey design + build, or implementation from your Figma handoff. Webflow, HubSpot, and React - performance, conversion, and growth.",
+      "Webflow, HubSpot, and Next.js: documented SOAX migration (3× faster, +42% organic, strong CWV). Turnkey or handoff. Quotes within 24h.",
     images: [
       {
         url: "/kodo-gradient-bg.png",
         width: 1200,
         height: 630,
-        alt: "Kodo - design and web development studio",
+        alt: "Kodo - Webflow, HubSpot, and Next.js design and development",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo - Design & Web Development (Webflow, HubSpot, React)",
+    title: "Kodo | Webflow, HubSpot & Next.js Studio",
     description:
-      "Turnkey design + build or dev from handoff. Webflow, HubSpot, and React - built for performance and growth.",
+      "SOAX case: 3× faster loads, green Core Web Vitals. Webflow, HubSpot, Next.js. Senior-led, fixed scope.",
     images: ["/kodo-gradient-bg.png"],
   },
   verification: {
@@ -115,6 +118,9 @@ const jsonLd = {
         "https://www.linkedin.com/in/yurii-kachan-37919a224/",
         "https://t.me/yur4ik_69",
       ],
+      description:
+        "Kodo is a senior-led design and engineering studio focused on Webflow, HubSpot CMS, and React / Next.js. Public case studies include measurable performance and SEO outcomes.",
+      areaServed: "Worldwide",
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
@@ -129,7 +135,7 @@ const jsonLd = {
       name: "Kodo",
       publisher: { "@id": "https://kodo.build/#organization" },
       description:
-        "Kodo provides UI/UX and engineering for Webflow, HubSpot, and React - turnkey from brief to launch, or build-only from approved design handoffs.",
+        "Kodo builds fast, conversion-focused sites and apps on Webflow, HubSpot, and Next.js. Read the SOAX migration case study for Core Web Vitals, load time, and organic traffic results.",
     },
     {
       "@type": "FAQPage",
@@ -140,7 +146,7 @@ const jsonLd = {
           name: "Do I need a finished design file (e.g. Figma) to start?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "No. We offer full turnkey design and development-from goals and references through UI/UX and build-or implementation-only when your Figma or other handoff is already approved. Scope, timeline, and revision rounds are fixed in writing before work begins.",
+            text: "No. We offer full turnkey design and development - from goals and references through UI/UX and build - or implementation-only when your Figma or other handoff is already approved. Scope, timeline, and revision rounds are fixed in writing before work begins.",
           },
         },
         {
@@ -164,7 +170,7 @@ const jsonLd = {
           name: "How do design and development work together?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "We scope UI/UX and engineering as one roadmap. You can hire us for a full turnkey engagement or for development only when your design is ready. Deliverables and revision rounds are agreed before kickoff-no surprise add-ons.",
+            text: "We scope UI/UX and engineering as one roadmap. You can hire us for a full turnkey engagement or for development only when your design is ready. Deliverables and revision rounds are agreed before kickoff - no surprise add-ons.",
           },
         },
         {
@@ -180,7 +186,7 @@ const jsonLd = {
           name: "How do we communicate during the project?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Via Notion and Loom updates. You always know what's happening without scheduling calls.",
+            text: "Via Notion and Loom updates. You always know what is happening without scheduling calls.",
           },
         },
       ],
@@ -188,7 +194,7 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id": "https://kodo.build/#webflow-service",
-      name: "Webflow Website Development",
+      name: "Webflow Design & Website Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
         "Webflow marketing sites: UI/UX and build under one scope, or pixel-perfect implementation from Figma and other handoffs. Fast launch, CMS-ready, SEO-minded.",
@@ -198,10 +204,10 @@ const jsonLd = {
     {
       "@type": "Service",
       "@id": "https://kodo.build/#react-service",
-      name: "Custom React App Development",
+      name: "React & Next.js Product Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Custom React and Next.js products-UX/UI when you need it, or build from your design system-with scalable architecture and integrations.",
+        "Custom React and Next.js products - UX/UI when you need it, or build from your design system - with scalable architecture and integrations.",
       serviceType: "Web Development",
       url: "https://kodo.build/react-development",
     },
@@ -211,7 +217,7 @@ const jsonLd = {
       name: "HubSpot Theme & Module Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Custom HubSpot themes and modules: design + implementation together, or dev-only from approved files-fully integrated with HubSpot CMS.",
+        "Custom HubSpot themes and modules: design + implementation together, or dev-only from approved files - fully integrated with HubSpot CMS.",
       serviceType: "Web Development",
       url: "https://kodo.build/hubspot-development",
     },

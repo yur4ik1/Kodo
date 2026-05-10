@@ -62,14 +62,13 @@ export default function ValueBlock() {
               Value
             </p>
             <h2 className="value-heading text-3xl md:text-5xl font-bold leading-[1.05] mb-5 text-balance text-white">
-              We don&apos;t just build websites - we build systems.
+              Pretty is easy. Fast, measurable, and maintainable is the job.
             </h2>
             <p className="value-copy text-neutral-300 text-lg max-w-3xl leading-relaxed">
-              Great UX and great engineering should ship together. We pair clear product design with performance,
-              scalability, and conversion-minded builds-so pretty doesn&apos;t come at the cost of results.
+              We treat UX, performance, and conversion as one system - not three handoffs. If it wins in Figma but fails Lighthouse or edits, we did not finish.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              {["Performance", "Scalability", "Business results"].map((pill) => (
+              {["Core Web Vitals", "Conversion paths", "Editor-friendly CMS"].map((pill) => (
                 <span
                   key={pill}
                   className="value-pill inline-flex px-4 py-2 rounded-full bg-black/35 text-sm font-medium border border-white/10 text-white/90"

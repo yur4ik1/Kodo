@@ -138,7 +138,7 @@ function ServiceCard({ s }: { s: Service }) {
           }}
           className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
         >
-          Get an estimate
+          Get a scoped quote
           <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
           </svg>
@@ -173,8 +173,11 @@ export default function Services() {
             What we do
           </p>
           <h2 className="service-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-4 text-balance">
-            Built for launch, built for scale
+            Systems you can run without us
           </h2>
+          <p className="service-heading text-muted text-base max-w-2xl leading-relaxed">
+            Marketing sites, HubSpot themes, React products - scoped in writing, then shipped with performance and CMS ergonomics baked in.
+          </p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ perspective: "1200px" }}>

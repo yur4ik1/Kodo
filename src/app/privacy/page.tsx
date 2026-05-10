@@ -9,7 +9,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Privacy",
-  description: "How Kodo collects and uses information on kodo.build.",
+  description:
+    "Privacy policy for kodo.build: what we collect when you use the contact form, analytics, and how to reach us.",
 };
 
 export default function PrivacyPage() {

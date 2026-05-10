@@ -11,9 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
-  { number: "02", title: "Clear plan", description: "Written scope-UX/UI (if needed), build, milestones, and revision rounds." },
-  { number: "03", title: "Design & build", description: "UI/UX when required, then implementation-performance and conversion stay non-negotiable." },
-  { number: "04", title: "Launch", description: "Your site or product goes live-documented, tested, and ready to perform." },
+  { number: "02", title: "Clear plan", description: "Written scope - UX/UI (if needed), build, milestones, and revision rounds." },
+  { number: "03", title: "Design & build", description: "UI/UX when required, then implementation - performance and conversion stay non-negotiable." },
+  { number: "04", title: "Launch", description: "Your site or product goes live - documented, tested, and ready to perform." },
   { number: "05", title: "Support", description: "We stay with you if needed." },
 ];
 
@@ -102,7 +102,7 @@ export default function Process() {
               Process
             </p>
             <h2 className="process-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-5 text-balance">
-              Simple. Fast. No bullshit.
+              Async by default. No meeting theatre.
             </h2>
             <p className="process-desc text-muted mb-4 text-pretty max-w-md text-lg leading-relaxed">
               Clear steps, fast execution, and zero unnecessary complexity.

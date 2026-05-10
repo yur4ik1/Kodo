@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Webflow Design & Development Agency for Startups",
+  title: "Webflow Design & Development for Startups",
   description:
-    "Webflow sites with optional UI/UX-or pixel-perfect build from Figma and other handoffs. Landing pages in ~7 days, multi-page sites in ~2 weeks. Fast, clean, SEO-ready.",
+    "Webflow agency: turnkey UI/UX plus build, or pixel-perfect development from Figma and design handoffs. Marketing sites, CMS, interactions. Typical landing page ~7 days, multi-page ~2 weeks.",
   keywords: [
-    "Webflow development",
+    "Webflow development agency",
     "Webflow design agency",
-    "Webflow agency",
+    "Webflow expert",
     "Figma to Webflow",
-    "Webflow developer",
-    "Webflow CMS",
-    "responsive Webflow sites",
-    "Webflow landing page",
+    "Webflow developer for hire",
+    "Webflow CMS setup",
+    "responsive Webflow website",
+    "Webflow landing page design",
+    "Webflow SEO",
     "UI UX Webflow",
   ],
   alternates: {
@@ -21,16 +22,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/webflow-development",
-    title: "Webflow Design & Development Agency for Startups | Kodo",
+    title: "Webflow Design & Development | Kodo",
     description:
-      "Turnkey Webflow UX/UI + build, or dev from your handoff. Landing pages in ~7 days, multi-page sites in ~2 weeks.",
+      "Webflow sites: design + development or build from handoff. CMS, motion, SEO-minded markup. Fast timelines, fixed scope.",
     images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - Webflow Development" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webflow Design & Development Agency for Startups | Kodo",
+    title: "Webflow Design & Development | Kodo",
     description:
-      "Handoff or turnkey design + Webflow build-fast, clean, SEO-ready.",
+      "Turnkey Webflow UX/UI or dev from Figma. Clean structure, CMS, performance-minded delivery.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -43,7 +44,7 @@ const jsonLd = {
       name: "Webflow Design & Website Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "Webflow marketing sites: UI/UX plus implementation, or build-only from approved Figma and other handoffs. Landing pages in ~7 days, multi-page sites in ~2 weeks.",
+        "Webflow marketing websites: UI/UX and implementation together, or development-only from Figma and design handoffs. CMS, motion, technical SEO foundations, fixed timelines.",
       serviceType: "Web Development",
       url: "https://kodo.build/webflow-development",
       offers: [

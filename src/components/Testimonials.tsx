@@ -6,7 +6,7 @@ import { useReveal } from "@/hooks/useReveal";
 
 const testimonials = [
   {
-    quote: "Kodo delivered our Webflow site ahead of schedule and matched the approved design pixel-for-pixel. The async workflow was seamless-no unnecessary calls, just great work.",
+    quote: "Kodo delivered our Webflow site ahead of schedule and matched the approved design pixel-for-pixel. The async workflow was seamless - no unnecessary calls, just great work.",
     name: "Alex P.",
     title: "Founder, TechStart",
     initials: "AP",
@@ -51,7 +51,7 @@ export default function Testimonials() {
         <div className="mb-16 max-w-2xl">
           <p className="testimonials-label text-sm font-semibold text-accent uppercase tracking-wider mb-3">Testimonials</p>
           <h2 className="testimonials-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1]">
-            What clients say about working with us
+            What it feels like to ship with us
           </h2>
         </div>
 
