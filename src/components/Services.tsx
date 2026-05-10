@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
@@ -81,9 +81,35 @@ const services = [
 type Service = (typeof services)[number];
 
 function ServiceCard({ s }: { s: Service }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current || !glowRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    glowRef.current.style.opacity = "1";
+    glowRef.current.style.background = `radial-gradient(300px circle at ${x}px ${y}px, var(--color-accent), transparent 70%)`;
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    if (glowRef.current) glowRef.current.style.opacity = "0";
+  }, []);
+
   return (
-    <div className="service-card accent-surface-card p-8 cursor-default flex flex-col">
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="service-card accent-surface-card pricing-card p-8 cursor-default flex flex-col"
+    >
       <div className="accent-surface-card__wash" aria-hidden />
+      <div
+        ref={glowRef}
+        className="pricing-glow-layer absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 pointer-events-none"
+        style={{ opacity: 0 }}
+      />
       <div className="relative z-[1] flex flex-col flex-1 min-h-0">
         <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
           {s.icon}
