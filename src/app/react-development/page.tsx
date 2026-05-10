@@ -13,7 +13,6 @@ import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
-import StickyMobileCTA from "@/components/StickyMobileCTA";
 
 /* ─── data ─── */
 
@@ -681,7 +680,6 @@ export default function ReactDevelopmentPage() {
       <CustomCursor />
       <ContactModal />
       <ExitIntentPopup />
-      <StickyMobileCTA />
       <SmoothScroll>
         <Header />
         <main>

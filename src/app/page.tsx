@@ -34,7 +34,6 @@ const FAQ = dynamic(() => import("@/components/FAQ"));
 const Contact = dynamic(() => import("@/components/Contact"));
 const Footer = dynamic(() => import("@/components/Footer"));
 const ExitIntentPopup = dynamic(() => import("@/components/ExitIntentPopup"), { ssr: false });
-const StickyMobileCTA = dynamic(() => import("@/components/StickyMobileCTA"), { ssr: false });
 
 /* Resets on page refresh (JS reloads), persists during client-side navigation */
 let hasLoadedOnce = false;
@@ -86,7 +85,6 @@ export default function Home() {
       <DesktopCustomCursor />
       <ContactModal />
       <ExitIntentPopup />
-      <StickyMobileCTA />
       {loading && <Preloader onComplete={handlePreloaderComplete} />}
       <SmoothScroll>
         <Header />

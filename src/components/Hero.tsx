@@ -82,7 +82,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         </div>
 
         <div className="mb-8">
-          <h1 className="text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[0.96] text-balance">
+          <h1 className="text-[clamp(2.5rem,7.5vw+0.5rem,3rem)] md:text-6xl lg:text-7xl font-extrabold tracking-[-0.035em] md:tracking-[-0.03em] leading-[0.94] md:leading-[0.96] text-balance">
             <span className="inline-block overflow-hidden">
               <span className="hero-word inline-block">Measured speed,</span>
             </span>{" "}
@@ -137,18 +137,18 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         </p>
 
         <div className="hero-note mt-10 flex flex-col items-center gap-5">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-6 sm:gap-x-6 sm:gap-y-3 max-w-lg sm:max-w-none mx-auto">
+            <div className="flex items-center gap-2 justify-center sm:justify-start">
               <span ref={stat1Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0+</span>
               <span className="text-xs text-muted leading-tight text-left">client launches<br />tracked in-house</span>
             </div>
             <span className="w-px h-8 bg-border hidden sm:block" />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 justify-center sm:justify-start">
               <span ref={stat2Ref} className="text-2xl font-extrabold tracking-tight tabular-nums">0h</span>
               <span className="text-xs text-muted leading-tight text-left">first substantive<br />reply window</span>
             </div>
             <span className="w-px h-8 bg-border hidden sm:block" />
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 justify-center sm:justify-start">
               <span className="text-2xl font-extrabold tracking-tight tabular-nums">3×</span>
               <span className="text-xs text-muted leading-tight text-left">load-time gain<br />(SOAX, documented)</span>
             </div>
