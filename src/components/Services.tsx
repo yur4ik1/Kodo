@@ -24,8 +24,8 @@ const SupportIcon = () => (
 );
 
 const HubSpotIcon = () => (
-  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M18.16 5.67V3.39a1.7 1.7 0 0 0 1-1.55V1.8A1.8 1.8 0 0 0 17.36 0h-.04a1.8 1.8 0 0 0-1.8 1.8v.04a1.7 1.7 0 0 0 1 1.55v2.28a5.55 5.55 0 0 0-2.9 1.44l-8.39-6.53a2.1 2.1 0 0 0 .06-.5 2.1 2.1 0 1 0-2.1 2.1c.36 0 .69-.1.98-.26l8.24 6.42a5.54 5.54 0 0 0-.43 2.15 5.6 5.6 0 0 0 .6 2.52l-2.49 2.49a1.78 1.78 0 0 0-.52-.08 1.8 1.8 0 1 0 1.8 1.8 1.77 1.77 0 0 0-.08-.52l2.44-2.44a5.57 5.57 0 1 0 4.43-8.89zm0 8.84a3.27 3.27 0 1 1 0-6.54 3.27 3.27 0 0 1 0 6.54z" />
+  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+    <path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z" />
   </svg>
 );
 
@@ -63,7 +63,7 @@ const services = [
   {
     label: "HubSpot Development",
     title: "HubSpot Themes & Modules",
-    description: "Custom HubSpot themes and modules-design + build together, or implementation from approved files. Fully integrated with HubSpot CMS.",
+    description: "Custom HubSpot themes and modules - design + build together, or implementation from approved files. Fully integrated with HubSpot CMS.",
     tags: ["Custom themes", "Custom modules", "HubSpot CMS"],
     icon: <HubSpotIcon />,
     iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
@@ -71,7 +71,7 @@ const services = [
   {
     label: "Turnkey",
     title: "Design & Development",
-    description: "End-to-end: discovery, UI/UX, build, and launch-or dev-only when your design is already signed off.",
+    description: "End-to-end: discovery, UI/UX, build, and launch - or dev-only when your design is already signed off.",
     tags: ["UI/UX Design", "Webflow or React", "Ready to launch"],
     icon: <DesignIcon />,
     iconBg: "bg-gradient-to-br from-orange-400 to-orange-700",
