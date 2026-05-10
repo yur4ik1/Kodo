@@ -74,7 +74,7 @@ const services = [
     description: "No Figma? No problem. We design and build your site end-to-end.",
     tags: ["UI/UX Design", "Webflow or React", "Ready to launch"],
     icon: <DesignIcon />,
-    iconBg: "bg-gradient-to-br from-amber-500 to-orange-600",
+    iconBg: "bg-gradient-to-br from-orange-400 to-orange-700",
   },
 ];
 
@@ -88,8 +88,8 @@ function ServiceCard({ s }: { s: Service }) {
         <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
           {s.icon}
         </div>
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-amber-600 dark:text-amber-300 mb-2">
-          <span className="w-5 h-px bg-amber-500/80 shrink-0" />
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 dark:text-orange-300 mb-2">
+          <span className="w-5 h-px bg-orange-500/80 shrink-0" />
           {s.label}
         </p>
         <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>

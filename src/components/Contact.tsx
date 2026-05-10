@@ -31,7 +31,7 @@ export default function Contact() {
             <div
               className="absolute w-[500px] h-[500px] rounded-full opacity-[0.09] blur-[100px]"
               style={{
-                background: "radial-gradient(circle, rgba(253, 195, 2, 0.5), transparent 70%)",
+                background: "radial-gradient(circle, rgba(217, 119, 87, 0.5), transparent 70%)",
                 top: "-20%",
                 left: "-10%",
                 animation: "orbFloat1 12s ease-in-out infinite",
@@ -40,7 +40,7 @@ export default function Contact() {
             <div
               className="absolute w-[400px] h-[400px] rounded-full opacity-[0.06] blur-[90px]"
               style={{
-                background: "radial-gradient(circle, rgba(255, 216, 58, 0.35), transparent 70%)",
+                background: "radial-gradient(circle, rgba(232, 152, 115, 0.35), transparent 70%)",
                 bottom: "-15%",
                 right: "-5%",
                 animation: "orbFloat2 15s ease-in-out infinite",
@@ -49,7 +49,7 @@ export default function Contact() {
             <div
               className="absolute w-[350px] h-[350px] rounded-full opacity-[0.05] blur-[100px]"
               style={{
-                background: "radial-gradient(circle, rgba(253, 195, 2, 0.4), transparent 70%)",
+                background: "radial-gradient(circle, rgba(217, 119, 87, 0.4), transparent 70%)",
                 top: "30%",
                 left: "50%",
                 animation: "orbFloat3 18s ease-in-out infinite",

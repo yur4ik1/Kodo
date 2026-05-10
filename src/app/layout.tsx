@@ -98,7 +98,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   other: {
-    "theme-color": "#fdc302",
+    "theme-color": "#D97757",
   },
 };
 

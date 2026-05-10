@@ -511,7 +511,7 @@ function CaseStudySection() {
           <div className="relative max-w-2xl">
             <div className="case-el mb-6">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 text-sm font-medium text-white/60">
-                <span className="w-2 h-2 rounded-full bg-amber-300" />
+                <span className="w-2 h-2 rounded-full bg-orange-300" />
                 CASE STUDY
               </span>
             </div>
@@ -536,7 +536,7 @@ function CaseStudySection() {
             <div className="case-el">
               <Link
                 href="/blog/soax-case-study"
-                className="inline-flex items-center gap-2 text-amber-300 font-semibold hover:underline"
+                className="inline-flex items-center gap-2 text-orange-300 font-semibold hover:underline"
               >
                 Read the case study
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
