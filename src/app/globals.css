@@ -3,79 +3,52 @@
 /* Class-based dark mode (html.dark) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens — light default; .dark overrides. */
+/* Design tokens — dark only. Light :root palette disabled (see block comment below). */
+
+/*
+  LIGHT THEME — disabled (was default :root + html without .dark)
+  Surfaces: --app-background #faf8f5; --app-foreground #1c1917; --app-surface #f4f0eb;
+  --app-card #fffcf9; --app-muted #78716c; --app-border #e7e0d9;
+  Fluid RGB 250,248,245; lighter featured/button/badge shadows on paper tones.
+  Re-enable via ThemeScript, ThemeProvider, Header theme control, and split tokens again.
+*/
 
 :root {
-  /* Warm light theme — paper / stone, not cold gray */
-  --app-background: #faf8f5;
-  --app-foreground: #1c1917;
-  --app-surface: #f4f0eb;
-  --app-card: #fffcf9;
-  --app-muted: #78716c;
-  --app-border: #e7e0d9;
-  /* Brand accent — same in light & dark (Claude clay orange) */
-  --app-accent: #D97757;
-  --app-accent-foreground: #0c0a09;
-
-  /* Fluid simulation canvas clear color (0–255) — match warm light bg */
-  --fluid-back-r: 250;
-  --fluid-back-g: 248;
-  --fluid-back-b: 245;
-
-  /* Premium / CTA panels — dark card + subtle clay-orange tint (Claude Code accent) */
-  --premium-panel-fill: #161616;
-  --gradient-card-featured: linear-gradient(135deg, rgba(217, 119, 87, 0.14), rgba(217, 119, 87, 0.04));
-  --border-card-featured: rgba(217, 119, 87, 0.35);
-  --shadow-card-featured:
-    0 2px 12px rgba(28, 25, 23, 0.12),
-    0 20px 48px -20px rgba(28, 25, 23, 0.22),
-    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
-    0 28px 80px -30px rgba(217, 119, 87, 0.12);
-
-  /* Standard “product” matte card on dark UI (devtools: .products-card) */
-  --gradient-card-matte: linear-gradient(180deg, #221814 0%, #140e0a 100%);
-  --border-card-matte: 1px solid rgba(255, 255, 255, 0.06);
-  --shadow-card-matte:
-    0 12px 28px rgba(0, 0, 0, 0.32),
-    0 2px 6px rgba(0, 0, 0, 0.18);
-
-  /* CTA / section panels use same stack as featured by default */
-  --gradient-cta-panel: var(--gradient-card-featured);
-  --border-cta-panel: var(--border-card-featured);
-  --shadow-cta-panel: var(--shadow-card-featured);
-
-  --gradient-gold-brand: linear-gradient(#E89873 0%, #D97757 100%);
-  --gradient-button-primary: linear-gradient(#E89873 0%, #D97757 100%);
-  --btn-primary-bg: #D97757;
-  --btn-primary-text: #0a0a0a;
-  --btn-primary-border: transparent;
-  --btn-primary-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.35) inset,
-    0 2px 8px rgba(0, 0, 0, 0.18),
-    0 6px 20px -2px rgba(217, 119, 87, 0.22),
-    0 0 28px -4px rgba(232, 152, 115, 0.16);
-  --btn-primary-shadow-hover:
-    0 1px 0 rgba(255, 255, 255, 0.4) inset,
-    0 4px 14px rgba(0, 0, 0, 0.2),
-    0 8px 26px -2px rgba(217, 119, 87, 0.28),
-    0 0 34px -4px rgba(232, 152, 115, 0.2);
-  /* Pricing “Popular” pill — same stack as orange CTA + stronger ambient bloom */
-  --badge-popular-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.42) inset,
-    0 2px 6px rgba(0, 0, 0, 0.14),
-    0 5px 18px -2px rgba(217, 119, 87, 0.4),
-    0 0 26px rgba(232, 152, 115, 0.36);
-}
-
-.dark {
   --app-background: #0a0a0a;
   --app-foreground: #f5f5f4;
   --app-surface: #141414;
   --app-card: #1a1a1a;
   --app-muted: #a3a3a3;
   --app-border: #2e2e2e;
+  --app-accent: #d97757;
+  --app-accent-foreground: #0c0a09;
 
-  --btn-primary-bg: #D97757;
+  --fluid-back-r: 10;
+  --fluid-back-g: 10;
+  --fluid-back-b: 10;
+
+  --premium-panel-fill: #121212;
+  --gradient-card-featured: linear-gradient(135deg, rgba(217, 119, 87, 0.12), rgba(217, 119, 87, 0.03));
+  --border-card-featured: rgba(217, 119, 87, 0.32);
+  --shadow-card-featured:
+    0 2px 10px rgba(0, 0, 0, 0.5),
+    0 24px 56px -24px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 32px 90px -36px rgba(217, 119, 87, 0.16);
+
+  --gradient-card-matte: linear-gradient(180deg, #221814 0%, #140e0a 100%);
+  --border-card-matte: 1px solid rgba(255, 255, 255, 0.06);
+  --shadow-card-matte:
+    0 12px 28px rgba(0, 0, 0, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+
+  --gradient-cta-panel: var(--gradient-card-featured);
+  --border-cta-panel: var(--border-card-featured);
+  --shadow-cta-panel: var(--shadow-card-featured);
+
+  --gradient-gold-brand: linear-gradient(#e89873 0%, #d97757 100%);
+  --gradient-button-primary: linear-gradient(#e89873 0%, #d97757 100%);
+  --btn-primary-bg: #d97757;
   --btn-primary-text: #0a0a0a;
   --btn-primary-border: transparent;
   --btn-primary-shadow:
@@ -93,25 +66,13 @@
     0 2px 10px rgba(0, 0, 0, 0.42),
     0 7px 24px -2px rgba(217, 119, 87, 0.45),
     0 0 36px rgba(232, 152, 115, 0.32);
-  --gradient-button-primary: linear-gradient(#E89873 0%, #D97757 100%);
-
-  --premium-panel-fill: #121212;
-  --gradient-card-featured: linear-gradient(135deg, rgba(217, 119, 87, 0.12), rgba(217, 119, 87, 0.03));
-  --border-card-featured: rgba(217, 119, 87, 0.32);
-  --shadow-card-featured:
-    0 2px 10px rgba(0, 0, 0, 0.5),
-    0 24px 56px -24px rgba(0, 0, 0, 0.55),
-    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
-    0 32px 90px -36px rgba(217, 119, 87, 0.16);
-
-  --gradient-cta-panel: var(--gradient-card-featured);
-  --border-cta-panel: var(--border-card-featured);
-  --shadow-cta-panel: var(--shadow-card-featured);
-
-  --fluid-back-r: 10;
-  --fluid-back-g: 10;
-  --fluid-back-b: 10;
 }
+
+/*
+.dark {
+  …former variable overrides when :root was light — removed; :root is dark-only now.
+}
+*/
 
 @theme {
   --color-background: var(--app-background);
@@ -130,7 +91,8 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light dark;
+  /* Light scheme disabled: was color-scheme: light dark; */
+  color-scheme: dark;
 }
 
 .dark {
@@ -180,8 +142,11 @@ html {
 
 body {
   background-color: var(--color-background);
+  /* Light theme dot grid disabled:
   background-image: radial-gradient(rgba(28, 25, 23, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
+  */
+  background-image: none;
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
@@ -189,9 +154,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.dark body {
-  background-image: none;
-}
+/* Was: .dark body { background-image: none; } — redundant with dark-only body */
 
 ::selection {
   background: var(--color-accent);
@@ -311,9 +274,7 @@ body {
   }
 }
 
-.dark .site-logo {
-  filter: invert(1);
-}
+/* Logo wordmark uses brand fill in logo.svg; no invert — would skew #d97757 */
 
 @keyframes blink {
   0%, 100% { opacity: 1; }

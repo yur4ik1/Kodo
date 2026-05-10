@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Bricolage_Grotesque } from "next/font/google";
 import Script from "next/script";
-import ChatWidget from "@/components/ChatWidget";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ThemeScript from "@/components/ThemeScript";
 import "./globals.css";
@@ -93,8 +92,8 @@ export const metadata: Metadata = {
     google: "AjGCYrOzh2mRg1cvbMg5D119tQU4UoQhqRn6aRic6nU",
   },
   icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: [{ url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" }],
+    apple: [{ url: "/favicon.ico", sizes: "180x180", type: "image/x-icon" }],
   },
   manifest: "/manifest.webmanifest",
   other: {
@@ -229,7 +228,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} ${bricolage.variable} antialiased`}
+      className={`${jakarta.variable} ${bricolage.variable} antialiased dark`}
       suppressHydrationWarning
     >
       <head>
@@ -245,7 +244,6 @@ export default function RootLayout({
       <body className="overflow-x-hidden">
         <ThemeProvider>
           {children}
-          <ChatWidget />
         </ThemeProvider>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV9RPB7R6L"

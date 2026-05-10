@@ -5,12 +5,10 @@ import gsap from "gsap";
 import dynamic from "next/dynamic";
 import MagneticButton from "./MagneticButton";
 import { trackEvent } from "@/lib/analytics";
-import { useTheme } from "./ThemeProvider";
 
 const FluidCanvas = dynamic(() => import("./FluidCanvas"), { ssr: false });
 
 export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
-  const { resolvedTheme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
   const stat1Ref = useRef<HTMLSpanElement>(null);
   const stat2Ref = useRef<HTMLSpanElement>(null);
@@ -73,7 +71,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
     >
       <div className="absolute inset-0 z-0" aria-hidden="true" suppressHydrationWarning>
         <div className="hidden md:block w-full h-full" suppressHydrationWarning>
-          <FluidCanvas key={resolvedTheme} className="w-full h-full" />
+          <FluidCanvas key="dark" className="w-full h-full" />
         </div>
       </div>
 

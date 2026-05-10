@@ -8,7 +8,6 @@ import gsap from "gsap";
 import MagneticButton from "./MagneticButton";
 import { getLenis } from "./SmoothScroll";
 import { trackEvent } from "@/lib/analytics";
-import { useTheme } from "./ThemeProvider";
 
 const serviceLinks = [
   { href: "/webflow-development", label: "Webflow Development" },
@@ -26,7 +25,6 @@ const navLinks = [
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { preference, resolvedTheme, cyclePreference } = useTheme();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -248,35 +246,6 @@ export default function Header() {
           </nav>
 
           <div className="hidden md:flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent("click_theme_cycle", { preference, resolved: resolvedTheme });
-                cyclePreference();
-              }}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border bg-card text-foreground hover:bg-surface transition-colors"
-              aria-label={
-                preference === "auto"
-                  ? "Theme follows time of day. Click to lock light mode."
-                  : preference === "light"
-                    ? "Light theme locked. Click for dark."
-                    : "Dark theme locked. Click for auto (time of day)."
-              }
-            >
-              {preference === "auto" ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              ) : preference === "dark" ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              )}
-            </button>
             <MagneticButton strength={0.25}>
               <button
                 onClick={() => { trackEvent("click_start_project", { section: "header" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
@@ -396,36 +365,6 @@ export default function Header() {
 
         <div className="mob-footer px-8 pb-8 flex items-center justify-between flex-none gap-4">
           <span className="text-xs text-muted">&copy; {new Date().getFullYear()} Kodo</span>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                trackEvent("click_theme_cycle", { preference, resolved: resolvedTheme });
-                cyclePreference();
-              }}
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-border bg-card text-foreground"
-              aria-label={
-                preference === "auto"
-                  ? "Theme: auto. Next: light"
-                  : preference === "light"
-                    ? "Theme: light. Next: dark"
-                    : "Theme: dark. Next: auto"
-              }
-            >
-              {preference === "auto" ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              ) : preference === "dark" ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              )}
-            </button>
           <div className="flex items-center gap-4">
             <a href="https://t.me/yur4ik_69" target="_blank" rel="noopener noreferrer" className="text-muted active:text-foreground transition-colors" aria-label="Telegram">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
@@ -436,7 +375,6 @@ export default function Header() {
             <a href="https://www.linkedin.com/in/yurii-kachan-37919a224/" target="_blank" rel="noopener noreferrer" className="text-muted active:text-foreground transition-colors" aria-label="LinkedIn">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-          </div>
           </div>
         </div>
       </div>
