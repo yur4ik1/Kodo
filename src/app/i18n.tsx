@@ -20,7 +20,7 @@ const translations: Translations = {
   
   // Hero
   "hero.badge": { en: "Available for new projects", uk: "Вільні для нових проєктів" },
-  "hero.subtitle": { en: "We design and build high-performing Webflow, HubSpot, and React experiences-or ship your approved handoff with the same speed and rigor.", uk: "Ми проєктуємо й створюємо високопродуктивні сайти та продукти на Webflow, HubSpot і React - або реалізуємо ваш погоджений handoff з тією ж швидкістю та якістю." },
+  "hero.subtitle": { en: "Design and engineering for Webflow, HubSpot, and React. End to end, or from your handoff - shipped fast.", uk: "Дизайн і інженерія для Webflow, HubSpot і React. Під ключ або з вашого handoff - швидко і без зайвого." },
   "hero.cta": { en: "Start a project", uk: "Почати проєкт" },
   "hero.see": { en: "See our work", uk: "Дивитись роботу" },
   "hero.note": { en: "No calls needed · Async-friendly · Reply within 24h", uk: "Без дзвінків · Асинхронно · Відповідаємо за 24 години" },
@@ -29,9 +29,9 @@ const translations: Translations = {
   "services.label": { en: "What we do", uk: "Що ми робимо" },
   "services.title": { en: "Three ways we help you ship faster", uk: "Три способи швидше запустити проєкт" },
   "services.items.0.title": { en: "Webflow Development", uk: "Розробка на Webflow" },
-  "services.items.0.description": { en: "Marketing and product surfaces in Webflow-UI/UX when you need it, or pixel-perfect build from your handoff. Fast turnaround, clean structure, CMS-ready.", uk: "Маркетингові та продуктові сторінки на Webflow - UI/UX за потреби або піксельно точна реалізація з вашого handoff. Швидко, чисто, з готовим CMS." },
+  "services.items.0.description": { en: "Marketing and product surfaces in Webflow - UI/UX when you need it, or pixel-perfect build from your handoff. Fast turnaround, clean structure, CMS-ready.", uk: "Маркетингові та продуктові сторінки на Webflow - UI/UX за потреби або піксельно точна реалізація з вашого handoff. Швидко, чисто, з готовим CMS." },
   "services.items.1.title": { en: "React Web Apps", uk: "React Веб-додатки" },
-  "services.items.1.description": { en: "Product-grade React / Next.js-UX/UI when you need it, or build from your system. Dashboards, SaaS interfaces, internal tools. Clean code, scalable architecture.", uk: "Продуктові React / Next.js - UI/UX за потреби або реалізація з вашої системи. Дашборди, SaaS, внутрішні інструменти. Чистий код і масштабована архітектура." },
+  "services.items.1.description": { en: "Product-grade React / Next.js - UX/UI when you need it, or build from your system. Dashboards, SaaS interfaces, internal tools. Clean code, scalable architecture.", uk: "Продуктові React / Next.js - UI/UX за потреби або реалізація з вашої системи. Дашборди, SaaS, внутрішні інструменти. Чистий код і масштабована архітектура." },
   "services.items.2.title": { en: "Maintenance & Retainer", uk: "Підтримка та супровід" },
   "services.items.2.description": { en: "Already have a site or app? We can be your go-to dev team on a monthly basis - updates, new features, fixes, performance improvements. No hiring, no onboarding, just done.", uk: "Вже є сайт чи додаток? Ми можемо бути вашою постійною командою розробки - оновлення, нові функції, виправлення, покращення продуктивності. Без найму, без онбордингу, просто працюємо." },
   
