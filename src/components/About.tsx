@@ -32,7 +32,7 @@ export default function About() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {stats.map((stat) => (
             <div key={stat.label} className="stat-card text-center p-8 md:p-10 rounded-2xl bg-card border border-border">
-              <div className="text-4xl md:text-5xl font-extrabold tracking-[-0.03em] mb-2" style={{ fontFamily: 'var(--font-bricolage), system-ui, sans-serif' }}>
+              <div className="text-4xl md:text-5xl font-extrabold tracking-[-0.03em] mb-2 font-sans">
                 {stat.number}<span className="text-accent">{stat.suffix}</span>
               </div>
               <p className="text-sm text-muted">{stat.label}</p>

@@ -8,8 +8,8 @@ import { trackEvent } from "@/lib/analytics";
 
 const faqs = [
   {
-    q: "Do I need a Figma design to start?",
-    a: "Not necessarily. If you have a Figma file ready, we'll build from it. If not, we offer full design + development packages.",
+    q: "Do I need a finished design file (e.g. Figma) to start?",
+    a: "No. We offer full turnkey design and development-from goals and references through UI/UX and build-or implementation-only when your Figma or other handoff is already approved. Scope, timeline, and revision rounds are fixed in writing before work begins.",
   },
   {
     q: "How much does a website cost?",
@@ -17,11 +17,11 @@ const faqs = [
   },
   {
     q: "How long does it take?",
-    a: "Landing page: 7–10 days. Multi-page site: 2–3 weeks. React app: 3–5 weeks. We always agree on a deadline upfront.",
+    a: "Landing page: 7-10 days. Multi-page site: 2-3 weeks. React app: 3-5 weeks. We always agree on a deadline upfront.",
   },
   {
-    q: "What if I need design too?",
-    a: "We work with a designer and offer full-service packages - from idea to launched product.",
+    q: "How do design and development work together?",
+    a: "We scope UI/UX and engineering as one roadmap. You can hire us for a full turnkey engagement or for development only when your design is ready. Deliverables and revision rounds are agreed before kickoff-no surprise add-ons.",
   },
   {
     q: "Do you offer ongoing support?",
@@ -96,7 +96,7 @@ export default function FAQ() {
               Common questions
             </h2>
             <p className="faq-heading text-muted text-lg mb-12 max-w-md">
-              Everything you need to know about the product, billing, and our workflow.
+              Pricing, timelines, and how we run design + development engagements.
             </p>
 
 

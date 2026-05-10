@@ -6,7 +6,7 @@ import { useReveal } from "@/hooks/useReveal";
 
 const testimonials = [
   {
-    quote: "Kodo delivered our Webflow site ahead of schedule and it looked exactly like our Figma. The async workflow was seamless - no unnecessary calls, just great work.",
+    quote: "Kodo delivered our Webflow site ahead of schedule and matched the approved design pixel-for-pixel. The async workflow was seamless-no unnecessary calls, just great work.",
     name: "Alex P.",
     title: "Founder, TechStart",
     initials: "AP",

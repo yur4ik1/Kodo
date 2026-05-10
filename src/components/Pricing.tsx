@@ -9,7 +9,7 @@ const plans = [
   {
     name: "Landing page",
     price: "$500",
-    timeline: "7–10 days",
+    timeline: "7-10 days",
     popular: false,
     projectType: "Landing page",
     budget: "< $1,000",
@@ -23,10 +23,10 @@ const plans = [
   {
     name: "Multi-page website",
     price: "$1,000",
-    timeline: "2–3 weeks",
+    timeline: "2-3 weeks",
     popular: true,
     projectType: "Multi-page site",
-    budget: "$1,000 – $3,000",
+    budget: "$1,000 - $3,000",
     features: [
       "Up to 10 pages",
       "CMS setup",
@@ -38,12 +38,12 @@ const plans = [
   {
     name: "HubSpot Theme",
     price: "$800",
-    timeline: "7–10 days",
+    timeline: "7-10 days",
     popular: false,
     projectType: "HubSpot theme",
-    budget: "$1,000 – $3,000",
+    budget: "$1,000 - $3,000",
     features: [
-      "Custom theme from Figma",
+      "Custom theme from design handoff",
       "Reusable modules",
       "CMS setup",
       "1 round of revisions",
@@ -52,10 +52,10 @@ const plans = [
   {
     name: "React Web App",
     price: "$3,000",
-    timeline: "3–5 weeks",
+    timeline: "3-5 weeks",
     popular: false,
-    projectType: "React web app",
-    budget: "$3,000 – $8,000",
+    projectType: "React app",
+    budget: "$3,000 - $8,000",
     features: [
       "Custom React / Next.js",
       "Auth, Stripe, Supabase",
@@ -178,7 +178,7 @@ export default function Pricing() {
         </div>
 
         <p className="pricing-sub text-center text-sm text-muted mt-8">
-          Need design too? We offer full-service packages.{" "}
+          Need UI/UX or a turnkey scope? We quote design + build together.{" "}
           <button
             onClick={() => window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }))}
             className="text-accent hover:underline cursor-pointer font-medium"

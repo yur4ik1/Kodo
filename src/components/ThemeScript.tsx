@@ -1,4 +1,4 @@
-/** Dark-only for now. Light / auto palette disabled — see commented block. */
+/** Dark-only for now. Light / auto palette disabled - see commented block. */
 export default function ThemeScript() {
   const code = `(function(){try{
 document.documentElement.classList.add('dark');

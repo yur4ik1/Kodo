@@ -11,9 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
   { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
-  { number: "02", title: "Clear plan", description: "You get a simple, structured solution - no overengineering." },
-  { number: "03", title: "Build", description: "We develop fast, with focus on performance." },
-  { number: "04", title: "Launch", description: "Your website goes live - ready to bring results." },
+  { number: "02", title: "Clear plan", description: "Written scope-UX/UI (if needed), build, milestones, and revision rounds." },
+  { number: "03", title: "Design & build", description: "UI/UX when required, then implementation-performance and conversion stay non-negotiable." },
+  { number: "04", title: "Launch", description: "Your site or product goes live-documented, tested, and ready to perform." },
   { number: "05", title: "Support", description: "We stay with you if needed." },
 ];
 
@@ -110,7 +110,7 @@ export default function Process() {
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-sm leading-relaxed border-l-2 border-accent/30 pl-4">
               <span className="font-medium text-foreground/90">What you can expect:</span> first substantive reply within{" "}
               <strong className="text-foreground font-semibold">24 hours</strong> on business days, scope and deliverables
-              in writing before we invoice, and revision rounds exactly as agreed — no surprise add-ons.
+              in writing before we invoice, and revision rounds exactly as agreed - no surprise add-ons.
             </p>
             <div className="process-desc">
               <MagneticButton>

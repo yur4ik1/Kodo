@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 export default function Preloader({ onComplete }: { onComplete: () => void }) {
@@ -60,7 +61,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center"
     >
       <div className="flex flex-col items-center gap-8">
-        <img src="/logo.svg" alt="Kodo" className="preloader-text site-logo h-8 md:h-10" fetchPriority="high" />
+        <Image src="/logo.svg" alt="Kodo" width={160} height={64} className="preloader-text site-logo h-8 md:h-10 w-auto" priority />
 
         <div className="w-48 md:w-64 flex flex-col items-center gap-4">
           <div className="w-full h-[2px] bg-foreground/10 rounded-full overflow-hidden">

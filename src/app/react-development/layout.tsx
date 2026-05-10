@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "React & Next.js Development Agency",
+  title: "React, Next.js & Product UI Development",
   description:
-    "We build custom React and Next.js web apps for startups and SaaS - dashboards, integrations, and scalable interfaces in 3–5 weeks.",
+    "Custom React and Next.js apps with UX/UI when you need it, or build from your design system. Dashboards, SaaS surfaces, and integrations-typically 3-5 weeks.",
   keywords: [
     "React development agency",
     "Next.js development",
     "React developer for hire",
     "SaaS development",
+    "product UI design",
     "custom web app",
     "TypeScript development",
     "Supabase integration",
@@ -19,16 +20,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/react-development",
-    title: "React & Next.js Development Agency | Kodo",
+    title: "React, Next.js & Product UI Development | Kodo",
     description:
-      "Custom React and Next.js web apps for startups and SaaS - dashboards, interfaces, and products built to scale.",
+      "Product UI and full-stack delivery-or implementation from your components and design system.",
     images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - React Development" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "React & Next.js Development Agency | Kodo",
+    title: "React, Next.js & Product UI Development | Kodo",
     description:
-      "Custom React and Next.js web apps - dashboards, integrations, built to scale.",
+      "Dashboards, integrations, and interfaces-UX-led or build from your system.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -38,10 +39,10 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Custom React & Next.js App Development",
+      name: "Custom React, Next.js & Product UI Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "We build custom React and Next.js web apps for startups and SaaS - dashboards, integrations, and scalable interfaces.",
+        "Custom React and Next.js products: UX/UI for complex interfaces when needed, plus scalable engineering, integrations, and handoff documentation.",
       serviceType: "Web Development",
       url: "https://kodo.build/react-development",
       offers: [
@@ -51,6 +52,11 @@ const jsonLd = {
     {
       "@type": "FAQPage",
       mainEntity: [
+        {
+          "@type": "Question",
+          name: "Do you design the product UI or only build it?",
+          acceptedAnswer: { "@type": "Answer", text: "Both. We can lead UX/UI for dashboards and marketing surfaces, or build strictly from your components and design system. Roles and deliverables are defined in the proposal." },
+        },
         {
           "@type": "Question",
           name: "What tech stack do you use?",

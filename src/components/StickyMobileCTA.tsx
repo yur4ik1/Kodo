@@ -22,7 +22,7 @@ export default function StickyMobileCTA() {
       <div className="bg-card/95 backdrop-blur-xl border-t border-border px-4 py-3 flex items-center gap-3 shadow-[0_-8px_30px_rgba(0,0,0,0.35)]">
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold truncate">Ready to start?</p>
-          <p className="text-xs text-muted truncate">From $500 · 24h reply</p>
+          <p className="text-xs text-muted truncate">Handoff or turnkey · From $500</p>
         </div>
         <button
           onClick={() => {

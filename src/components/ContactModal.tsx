@@ -6,18 +6,19 @@ import { trackEvent } from "@/lib/analytics";
 
 const projectTypes = [
   "Landing page",
-  "Multi-page website",
-  "React web app",
+  "Multi-page site",
+  "React app",
   "HubSpot theme",
   "HubSpot custom module",
   "Design + Development",
+  "Custom project",
   "Not sure yet",
 ];
 
 const budgets = [
   "< $1,000",
-  "$1,000 – $3,000",
-  "$3,000 – $8,000",
+  "$1,000 - $3,000",
+  "$3,000 - $8,000",
   "$8,000+",
 ];
 
@@ -166,8 +167,8 @@ export default function ContactModal() {
             </h3>
             <p className="text-xs text-muted mt-0.5">
               {mode === "audit"
-                ? "Share your website details \u2014 we\u2019ll send honest feedback within 24h"
-                : "Fill out a quick brief \u2014 we\u2019ll reply within 24h"}
+                ? "Share your website details - we\u2019ll send honest feedback within 24h"
+                : "Tell us if you need turnkey design + build or dev from Figma/handoff - we reply within 24h"}
             </p>
           </div>
           <button
@@ -237,7 +238,7 @@ export default function ContactModal() {
                     name="brief"
                     required
                     rows={3}
-                    placeholder="Describe your project, goals, timeline..."
+                    placeholder="Goals, audience, links/references, whether you have Figma or need UI/UX, timeline, must-have pages or integrations..."
                     className={inputCls + " h-auto py-3 resize-none"}
                   />
                 </div>

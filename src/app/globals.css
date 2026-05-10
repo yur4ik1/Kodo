@@ -3,10 +3,10 @@
 /* Class-based dark mode (html.dark) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens — dark only. Light :root palette disabled (see block comment below). */
+/* Design tokens - dark only. Light :root palette disabled (see block comment below). */
 
 /*
-  LIGHT THEME — disabled (was default :root + html without .dark)
+  LIGHT THEME - disabled (was default :root + html without .dark)
   Surfaces: --app-background #faf8f5; --app-foreground #1c1917; --app-surface #f4f0eb;
   --app-card #fffcf9; --app-muted #78716c; --app-border #e7e0d9;
   Fluid RGB 250,248,245; lighter featured/button/badge shadows on paper tones.
@@ -70,7 +70,7 @@
 
 /*
 .dark {
-  …former variable overrides when :root was light — removed; :root is dark-only now.
+  …former variable overrides when :root was light - removed; :root is dark-only now.
 }
 */
 
@@ -154,7 +154,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Was: .dark body { background-image: none; } — redundant with dark-only body */
+/* Was: .dark body { background-image: none; } - redundant with dark-only body */
 
 ::selection {
   background: var(--color-accent);
@@ -178,7 +178,7 @@ body {
   background: var(--color-muted);
 }
 
-/* Accent surface — same shell as Featured case study (clay border, depth, orange wash) */
+/* Accent surface - same shell as Featured case study (clay border, depth, orange wash) */
 .accent-surface-card {
   position: relative;
   overflow: hidden;
@@ -206,7 +206,7 @@ body {
   opacity: 0.12;
 }
 
-/* Optional utility classes — copy/paste or compose in components */
+/* Optional utility classes - copy/paste or compose in components */
 .premium-panel {
   background-color: var(--premium-panel-fill);
   background-image: var(--gradient-card-featured);
@@ -223,7 +223,7 @@ body {
   border-radius: 22px;
 }
 
-/* Pricing — spotlight follows cursor; multiply reads on light cards, soft-light on dark */
+/* Pricing - spotlight follows cursor; multiply reads on light cards, soft-light on dark */
 .pricing-card {
   isolation: isolate;
 }
@@ -274,7 +274,7 @@ body {
   }
 }
 
-/* Logo wordmark uses brand fill in logo.svg; no invert — would skew #d97757 */
+/* Logo wordmark uses brand fill in logo.svg; no invert - would skew #d97757 */
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
@@ -327,5 +327,5 @@ body {
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
 }

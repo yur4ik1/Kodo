@@ -10,7 +10,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How Kodo works with clients: speed, honest scoping, and shipping sites that perform — Webflow, HubSpot, and React.",
+    "How Kodo works: design and development together-turnkey launches or build from handoff-across Webflow, HubSpot, and React / Next.js.",
 };
 
 const principles = [
@@ -20,7 +20,7 @@ const principles = [
   },
   {
     title: "Speed without corner-cutting",
-    body: "We optimize for fast launches and Core Web Vitals — performance, accessibility, and maintainable code are part of the default, not upsells.",
+    body: "We optimize for fast launches and Core Web Vitals - performance, accessibility, and maintainable code are part of the default, not upsells.",
   },
   {
     title: "Async-first, always clear",
@@ -44,11 +44,12 @@ export default function AboutPage() {
             <Breadcrumbs items={[{ label: "About" }]} />
             <p className="text-sm font-semibold text-accent uppercase tracking-wider mb-3 mt-8">Kodo</p>
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-[1.1] mb-6 text-balance">
-              Built for teams who want a site that performs — not a six-month deck.
+              Built for teams who want a site that performs - not a six-month deck.
             </h1>
             <p className="text-lg text-muted leading-relaxed text-pretty mb-12">
-              We are a small, senior-led studio focused on Webflow, HubSpot, and React / Next.js. You work
-              directly with people who ship — fewer handoffs, faster feedback, and code you can grow into.
+              We are a senior-led studio for UI/UX and engineering on Webflow, HubSpot, and React / Next.js. Engagements can
+              be full turnkey (brief to launch) or implementation-only when your design is approved-you work directly with
+              people who ship, with scope fixed before kickoff.
             </p>
 
             <h2 className="text-xl font-bold tracking-tight mb-6">How we work</h2>

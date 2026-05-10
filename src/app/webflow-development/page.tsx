@@ -19,9 +19,9 @@ import StickyMobileCTA from "@/components/StickyMobileCTA";
 
 const features = [
   {
-    title: "Figma to Webflow",
+    title: "UI in Webflow",
     description:
-      "We build from your Figma file - pixel-perfect, responsive, and ready to launch.",
+      "Pixel-perfect implementation from Figma or other handoffs-or we design screens and ship the full site when you need turnkey delivery.",
   },
   {
     title: "CMS & interactions",
@@ -38,11 +38,12 @@ const features = [
 const audience = [
   "Startups launching a marketing site",
   "SaaS companies redesigning their homepage",
-  "Founders who have a Figma design and need it built properly",
+  "Teams with an approved design file ready to build",
+  "Founders who want UI/UX and Webflow delivery in one fixed scope",
 ];
 
 const steps = [
-  { number: "01", title: "You share your Figma file", description: "Send us your design and a brief - we take it from there." },
+  { number: "01", title: "Brief or design handoff", description: "Share goals, references, or finalized Figma-we align on scope, sitemap, and CMS needs before build." },
   { number: "02", title: "We review and send a proposal in 24h", description: "Clear scope, timeline, and price - no guesswork." },
   { number: "03", title: "Development starts - daily async updates", description: "You see progress every day via Notion and Loom." },
   { number: "04", title: "You review and request changes", description: "We iterate until everything is exactly right." },
@@ -53,7 +54,7 @@ const plans = [
   {
     name: "Landing page",
     price: "$500",
-    timeline: "7–10 days",
+    timeline: "7-10 days",
     features: ["Up to 5 sections", "Mobile responsive", "Basic SEO setup", "1 round of revisions"],
     projectType: "Landing page",
     budget: "< $1,000",
@@ -61,17 +62,17 @@ const plans = [
   {
     name: "Multi-page site",
     price: "$1,000",
-    timeline: "2–3 weeks",
+    timeline: "2-3 weeks",
     features: ["Up to 10 pages", "CMS setup", "Animations & interactions", "2 rounds of revisions", "14 days post-launch support"],
     projectType: "Multi-page site",
-    budget: "$1,000 – $3,000",
+    budget: "$1,000 - $3,000",
   },
 ];
 
 const faqs = [
   {
-    q: "Do I need a Figma file to start?",
-    a: "Not necessarily. If you have a Figma file, we\u2019ll build from it exactly. If not, we can work from a brief and reference sites - or offer a full design + development package.",
+    q: "Do I need a finished design file to start?",
+    a: "No. We often build from approved Figma files, but we also run turnkey projects where we handle UI/UX before development. Everything-deliverables, rounds, timeline-is agreed in writing first.",
   },
   {
     q: "Can you work with my existing Webflow site?",
@@ -174,8 +175,8 @@ function HeroSection() {
         </h1>
 
         <p className="wf-hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          We turn your Figma designs into fast, responsive Webflow sites - with clean
-          structure, CMS setup, and animations that actually work.
+          Fast, responsive Webflow sites-CMS, motion, and clean structure. Bring Figma or another handoff, or hire us for
+          UI/UX plus build in one roadmap.
         </p>
 
         <div className="wf-hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -224,7 +225,7 @@ function TrustBar() {
   }, []);
   const ref = useReveal(onReveal);
 
-  const items = ["7–14 days delivery", "Figma to Webflow", "CMS setup", "Animations", "SEO-ready"];
+  const items = ["7-14 days delivery", "Handoff or turnkey UX", "CMS setup", "Animations", "SEO-ready"];
 
   return (
     <section ref={ref} className="py-6 border-y border-border">
@@ -356,7 +357,7 @@ function ProcessSection() {
               Process
             </p>
             <h2 className="process-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-5 text-balance">
-              From Figma to live site in days
+              From approved UI to live Webflow-fast
             </h2>
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
               A clear, efficient process - you always know what&apos;s happening.

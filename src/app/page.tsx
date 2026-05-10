@@ -1,13 +1,27 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useLayoutEffect } from "react";
 import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Preloader from "@/components/Preloader";
 import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
 import ContactModal from "@/components/ContactModal";
+
+const CustomCursor = dynamic(() => import("@/components/CustomCursor"), { ssr: false });
+
+function DesktopCustomCursor() {
+  const [show, setShow] = useState(false);
+  useLayoutEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const apply = () => setShow(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  if (!show) return null;
+  return <CustomCursor />;
+}
 
 const Services = dynamic(() => import("@/components/Services"));
 const Pricing = dynamic(() => import("@/components/Pricing"));
@@ -27,6 +41,14 @@ let hasLoadedOnce = false;
 
 export default function Home() {
   const [loading, setLoading] = useState(!hasLoadedOnce);
+
+  useLayoutEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!hasLoadedOnce && window.innerWidth < 768) {
+      hasLoadedOnce = true;
+      setLoading(false);
+    }
+  }, []);
 
   const handlePreloaderComplete = useCallback(() => {
     setLoading(false);
@@ -61,7 +83,7 @@ export default function Home() {
 
   return (
     <>
-      <CustomCursor />
+      <DesktopCustomCursor />
       <ContactModal />
       <ExitIntentPopup />
       <StickyMobileCTA />

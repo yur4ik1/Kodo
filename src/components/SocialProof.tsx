@@ -111,7 +111,7 @@ export default function SocialProof() {
             )}
           </nav>
           <p className="sp-trust-note mt-4 text-xs text-muted max-w-md mx-auto leading-relaxed">
-            Published migration write-up plus direct profile — so you can verify who you&apos;re hiring.
+            Published migration write-up plus direct profile - so you can verify who you&apos;re hiring.
           </p>
         </div>
 
@@ -147,7 +147,7 @@ export default function SocialProof() {
         </div>
 
         <p className="text-center text-xs text-muted mt-12 max-w-lg mx-auto leading-relaxed">
-          Quotes reflect feedback from real client work. Outcomes depend on scope, timeline, and market — we&apos;ll
+          Quotes reflect feedback from real client work. Outcomes depend on scope, timeline, and market - we&apos;ll
           always be upfront about what&apos;s realistic.
         </p>
       </div>

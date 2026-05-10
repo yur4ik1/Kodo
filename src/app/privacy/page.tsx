@@ -37,12 +37,12 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-foreground mt-10 mb-3">What we collect</h2>
             <ul className="list-disc pl-5 space-y-3 text-muted leading-relaxed mb-4">
               <li>
-                <span className="font-semibold text-foreground">Messages you send</span> — when you use our contact
+                <span className="font-semibold text-foreground">Messages you send</span> - when you use our contact
                 form, chat widget, or email, we receive the information you choose to provide (name, email, project
                 details, etc.).
               </li>
               <li>
-                <span className="font-semibold text-foreground">Technical data</span> — standard server and analytics
+                <span className="font-semibold text-foreground">Technical data</span> - standard server and analytics
                 data may include IP address, browser type, pages viewed, and approximate region. We use this to run and
                 improve the site.
               </li>

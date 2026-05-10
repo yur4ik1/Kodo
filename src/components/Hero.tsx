@@ -115,7 +115,8 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         </div>
 
         <p className="hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          From Figma to launch - Webflow, HubSpot, and React sites in days, not months.
+          Design and development under one roof-turnkey from brief to launch, or build-only from Figma and other handoffs.
+          Webflow, HubSpot, and React, shipped in days-not months.
         </p>
 
         <div className="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
@@ -135,7 +136,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
         </div>
 
         <p className="hero-note text-sm text-muted">
-          We help startups and businesses launch faster, convert better, and scale without tech headaches.
+          We help startups and businesses ship clear UX, solid engineering, and launches that convert-without agency bloat.
         </p>
 
         <div className="hero-note mt-10 flex flex-col items-center gap-5">

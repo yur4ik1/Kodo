@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Insights on web development, AI tools, and building for startups. Guides, case studies, and practical advice from the Kodo team.",
+    "Notes on design, Webflow, HubSpot, React, and shipping products for startups-guides, case studies, and practical advice from Kodo.",
   keywords: [
+    "web design and development",
     "web development blog",
     "Webflow tips",
     "React development guide",
     "HubSpot development",
-    "startup web development",
+    "startup product design",
     "case studies",
   ],
   alternates: {
@@ -20,14 +21,14 @@ export const metadata: Metadata = {
     url: "/blog",
     title: "Blog | Kodo",
     description:
-      "Insights on web development, AI tools, and building for startups.",
+      "Design, engineering, and shipping for startups-guides and case studies from Kodo.",
     images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo Blog" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog | Kodo",
     description:
-      "Insights on web development, AI tools, and building for startups.",
+      "Design, engineering, and shipping for startups.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -40,7 +41,7 @@ const jsonLd = {
       "@id": "https://kodo.build/blog",
       name: "Kodo Blog",
       description:
-        "Insights on web development, AI tools, and building for startups.",
+        "Notes on design, Webflow, HubSpot, React, and shipping products for startups.",
       publisher: { "@id": "https://kodo.build/#organization" },
       url: "https://kodo.build/blog",
     },

@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useLayoutEffect, useMemo, useState } from "react";
 
-/** Light / auto disabled — only `"dark"` is used. */
+/** Light / auto disabled - only `"dark"` is used. */
 export type ThemePreference = "dark";
 
 export type ResolvedTheme = "dark";

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
@@ -113,12 +114,15 @@ export default function Projects() {
     const inner = (
       <>
         <div className="rounded-2xl overflow-hidden bg-card border border-border/40 mb-5 relative">
-          <img
+          <Image
             src={project.image}
-            alt={project.title}
+            alt={`${project.title} - project preview`}
             width={800}
             height={600}
+            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
             className="w-full aspect-[4/3] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            loading={index < 2 ? "eager" : "lazy"}
+            decoding="async"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
           {project.badge && (

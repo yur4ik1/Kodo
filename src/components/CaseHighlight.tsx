@@ -35,11 +35,11 @@ export default function CaseHighlight() {
                 Featured case study
               </p>
               <h2 className="ch-heading text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-balance leading-[1.12] mb-4">
-                SOAX — from slow HubSpot to a fast Next.js marketing site
+                SOAX - from slow HubSpot to a fast Next.js marketing site
               </h2>
               <p className="ch-copy text-muted text-base md:text-lg leading-relaxed text-pretty max-w-2xl mb-8">
                 Full rebuild with headless CMS, performance-focused delivery, and measurable lift in speed
-                and conversions — documented end-to-end in our write-up.
+                and conversions - documented end-to-end in our write-up.
               </p>
               <div className="ch-cta flex flex-wrap gap-3">
                 <Link
@@ -60,7 +60,7 @@ export default function CaseHighlight() {
                   }}
                   className="inline-flex items-center h-11 px-6 text-sm font-semibold rounded-full border border-border text-foreground hover:bg-foreground/[0.04] transition-all active:scale-[0.98] cursor-pointer"
                 >
-                  Similar project?
+                  Plan a similar rebuild
                 </button>
               </div>
             </div>

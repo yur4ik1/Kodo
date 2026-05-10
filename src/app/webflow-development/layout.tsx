@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Webflow Development Agency for Startups",
+  title: "Webflow Design & Development Agency for Startups",
   description:
-    "We build pixel-perfect Webflow sites from Figma - landing pages in 7 days, multi-page sites in 2 weeks. Fast, clean, SEO-ready.",
+    "Webflow sites with optional UI/UX-or pixel-perfect build from Figma and other handoffs. Landing pages in ~7 days, multi-page sites in ~2 weeks. Fast, clean, SEO-ready.",
   keywords: [
     "Webflow development",
+    "Webflow design agency",
     "Webflow agency",
     "Figma to Webflow",
     "Webflow developer",
     "Webflow CMS",
     "responsive Webflow sites",
     "Webflow landing page",
+    "UI UX Webflow",
   ],
   alternates: {
     canonical: "/webflow-development",
@@ -19,16 +21,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/webflow-development",
-    title: "Webflow Development Agency for Startups | Kodo",
+    title: "Webflow Design & Development Agency for Startups | Kodo",
     description:
-      "Pixel-perfect Webflow sites from Figma - landing pages in 7 days, multi-page sites in 2 weeks.",
+      "Turnkey Webflow UX/UI + build, or dev from your handoff. Landing pages in ~7 days, multi-page sites in ~2 weeks.",
     images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo - Webflow Development" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webflow Development Agency for Startups | Kodo",
+    title: "Webflow Design & Development Agency for Startups | Kodo",
     description:
-      "Pixel-perfect Webflow sites from Figma - fast, clean, SEO-ready.",
+      "Handoff or turnkey design + Webflow build-fast, clean, SEO-ready.",
     images: ["/kodo-gradient-bg.png"],
   },
 };
@@ -38,10 +40,10 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Service",
-      name: "Webflow Website Development",
+      name: "Webflow Design & Website Development",
       provider: { "@id": "https://kodo.build/#organization" },
       description:
-        "We build pixel-perfect Webflow sites from Figma - landing pages in 7 days, multi-page sites in 2 weeks. Fast, clean, SEO-ready.",
+        "Webflow marketing sites: UI/UX plus implementation, or build-only from approved Figma and other handoffs. Landing pages in ~7 days, multi-page sites in ~2 weeks.",
       serviceType: "Web Development",
       url: "https://kodo.build/webflow-development",
       offers: [
@@ -54,8 +56,8 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "Do I need a Figma file to start?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes, for Webflow projects we build from your Figma design. No Figma? We offer full design + development packages." },
+          name: "Do I need a finished design file to start?",
+          acceptedAnswer: { "@type": "Answer", text: "No. We often implement from Figma or other handoffs, and we also deliver turnkey UI/UX plus Webflow development. Scope, deliverables, and revision rounds are fixed before kickoff." },
         },
         {
           "@type": "Question",

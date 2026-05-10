@@ -65,8 +65,8 @@ export default function ValueBlock() {
               We don&apos;t just build websites - we build systems.
             </h2>
             <p className="value-copy text-neutral-300 text-lg max-w-3xl leading-relaxed">
-              Most agencies focus on design. We focus on performance, scalability, and real business
-              results. Because a beautiful website that doesn&apos;t convert is useless.
+              Great UX and great engineering should ship together. We pair clear product design with performance,
+              scalability, and conversion-minded builds-so pretty doesn&apos;t come at the cost of results.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               {["Performance", "Scalability", "Business results"].map((pill) => (

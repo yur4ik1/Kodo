@@ -21,7 +21,7 @@ const features = [
   {
     title: "Custom HubSpot themes",
     description:
-      "We build fully custom HubSpot themes from your Figma design - pixel-perfect, responsive, and easy for your team to manage.",
+      "Themes from approved design files-or we pair UX/UI with HubSpot implementation when you need the full package.",
   },
   {
     title: "Custom modules",
@@ -31,7 +31,7 @@ const features = [
   {
     title: "Full-service delivery",
     description:
-      "From Figma to live HubSpot site - we handle design implementation, module development, and CMS setup so your team can hit the ground running.",
+      "From signed-off UI to live HubSpot: implementation, custom modules, and CMS setup-async updates the whole way.",
   },
 ];
 
@@ -43,7 +43,7 @@ const audience = [
 ];
 
 const buildItems = [
-  "Custom HubSpot themes from Figma",
+  "Themes from design handoff or turnkey UX",
   "Landing page templates",
   "Blog and resource center templates",
   "Custom pricing modules",
@@ -56,7 +56,7 @@ const buildItems = [
 ];
 
 const steps = [
-  { number: "01", title: "You share your Figma design or brief", description: "Send us your design file, references, or a written brief - we'll take it from there." },
+  { number: "01", title: "Brief, references, or design handoff", description: "Share goals, brand references, or finalized files-we define templates, modules, and CMS behavior before build." },
   { number: "02", title: "We review and send a proposal in 24h", description: "Clear scope, timeline, and price - no guesswork." },
   { number: "03", title: "We build the theme or module", description: "Development with regular async updates so you always know what's happening." },
   { number: "04", title: "You test in HubSpot sandbox", description: "Review everything in your own HubSpot environment before going live." },
@@ -67,7 +67,7 @@ const plans = [
   {
     name: "Custom module",
     price: "$500",
-    timeline: "3–5 days",
+    timeline: "3-5 days",
     features: ["Any functionality", "Responsive", "Editable fields", "Documentation"],
     projectType: "HubSpot custom module",
     budget: "< $1,000",
@@ -75,30 +75,34 @@ const plans = [
   {
     name: "Landing page template",
     price: "$800",
-    timeline: "7–10 days",
-    features: ["From Figma design", "Mobile responsive", "Editable modules", "1 round of revisions"],
+    timeline: "7-10 days",
+    features: ["From approved design", "Mobile responsive", "Editable modules", "1 round of revisions"],
     projectType: "HubSpot theme",
-    budget: "$1,000 – $3,000",
+    budget: "$1,000 - $3,000",
   },
   {
     name: "Full HubSpot theme",
     price: "$2,000",
-    timeline: "3–4 weeks",
+    timeline: "3-4 weeks",
     features: ["Multiple page templates", "Custom modules", "Blog templates", "CMS setup", "Full documentation"],
     projectType: "HubSpot theme",
-    budget: "$1,000 – $3,000",
+    budget: "$1,000 - $3,000",
     popular: true,
   },
 ];
 
 const faqs = [
   {
-    q: "Can you build any design in HubSpot?",
-    a: "Yes. If you have a Figma file, we can build it as a HubSpot theme or set of modules - any layout, any design style.",
+    q: "Do you only build from Figma?",
+    a: "No. We frequently implement from Figma or other specs, and we also run turnkey engagements where we shape UX/UI before HubSpot development. The proposal always states what is design versus dev.",
+  },
+  {
+    q: "Can you match complex layouts in HubSpot?",
+    a: "Yes-custom themes and modules support sophisticated marketing layouts. Share your handoff or references and we\u2019ll confirm feasibility in the proposal.",
   },
   {
     q: "Can you build custom functionality in HubSpot?",
-    a: "Yes. We build custom modules with any functionality - interactive tools, dynamic content, custom forms, pricing calculators and more.",
+    a: "Yes. We build custom modules with any functionality-interactive tools, dynamic content, custom forms, pricing calculators, and more.",
   },
   {
     q: "Do you work with existing HubSpot sites?",
@@ -201,8 +205,8 @@ function HeroSection() {
         </h1>
 
         <p className="hs-hero-sub text-lg md:text-xl text-muted max-w-2xl mx-auto mb-12 text-pretty leading-relaxed">
-          We build HubSpot themes and custom modules from scratch - any design from
-          Figma, any functionality your marketing team needs.
+          HubSpot themes and modules from approved UI-or turnkey UX plus implementation. Your marketing team gets editable,
+          on-brand templates without fighting the CMS.
         </p>
 
         <div className="hs-hero-buttons flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -251,7 +255,7 @@ function TrustBar() {
   }, []);
   const ref = useReveal(onReveal);
 
-  const items = ["Custom themes", "Custom modules", "Any functionality", "Figma to HubSpot", "HubSpot CMS"];
+  const items = ["Custom themes", "Custom modules", "Any functionality", "Handoff or turnkey UX", "HubSpot CMS"];
 
   return (
     <section ref={ref} className="py-6 border-y border-border">
@@ -432,7 +436,7 @@ function ProcessSection() {
               Process
             </p>
             <h2 className="process-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-5 text-balance">
-              From Figma to live HubSpot site
+              From signed-off UI to live HubSpot
             </h2>
             <p className="process-desc text-muted mb-10 text-pretty max-w-md text-lg leading-relaxed">
               A clear, efficient process - you always know what&apos;s happening.

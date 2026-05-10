@@ -21,7 +21,7 @@ const features = [
   {
     title: "SaaS interfaces",
     description:
-      "Dashboards, admin panels, and customer-facing UIs - designed for clarity and performance.",
+      "Dashboards, admin panels, and customer-facing UIs-UX-led when you need it, or built to match your design system.",
   },
   {
     title: "Full-stack integrations",
@@ -53,7 +53,7 @@ const plans = [
   {
     name: "React Web App",
     price: "$3,000",
-    timeline: "3–5 weeks",
+    timeline: "3-5 weeks",
     features: [
       "Custom React / Next.js",
       "Auth, Stripe, Supabase",
@@ -62,7 +62,7 @@ const plans = [
       "30 days post-launch support",
     ],
     projectType: "React app",
-    budget: "$3,000 – $8,000",
+    budget: "$3,000 - $8,000",
   },
   {
     name: "Custom project",
@@ -82,6 +82,10 @@ const plans = [
 ];
 
 const faqs = [
+  {
+    q: "Do you design the product UI or only build it?",
+    a: "Both. We can lead UX/UI for dashboards and marketing surfaces, or build strictly from your components and design system. Roles and deliverables are defined in the proposal.",
+  },
   {
     q: "What tech stack do you use?",
     a: "React and Next.js with TypeScript. For backends we typically use Supabase or custom Node.js APIs. Payments go through Stripe. We pick the best tools for your project - no unnecessary complexity.",
@@ -237,7 +241,7 @@ function TrustBar() {
   }, []);
   const ref = useReveal(onReveal);
 
-  const items = ["3–5 weeks delivery", "React / Next.js", "Supabase", "Stripe", "OAuth", "TypeScript"];
+  const items = ["3-5 weeks delivery", "React / Next.js", "Supabase", "Stripe", "OAuth", "TypeScript"];
 
   return (
     <section ref={ref} className="py-6 border-y border-border">
@@ -346,7 +350,7 @@ function AudienceSection() {
 
 const reactCaseStudies = [
   {
-    title: "SOAX — 3× faster after migration",
+    title: "SOAX - 3× faster after migration",
     body:
       "We migrated SOAX's marketing site from a legacy stack to Next.js with Storyblok CMS. The result: 3× faster page loads, better SEO rankings, and a content workflow the marketing team actually enjoys using.",
     tags: ["Next.js", "Storyblok", "Performance"],
@@ -354,9 +358,9 @@ const reactCaseStudies = [
     cta: "Visit soax.com",
   },
   {
-    title: "God of Prompt — built for product storytelling",
+    title: "God of Prompt - built for product storytelling",
     body:
-      "A React / Next.js marketing site with modular sections, fast performance, and polished interactions — structured for growth and easy iteration as the product evolved.",
+      "A React / Next.js marketing site with modular sections, fast performance, and polished interactions - structured for growth and easy iteration as the product evolved.",
     tags: ["React", "Next.js", "Performance"],
     href: "https://www.godofprompt.ai/",
     cta: "Visit godofprompt.ai",

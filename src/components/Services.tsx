@@ -39,7 +39,7 @@ const services = [
   {
     label: "For fast launch",
     title: "Webflow Websites",
-    description: "Launch your marketing site in weeks - not months.",
+    description: "Marketing sites with optional UI/UX-or pixel-perfect build from your handoff. Weeks, not months.",
     tags: ["Fast and responsive", "Easy to manage", "Built for conversions"],
     icon: <WebflowIcon />,
     iconBg: "bg-gradient-to-br from-blue-500 to-indigo-600",
@@ -63,15 +63,15 @@ const services = [
   {
     label: "HubSpot Development",
     title: "HubSpot Themes & Modules",
-    description: "Custom HubSpot themes and modules built from scratch - any design, any functionality, fully integrated with HubSpot CMS.",
+    description: "Custom HubSpot themes and modules-design + build together, or implementation from approved files. Fully integrated with HubSpot CMS.",
     tags: ["Custom themes", "Custom modules", "HubSpot CMS"],
     icon: <HubSpotIcon />,
     iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
   },
   {
-    label: "From scratch",
+    label: "Turnkey",
     title: "Design & Development",
-    description: "No Figma? No problem. We design and build your site end-to-end.",
+    description: "End-to-end: discovery, UI/UX, build, and launch-or dev-only when your design is already signed off.",
     tags: ["UI/UX Design", "Webflow or React", "Ready to launch"],
     icon: <DesignIcon />,
     iconBg: "bg-gradient-to-br from-orange-400 to-orange-700",

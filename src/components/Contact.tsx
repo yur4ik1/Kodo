@@ -61,7 +61,7 @@ export default function Contact() {
               Let&apos;s build something that actually works
             </h2>
             <p className="contact-el text-neutral-300 max-w-2xl mx-auto mb-8 text-pretty text-lg">
-              From $500. First response within 24 hours. No calls required.
+              From $500. Turnkey design + build or dev from handoff-first response within 24 hours. No calls required.
             </p>
          
             <div className="contact-el">
