@@ -96,28 +96,34 @@ export default function BlogPostPage() {
 
           <section ref={ctaRef} className="pb-24 md:pb-32">
             <div className="mx-auto max-w-3xl px-6">
-              <div className="rounded-2xl p-8 md:p-12 text-center premium-panel">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white mb-3">
-                  Have a project in mind?
-                </h2>
-                <p className="text-neutral-300 mb-8 max-w-md mx-auto">
-                  Tell us about your idea - we&apos;ll get back to you with a
-                  clear plan and timeline within 24 hours.
-                </p>
-                <MagneticButton strength={0.25}>
-                  <button
-                    onClick={() => {
-                      trackEvent("click_start_project", {
-                        section: "blog_article_cta",
-                      });
-                      window.dispatchEvent(
-                        new CustomEvent("openContactModal", {
-                          detail: { mode: "project" },
-                        })
-                      );
-                    }}
-                    className="inline-flex items-center gap-2 h-12 px-8 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
-                  >
+              <div className="accent-surface-card p-8 md:p-10 lg:p-12 text-center">
+                <div className="accent-surface-card__wash" aria-hidden />
+                <div className="relative z-[1] mx-auto max-w-xl">
+                  <p className="inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-4">
+                    <span className="w-5 h-px bg-orange-500/80" />
+                    Get started
+                  </p>
+                  <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-4 leading-[1.12]">
+                    Have a project in mind?
+                  </h2>
+                  <p className="text-muted text-base md:text-lg mb-8 max-w-md mx-auto text-pretty">
+                    Tell us about your idea - we&apos;ll get back to you with a
+                    clear plan and timeline within 24 hours.
+                  </p>
+                  <MagneticButton strength={0.25}>
+                    <button
+                      onClick={() => {
+                        trackEvent("click_start_project", {
+                          section: "blog_article_cta",
+                        });
+                        window.dispatchEvent(
+                          new CustomEvent("openContactModal", {
+                            detail: { mode: "project" },
+                          })
+                        );
+                      }}
+                      className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.98] cursor-pointer"
+                    >
                     Start a project
                     <svg
                       className="w-4 h-4"
@@ -136,6 +142,7 @@ export default function BlogPostPage() {
                 </MagneticButton>
               </div>
             </div>
+          </div>
           </section>
         </main>
         <Footer />

@@ -64,7 +64,7 @@ export default function PrivacyPage() {
 
             <h2 className="text-xl font-bold text-foreground mt-10 mb-3">Cookies</h2>
             <p className="text-muted leading-relaxed mb-4">
-              We may use cookies or local storage for essential site function (theme: automatic by time of day, or your saved light/dark choice) and, where
+              We may use cookies or local storage for essential site function and, where
               applicable, analytics. You can control cookies through your browser settings.
             </p>
 

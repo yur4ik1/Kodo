@@ -1,0 +1,11 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" rx="44" fill="#141210"/>
+  <!-- Two stripes, perfectly centered and symmetric -->
+  <!-- Center of icon: 100,100 -->
+  <!-- Stripe 1: centered at x=76, Stripe 2: centered at x=124 -->
+  <!-- Both rotate around center 100,100 by -15deg -->
+  <rect x="58" y="34" width="36" height="132" rx="18" fill="#d97757"
+        transform="rotate(-15 76 100)"/>
+  <rect x="106" y="34" width="36" height="132" rx="18" fill="#d97757" opacity="0.38"
+        transform="rotate(-15 124 100)"/>
+</svg>

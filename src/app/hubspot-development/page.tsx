@@ -509,28 +509,27 @@ function CaseStudySection() {
     <section ref={ref} className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div
-          className="case-card premium-panel rounded-2xl md:rounded-[2.5rem] px-6 py-12 md:px-16 md:py-16 relative overflow-hidden"
+          className="case-card accent-surface-card p-8 md:p-10 lg:p-12"
         >
-          <div className="relative max-w-2xl">
-            <div className="case-el mb-6">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 text-sm font-medium text-white/60">
-                <span className="w-2 h-2 rounded-full bg-orange-300" />
-                CASE STUDY
-              </span>
-            </div>
-            <h3 className="case-el text-2xl md:text-3xl font-bold tracking-tight text-white mb-4 leading-[1.15] text-balance">
+          <div className="accent-surface-card__wash" aria-hidden />
+          <div className="relative z-[1] max-w-2xl">
+            <p className="case-el inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-4">
+              <span className="w-5 h-px bg-orange-500/80" />
+              Case study
+            </p>
+            <h3 className="case-el text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-4 leading-[1.12] text-balance">
               SOAX - migrated from HubSpot to Next.js
             </h3>
-            <p className="case-el text-neutral-300 text-lg leading-relaxed mb-6 text-pretty">
+            <p className="case-el text-muted text-base md:text-lg leading-relaxed mb-8 text-pretty">
               We know HubSpot inside and out - we&apos;ve both built on it and migrated away
               from it when clients needed more flexibility. This gives us a unique perspective
               on when HubSpot is the right tool and when it&apos;s not.
             </p>
-            <div className="case-el flex flex-wrap items-center gap-2 mb-8">
+            <div className="case-el flex flex-wrap gap-3 mb-8">
               {tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1 rounded-full bg-black/35 border border-white/10 text-white/75 text-sm font-medium"
+                  className="rounded-2xl border border-border/60 bg-card px-4 py-2 text-sm font-semibold text-foreground"
                 >
                   {tag}
                 </span>
@@ -539,7 +538,7 @@ function CaseStudySection() {
             <div className="case-el">
               <Link
                 href="/blog/soax-case-study"
-                className="inline-flex items-center gap-2 text-orange-300 font-semibold hover:underline"
+                className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.98]"
               >
                 Read the case study
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -588,7 +587,7 @@ function PricingSection() {
             <div
               key={plan.name}
               className={`pricing-card bg-card border border-border/40 rounded-2xl p-8 relative ${
-                plan.popular ? "ring-2 ring-accent shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]" : ""
+                plan.popular ? "ring-2 ring-accent shadow-[0_20px_50px_-12px_rgba(28,25,23,0.12)]" : ""
               }`}
             >
               {plan.popular && (
@@ -696,12 +695,17 @@ function BottomCTA() {
   return (
     <section ref={ref} className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="cta-box premium-panel px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
-          <div className="relative">
-            <h2 className="cta-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
+        <div className="cta-box accent-surface-card p-8 md:p-10 lg:p-12 text-center">
+          <div className="accent-surface-card__wash" aria-hidden />
+          <div className="relative z-[1] mx-auto max-w-2xl">
+            <p className="cta-el inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-4">
+              <span className="w-5 h-px bg-orange-500/80" />
+              Get started
+            </p>
+            <h2 className="cta-el text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-4 text-balance leading-[1.12]">
               Need a custom HubSpot theme or module?
             </h2>
-            <p className="cta-el text-neutral-300 max-w-2xl mx-auto mb-8 text-pretty text-lg">
+            <p className="cta-el text-muted text-base md:text-lg max-w-xl mx-auto mb-8 text-pretty">
               Tell us what you need - we&apos;ll get back within 24 hours. From $500.
             </p>
             <div className="cta-el">
@@ -711,7 +715,7 @@ function BottomCTA() {
                     trackEvent("click_start_project", { section: "hubspot_bottom_cta" });
                     openContactModal();
                   }}
-                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.98] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

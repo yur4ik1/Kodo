@@ -641,12 +641,17 @@ function BottomCTA() {
   return (
     <section ref={ref} className="py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="cta-box premium-panel px-6 py-12 md:px-16 md:py-20 text-center overflow-hidden rounded-2xl md:rounded-[2.5rem] relative">
-          <div className="relative">
-            <h2 className="cta-el text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5 text-balance leading-[1.1]">
+        <div className="cta-box accent-surface-card p-8 md:p-10 lg:p-12 text-center">
+          <div className="accent-surface-card__wash" aria-hidden />
+          <div className="relative z-[1] mx-auto max-w-2xl">
+            <p className="cta-el inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-4">
+              <span className="w-5 h-px bg-orange-500/80" />
+              Get started
+            </p>
+            <h2 className="cta-el text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground mb-4 text-balance leading-[1.12]">
               Ready to build your React app?
             </h2>
-            <p className="cta-el text-neutral-300 max-w-2xl mx-auto mb-8 text-pretty text-lg">
+            <p className="cta-el text-muted text-base md:text-lg max-w-xl mx-auto mb-8 text-pretty">
               From $3,000. First response within 24 hours. No calls required.
             </p>
             <div className="cta-el">
@@ -656,7 +661,7 @@ function BottomCTA() {
                     trackEvent("click_start_project", { section: "react_bottom_cta" });
                     openContactModal();
                   }}
-                  className="inline-flex items-center gap-2 h-12 px-8 text-base font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
+                  className="inline-flex items-center gap-2 h-11 px-6 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.98] cursor-pointer"
                 >
                   Start a project
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

@@ -98,7 +98,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   other: {
-    "theme-color": "#D97757",
+    "theme-color": "#faf8f5",
   },
 };
 
@@ -232,7 +232,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} antialiased dark`}
+      className={`${jakarta.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -4,8 +4,8 @@
   "description": "Kodo: Webflow, HubSpot, and Next.js design and development. Documented performance outcomes. Turnkey UI/UX or build from handoff.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f7f7",
-  "theme_color": "#fdc302",
+  "background_color": "#faf8f5",
+  "theme_color": "#d97757",
   "icons": [
     {
       "src": "/favicon.ico",

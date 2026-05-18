@@ -1,27 +1,68 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (html.dark) */
+/* Class-based dark mode (html.dark) - optional override */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Design tokens - dark only. Light :root palette disabled (see block comment below). */
-
-/*
-  LIGHT THEME - disabled (was default :root + html without .dark)
-  Surfaces: --app-background #faf8f5; --app-foreground #1c1917; --app-surface #f4f0eb;
-  --app-card #fffcf9; --app-muted #78716c; --app-border #e7e0d9;
-  Fluid RGB 250,248,245; lighter featured/button/badge shadows on paper tones.
-  Re-enable via ThemeScript, ThemeProvider, Header theme control, and split tokens again.
-*/
+/* Design tokens - light default */
 
 :root {
+  --app-background: #faf8f5;
+  --app-foreground: #1c1917;
+  --app-surface: #f4f0eb;
+  --app-card: #fffcf9;
+  --app-muted: #78716c;
+  --app-border: #e7e0d9;
+  --app-accent: #d97757;
+  --app-accent-foreground: #0c0a09;
+
+  --fluid-back-r: 250;
+  --fluid-back-g: 248;
+  --fluid-back-b: 245;
+
+  --premium-panel-fill: var(--app-card);
+  --gradient-card-featured: none;
+  --border-card-featured: var(--app-border);
+  --shadow-card-featured:
+    0 1px 2px rgba(28, 25, 23, 0.04),
+    0 12px 40px -12px rgba(28, 25, 23, 0.1);
+
+  --gradient-card-matte: linear-gradient(180deg, #f5ebe6 0%, #ebe4dc 100%);
+  --border-card-matte: 1px solid rgba(28, 25, 23, 0.08);
+  --shadow-card-matte:
+    0 12px 28px rgba(28, 25, 23, 0.08),
+    0 2px 6px rgba(28, 25, 23, 0.04);
+
+  --gradient-cta-panel: var(--gradient-card-featured);
+  --border-cta-panel: var(--border-card-featured);
+  --shadow-cta-panel: var(--shadow-card-featured);
+
+  --gradient-gold-brand: linear-gradient(#e89873 0%, #d97757 100%);
+  --gradient-button-primary: linear-gradient(#e89873 0%, #d97757 100%);
+  --btn-primary-bg: #d97757;
+  --btn-primary-text: #0c0a09;
+  --btn-primary-border: transparent;
+  --btn-primary-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 1px 2px rgba(28, 25, 23, 0.06),
+    0 4px 14px -2px rgba(217, 119, 87, 0.2);
+  --btn-primary-shadow-hover:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 2px 6px rgba(28, 25, 23, 0.08),
+    0 6px 20px -2px rgba(217, 119, 87, 0.26);
+  --badge-popular-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.45) inset,
+    0 2px 8px rgba(28, 25, 23, 0.1),
+    0 7px 22px -2px rgba(217, 119, 87, 0.35),
+    0 0 28px rgba(232, 152, 115, 0.22);
+}
+
+.dark {
   --app-background: #0a0a0a;
   --app-foreground: #f5f5f4;
   --app-surface: #141414;
   --app-card: #1a1a1a;
   --app-muted: #a3a3a3;
   --app-border: #2e2e2e;
-  --app-accent: #d97757;
-  --app-accent-foreground: #0c0a09;
 
   --fluid-back-r: 10;
   --fluid-back-g: 10;
@@ -42,15 +83,7 @@
     0 12px 28px rgba(0, 0, 0, 0.32),
     0 2px 6px rgba(0, 0, 0, 0.18);
 
-  --gradient-cta-panel: var(--gradient-card-featured);
-  --border-cta-panel: var(--border-card-featured);
-  --shadow-cta-panel: var(--shadow-card-featured);
-
-  --gradient-gold-brand: linear-gradient(#e89873 0%, #d97757 100%);
-  --gradient-button-primary: linear-gradient(#e89873 0%, #d97757 100%);
-  --btn-primary-bg: #d97757;
   --btn-primary-text: #0a0a0a;
-  --btn-primary-border: transparent;
   --btn-primary-shadow:
     0 1px 0 rgba(255, 255, 255, 0.35) inset,
     0 2px 10px rgba(0, 0, 0, 0.4),
@@ -67,12 +100,6 @@
     0 7px 24px -2px rgba(217, 119, 87, 0.45),
     0 0 36px rgba(232, 152, 115, 0.32);
 }
-
-/*
-.dark {
-  …former variable overrides when :root was light - removed; :root is dark-only now.
-}
-*/
 
 @theme {
   --color-background: var(--app-background);
@@ -91,8 +118,7 @@
 
 html {
   scroll-behavior: smooth;
-  /* Light scheme disabled: was color-scheme: light dark; */
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 .dark {
@@ -110,7 +136,6 @@ html {
       color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Surfaces that follow theme tokens (Tailwind bg-* on these classes) */
   .bg-background,
   .bg-card,
   .bg-surface,
@@ -142,11 +167,8 @@ html {
 
 body {
   background-color: var(--color-background);
-  /* Light theme dot grid disabled:
   background-image: radial-gradient(rgba(28, 25, 23, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
-  */
-  background-image: none;
   color: var(--color-foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
@@ -154,7 +176,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Was: .dark body { background-image: none; } - redundant with dark-only body */
+.dark body {
+  background-image: none;
+}
 
 ::selection {
   background: var(--color-accent);
@@ -178,14 +202,13 @@ body {
   background: var(--color-muted);
 }
 
-/* Accent surface - same shell as Featured case study (clay border, depth, orange wash) */
 .accent-surface-card {
   position: relative;
   overflow: hidden;
   border-radius: 1.5rem;
   background-color: var(--app-card);
   border: 1px solid rgb(217 119 87 / 0.25);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 24px 60px -20px rgba(28, 25, 23, 0.08);
 }
 
 .dark .accent-surface-card {
@@ -196,7 +219,7 @@ body {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  opacity: 0.07;
+  opacity: 0.1;
   background:
     linear-gradient(135deg, rgba(217, 119, 87, 0.35), transparent 55%),
     radial-gradient(80% 60% at 100% 0%, rgba(217, 119, 87, 0.2), transparent);
@@ -206,24 +229,59 @@ body {
   opacity: 0.12;
 }
 
-/* Optional utility classes - copy/paste or compose in components */
 .premium-panel {
+  position: relative;
+  overflow: hidden;
   background-color: var(--premium-panel-fill);
   background-image: var(--gradient-card-featured);
   border: 1px solid var(--border-card-featured);
   box-shadow: var(--shadow-card-featured);
-  color: #fafafa;
+  color: var(--color-foreground);
+}
+
+.premium-panel::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 45% at 0% 0%, rgba(217, 119, 87, 0.07), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 100% 100%, rgba(217, 119, 87, 0.04), transparent 60%);
+}
+
+.premium-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.surface-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+}
+
+.dark .premium-panel::before {
+  background:
+    linear-gradient(135deg, rgba(217, 119, 87, 0.12), transparent 55%),
+    radial-gradient(80% 60% at 100% 0%, rgba(217, 119, 87, 0.08), transparent);
 }
 
 .card-matte {
   background: var(--gradient-card-matte);
   border: var(--border-card-matte);
   box-shadow: var(--shadow-card-matte);
-  color: #fff;
+  color: var(--color-foreground);
   border-radius: 22px;
 }
 
-/* Pricing - spotlight follows cursor; multiply reads on light cards, soft-light on dark */
 .pricing-card {
   isolation: isolate;
 }
@@ -273,8 +331,6 @@ body {
     transition: none;
   }
 }
-
-/* Logo wordmark uses brand fill in logo.svg; no invert - would skew #d97757 */
 
 @keyframes blink {
   0%, 100% { opacity: 1; }

@@ -68,7 +68,7 @@ export default function BlogPage() {
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
-                    className="blog-card bg-card border border-border/40 rounded-2xl p-6 md:p-8 hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.45)] transition-shadow flex flex-col"
+                    className="blog-card bg-card border border-border/40 rounded-2xl p-6 md:p-8 hover:shadow-[0_20px_50px_-12px_rgba(28,25,23,0.1)] transition-shadow flex flex-col"
                   >
                     <div className="flex flex-wrap gap-2 mb-4">
                       {post.tags.map((tag) => (
