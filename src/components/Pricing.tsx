@@ -91,7 +91,7 @@ function GlowCard({ plan }: { plan: Plan }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={`pricing-card relative rounded-2xl p-8 bg-card border border-border/40 ${
-        plan.popular ? "ring-2 ring-accent shadow-[0_20px_50px_-12px_rgba(0,0,0,0.5)]" : ""
+        plan.popular ? "ring-2 ring-accent shadow-[0_20px_50px_-12px_rgba(28,25,23,0.12)]" : ""
       }`}
     >
       <div

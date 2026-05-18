@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
+import Logo from "./Logo";
 
 const sectionLinks = [
   { href: "/#services", label: "Services" },
@@ -57,7 +57,7 @@ export default function Footer() {
     <footer className="py-10 border-t border-border">
       <div className="mx-auto max-w-7xl px-6 flex flex-col items-center gap-6 md:flex-row md:justify-between">
         <Link href="/" aria-label="Kodo - Home">
-          <Image src="/logo.svg" alt="Kodo" width={88} height={28} className="site-logo" />
+          <Logo iconSize={30} textClassName="text-lg font-extrabold tracking-[-0.045em]" />
         </Link>
 
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2" aria-label="Footer navigation">

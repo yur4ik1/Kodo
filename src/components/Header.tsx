@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
+import Logo from "./Logo";
 import gsap from "gsap";
 import MagneticButton from "./MagneticButton";
 import { getLenis } from "./SmoothScroll";
@@ -184,13 +184,13 @@ export default function Header() {
           menuOpen
             ? "z-[60] bg-background"
             : scrolled
-              ? "z-50 bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.06)]"
+              ? "z-50 bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
               : "z-50 bg-transparent"
         }`}
       >
         <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16 md:h-[72px]">
           <Link href="/" className="select-none relative z-[60]" aria-label="Kodo - Home">
-            <Image src="/logo.svg" alt="Kodo" width={100} height={32} priority className="site-logo" />
+            <Logo iconSize={34} priority />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">

@@ -114,7 +114,7 @@ function ServiceCard({ s }: { s: Service }) {
         <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
           {s.icon}
         </div>
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 dark:text-orange-300 mb-2">
+        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-2">
           <span className="w-5 h-px bg-orange-500/80 shrink-0" />
           {s.label}
         </p>
@@ -124,7 +124,7 @@ function ServiceCard({ s }: { s: Service }) {
           {s.tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1.5 rounded-full border border-border/60 bg-background/60 dark:bg-black/25 text-foreground/75 text-xs font-medium"
+              className="px-3 py-1.5 rounded-full border border-border/60 bg-card text-foreground/75 text-xs font-medium"
             >
               {tag}
             </span>

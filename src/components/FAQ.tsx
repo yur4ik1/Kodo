@@ -116,7 +116,7 @@ export default function FAQ() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bg-card border border-border/60 rounded-[2rem] p-6 md:p-10 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.4)]">
+            <div className="bg-card border border-border/60 rounded-[2rem] p-6 md:p-10 shadow-[0_20px_50px_-12px_rgba(28,25,23,0.08)]">
               {faqs.map((faq) => (
                 <div key={faq.q} className="faq-item">
                   <FAQItem q={faq.q} a={faq.a} />

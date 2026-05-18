@@ -95,7 +95,7 @@ export default function ContactModal() {
     const panel = panelRef.current;
     if (!overlay || !panel) return;
 
-    gsap.fromTo(overlay, { backdropFilter: "blur(0px)", background: "rgba(10,10,10,0)" }, { backdropFilter: "blur(12px)", background: "rgba(10,10,10,0.4)", duration: 0.35, ease: "power2.out" });
+    gsap.fromTo(overlay, { backdropFilter: "blur(0px)", background: "rgba(28,25,23,0)" }, { backdropFilter: "blur(12px)", background: "rgba(28,25,23,0.35)", duration: 0.35, ease: "power2.out" });
     gsap.fromTo(
       panel,
       { scale: 0.85, opacity: 0 },
@@ -111,7 +111,7 @@ export default function ContactModal() {
     gsap.to(panel, { scale: 0.9, opacity: 0, duration: 0.25, ease: "power2.in" });
     gsap.to(overlay, {
       backdropFilter: "blur(0px)",
-      background: "rgba(10,10,10,0)",
+      background: "rgba(28,25,23,0)",
       duration: 0.25,
       delay: 0.05,
       ease: "power2.in",

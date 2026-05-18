@@ -30,7 +30,7 @@ export default function CaseHighlight() {
           <div className="accent-surface-card__wash" aria-hidden />
           <div className="relative z-[1] grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <p className="ch-label inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 dark:text-orange-300 mb-4">
+              <p className="ch-label inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-4">
                 <span className="w-5 h-px bg-orange-500/80" />
                 Featured case study
               </p>
@@ -68,7 +68,7 @@ export default function CaseHighlight() {
               {metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="ch-metric rounded-2xl border border-border/60 bg-background/60 dark:bg-black/25 px-5 py-4 text-center lg:text-left"
+                  className="ch-metric rounded-2xl border border-border/60 bg-card px-5 py-4 text-center lg:text-left"
                 >
                   <p className="text-2xl md:text-3xl font-extrabold tracking-tight text-foreground">{m.value}</p>
                   <p className="text-xs text-muted mt-1">{m.label}</p>

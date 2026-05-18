@@ -69,7 +69,7 @@ export default function Hero({ skipDelay = false }: { skipDelay?: boolean }) {
     >
       <div className="absolute inset-0 z-0" aria-hidden="true" suppressHydrationWarning>
         <div className="hidden md:block w-full h-full" suppressHydrationWarning>
-          <FluidCanvas key="dark" className="w-full h-full" />
+          <FluidCanvas key="light" className="w-full h-full" />
         </div>
       </div>
 
