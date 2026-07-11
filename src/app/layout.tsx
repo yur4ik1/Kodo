@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ThemeScript from "@/components/ThemeScript";
 import "./globals.css";
 
-/* Single font family - cuts one Google Fonts pipeline + CSS (better mobile PSI). */
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+/* Display/headings: Switzer (Swiss grotesque — closest free match to Jitter's
+   TWK Lausanne), self-hosted variable font. Body/UI: Inter. */
+const switzer = localFont({
+  src: "./fonts/Switzer-Variable.woff2",
+  variable: "--font-switzer",
+  display: "swap",
+  weight: "100 900",
+});
+
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
   adjustFontFallback: true,
@@ -98,7 +107,7 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   other: {
-    "theme-color": "#faf8f5",
+    "theme-color": "#f2f1f3",
   },
 };
 
@@ -232,7 +241,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jakarta.variable} antialiased`}
+      className={`${switzer.variable} ${inter.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -243,7 +252,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="overflow-x-hidden">
+      <body className="overflow-x-hidden" suppressHydrationWarning>
         <ThemeProvider>
           {children}
         </ThemeProvider>

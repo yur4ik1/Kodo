@@ -2,94 +2,99 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion, canHover } from "@/lib/motion";
 
 export default function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const dotWrapRef = useRef<HTMLDivElement>(null);
+  const ringWrapRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.innerWidth < 768) return;
-    const cursor = cursorRef.current;
+    if (prefersReducedMotion() || !canHover()) return;
+    const dotWrap = dotWrapRef.current;
+    const ringWrap = ringWrapRef.current;
+    const ring = ringRef.current;
     const dot = dotRef.current;
-    if (!cursor || !dot) return;
+    if (!dotWrap || !ringWrap || !ring || !dot) return;
 
-    const pos = { x: 0, y: 0 };
-    const mouse = { x: 0, y: 0 };
+    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const ringPos = { ...mouse };
     let isHovering = false;
+    let raf = 0;
 
-    const onMouseMove = (e: MouseEvent) => {
+    /* Wrapper carries position; the visual child carries centering + hover scale,
+       so GSAP's translate never fights the -translate-1/2 centering. */
+    const dotX = gsap.quickSetter(dotWrap, "x", "px");
+    const dotY = gsap.quickSetter(dotWrap, "y", "px");
+
+    const onMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      dotX(mouse.x);
+      dotY(mouse.y);
     };
 
-    const lerp = () => {
-      const speed = isHovering ? 0.15 : 0.12;
-      pos.x += (mouse.x - pos.x) * speed;
-      pos.y += (mouse.y - pos.y) * speed;
-      cursor.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
-      requestAnimationFrame(lerp);
+    const render = () => {
+      ringPos.x += (mouse.x - ringPos.x) * (isHovering ? 0.24 : 0.16);
+      ringPos.y += (mouse.y - ringPos.y) * (isHovering ? 0.24 : 0.16);
+      ringWrap.style.transform = `translate(${ringPos.x}px, ${ringPos.y}px)`;
+      raf = requestAnimationFrame(render);
     };
 
-    const hoverTargets = "a, button, [data-magnetic]";
+    const hoverTargets = "a, button, [data-magnetic], input, textarea, [role='button']";
 
     const onEnter = () => {
       isHovering = true;
-      gsap.to(dot, {
-        width: 48,
-        height: 48,
-        opacity: 0.6,
-        duration: 0.3,
-        ease: "power2.out",
-      });
+      gsap.to(ring, { width: 56, height: 56, borderWidth: 0, backgroundColor: "rgba(122,64,237,0.14)", duration: 0.3, ease: "power2.out" });
+      gsap.to(dot, { width: 4, height: 4, duration: 0.3, ease: "power2.out" });
     };
-
     const onLeave = () => {
       isHovering = false;
-      gsap.to(dot, {
-        width: 10,
-        height: 10,
-        opacity: 0.9,
-        duration: 0.3,
-        ease: "power2.out",
-      });
+      gsap.to(ring, { width: 34, height: 34, borderWidth: 1.5, backgroundColor: "rgba(122,64,237,0)", duration: 0.3, ease: "power2.out" });
+      gsap.to(dot, { width: 8, height: 8, duration: 0.3, ease: "power2.out" });
     };
 
-    window.addEventListener("mousemove", onMouseMove);
-    requestAnimationFrame(lerp);
-
-    document.querySelectorAll(hoverTargets).forEach((el) => {
+    const bind = (el: Element) => {
       el.addEventListener("mouseenter", onEnter);
       el.addEventListener("mouseleave", onLeave);
-    });
+    };
+    const unbind = (el: Element) => {
+      el.removeEventListener("mouseenter", onEnter);
+      el.removeEventListener("mouseleave", onLeave);
+    };
+
+    window.addEventListener("mousemove", onMove);
+    raf = requestAnimationFrame(render);
+    document.querySelectorAll(hoverTargets).forEach(bind);
 
     const observer = new MutationObserver(() => {
       document.querySelectorAll(hoverTargets).forEach((el) => {
-        el.removeEventListener("mouseenter", onEnter);
-        el.removeEventListener("mouseleave", onLeave);
-        el.addEventListener("mouseenter", onEnter);
-        el.addEventListener("mouseleave", onLeave);
+        unbind(el);
+        bind(el);
       });
     });
     observer.observe(document.body, { childList: true, subtree: true });
 
     return () => {
-      window.removeEventListener("mousemove", onMouseMove);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("mousemove", onMove);
       observer.disconnect();
-      document.querySelectorAll(hoverTargets).forEach((el) => {
-        el.removeEventListener("mouseenter", onEnter);
-        el.removeEventListener("mouseleave", onLeave);
-      });
+      document.querySelectorAll(hoverTargets).forEach(unbind);
     };
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] mix-blend-difference hidden md:block">
-      <div ref={cursorRef} className="fixed top-0 left-0">
+    <div className="pointer-events-none fixed inset-0 z-[9999] hidden md:block">
+      <div ref={ringWrapRef} className="fixed top-0 left-0 will-change-transform">
         <div
-          ref={dotRef}
-          className="rounded-full bg-accent -translate-x-1/2 -translate-y-1/2"
-          style={{ width: 10, height: 10, opacity: 0.9 }}
+          ref={ringRef}
+          className="rounded-full border-accent -translate-x-1/2 -translate-y-1/2"
+          style={{ width: 34, height: 34, borderWidth: 1.5, borderStyle: "solid" }}
         />
+      </div>
+      <div ref={dotWrapRef} className="fixed top-0 left-0 will-change-transform">
+        <div ref={dotRef} className="w-2 h-2 rounded-full bg-accent -translate-x-1/2 -translate-y-1/2" />
       </div>
     </div>
   );

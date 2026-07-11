@@ -4,8 +4,8 @@
   <!-- Center of icon: 100,100 -->
   <!-- Stripe 1: centered at x=76, Stripe 2: centered at x=124 -->
   <!-- Both rotate around center 100,100 by -15deg -->
-  <rect x="58" y="34" width="36" height="132" rx="18" fill="#d97757"
+  <rect x="58" y="34" width="36" height="132" rx="18" fill="#7a40ed"
         transform="rotate(-15 76 100)"/>
-  <rect x="106" y="34" width="36" height="132" rx="18" fill="#d97757" opacity="0.38"
+  <rect x="106" y="34" width="36" height="132" rx="18" fill="#7a40ed" opacity="0.38"
         transform="rotate(-15 124 100)"/>
 </svg>

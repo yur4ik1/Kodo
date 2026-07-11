@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 import MagneticButton from "./MagneticButton";
 import { trackEvent } from "@/lib/analytics";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const faqs = [
   {
@@ -38,29 +39,83 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!contentRef.current) return;
-    gsap.to(contentRef.current, {
-      height: open ? contentRef.current.scrollHeight : 0,
-      duration: 0.4,
-      ease: "power3.inOut",
-    });
+    const node = contentRef.current;
+    if (!node) return;
+
+    // Reduced motion: snap open/closed, no tween.
+    if (prefersReducedMotion()) {
+      node.style.height = open ? "auto" : "0px";
+      node.style.opacity = open ? "1" : "0";
+      return;
+    }
+
+    let cancelled = false;
+
+    // Measure + reveal only once fonts are ready, so the answer's height is
+    // correct (measuring before webfonts swap in gives a short, clipped panel).
+    const animate = () => {
+      if (cancelled || !contentRef.current) return;
+      const el = contentRef.current;
+      gsap.killTweensOf(el);
+      if (open) {
+        gsap.fromTo(
+          el,
+          { height: 0, opacity: 0 },
+          {
+            height: "auto",
+            opacity: 1,
+            duration: 0.5,
+            ease: "power3.out",
+            onComplete: () => {
+              if (contentRef.current) contentRef.current.style.height = "auto";
+            },
+          }
+        );
+      } else {
+        gsap.to(el, { height: 0, opacity: 0, duration: 0.4, ease: "power3.inOut" });
+      }
+    };
+
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(animate);
+    } else {
+      animate();
+    }
+
+    return () => {
+      cancelled = true;
+    };
   }, [open]);
 
   return (
-    <div className="border-b border-border last:border-b-0">
+    <div className="border-b border-border/70 last:border-b-0">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between w-full py-6 text-left gap-4 group cursor-pointer"
+        aria-expanded={open}
+        className="group flex w-full items-center justify-between gap-5 py-5 md:py-6 text-left cursor-pointer"
       >
-        <span className="text-base font-semibold group-hover:text-accent transition-colors">{q}</span>
-        <span className={`flex-none w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 ${open ? "bg-accent rotate-45" : "bg-foreground/[0.06] group-hover:bg-foreground/10"}`}>
-          <svg className={`w-3.5 h-3.5 transition-colors ${open ? "text-accent-foreground" : "text-muted"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+        <span className="text-base md:text-lg font-semibold tracking-[-0.01em] transition-colors group-hover:text-accent">
+          {q}
+        </span>
+        <span
+          className={`flex-none grid place-items-center w-9 h-9 rounded-full transition-colors duration-300 ${
+            open ? "bg-accent text-white" : "bg-accent/10 text-accent group-hover:bg-accent/15"
+          }`}
+        >
+          <svg
+            className={`w-4 h-4 transition-transform duration-300 ${open ? "rotate-45" : ""}`}
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2.5}
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />
           </svg>
         </span>
       </button>
-      <div ref={contentRef} className="overflow-hidden" style={{ height: 0 }}>
-        <p className="pb-6 text-sm text-muted leading-relaxed max-w-2xl">{a}</p>
+      <div ref={contentRef} className="overflow-hidden" style={{ height: 0, opacity: 0 }}>
+        <p className="pb-6 -mt-1 max-w-xl text-sm md:text-[15px] text-muted leading-relaxed">{a}</p>
       </div>
     </div>
   );
@@ -68,15 +123,16 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 
 export default function FAQ() {
   const onReveal = useCallback((el: HTMLElement) => {
+    if (prefersReducedMotion()) return;
     gsap.fromTo(
-      el.querySelectorAll(".faq-label, .faq-heading"),
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
+      el.querySelectorAll(".faq-head"),
+      { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out" }
     );
     gsap.fromTo(
-      el.querySelectorAll(".faq-item"),
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power3.out", delay: 0.15 }
+      el.querySelectorAll(".faq-card"),
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", delay: 0.15 }
     );
   }, []);
 
@@ -84,43 +140,51 @@ export default function FAQ() {
 
   return (
     <section ref={ref} id="faq" className="py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
-          
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Sticky heading rail */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <p className="faq-label inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
-              <span className="w-5 h-px bg-accent" />
-              Support
-            </p>
-            <h2 className="faq-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] text-balance mb-6">
+            <div className="faq-head mb-5">
+              <span className="kicker">Support</span>
+            </div>
+            <h2 className="faq-head text-4xl md:text-5xl font-bold tracking-[-0.02em] leading-[1.05] text-balance mb-5">
               Common questions
             </h2>
-            <p className="faq-heading text-muted text-lg mb-12 max-w-md">
+            <p className="faq-head text-lg text-muted leading-relaxed max-w-md mb-10">
               Pricing, timelines, and how we run design + development engagements.
             </p>
 
-
-
-            <div className="faq-heading mt-10">
-              <p className="text-sm font-semibold mb-3">Still have questions?</p>
+            <div className="faq-head">
+              <p className="text-sm font-semibold mb-4">Still have questions?</p>
               <MagneticButton>
                 <button
-                  onClick={() => { trackEvent("click_start_project", { section: "after_faq" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                  className="inline-flex items-center gap-2 h-12 px-7 text-sm font-semibold rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
+                  type="button"
+                  onClick={() => {
+                    trackEvent("click_start_project", { section: "after_faq" });
+                    window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
+                  }}
+                  className="btn-violet group h-12 px-7 text-base cursor-pointer"
                 >
                   Let&apos;s talk
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
+                  <svg
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+                  </svg>
                 </button>
               </MagneticButton>
             </div>
           </div>
 
+          {/* Accordion card */}
           <div className="lg:col-span-7">
-            <div className="bg-card border border-border/60 rounded-[2rem] p-6 md:p-10 shadow-[0_20px_50px_-12px_rgba(28,25,23,0.08)]">
+            <div className="faq-card float-card px-6 md:px-9 py-2 md:py-3">
               {faqs.map((faq) => (
-                <div key={faq.q} className="faq-item">
-                  <FAQItem q={faq.q} a={faq.a} />
-                </div>
+                <FAQItem key={faq.q} q={faq.q} a={faq.a} />
               ))}
             </div>
           </div>
