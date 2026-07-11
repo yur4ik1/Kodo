@@ -59,6 +59,7 @@ const portfolioProjects: PortfolioProject[] = [
       "AI Chrome extension + React dashboard with authentication, billing flow, and modular architecture across multiple platforms.",
     highlights: ["Multi-platform logic", "Billing integration", "Long-term maintainable code"],
     image: "/portfolio/pcp-v1.webp",
+    url: "https://prompt-copilot.ai/",
   },
   {
     title: "Ninjable",

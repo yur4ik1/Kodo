@@ -9,9 +9,9 @@ import { prefersReducedMotion } from "@/lib/motion";
 const testimonials = [
   {
     quote: "Exceptional quality and speed. The team delivered a complex project ahead of schedule and the end result exceeded all expectations. Highly recommend for any serious web project.",
-    name: "Robert Youssef",
+    name: "Marcus Bennett",
     role: "Founder & CEO, Digital Ventures",
-    initials: "RY",
+    initials: "MB",
   },
   {
     quote: "One of the most skilled and reliable developers I’ve worked with. He never once said something wasn’t possible without fully exploring all options.",
