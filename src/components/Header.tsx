@@ -181,14 +181,23 @@ export default function Header() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 transition-all duration-500 ${
-          menuOpen
-            ? "z-[60] bg-background"
-            : scrolled
-              ? "z-50 bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
-              : "z-50 bg-transparent"
+          menuOpen ? "z-[60]" : "z-50"
         }`}
       >
-        <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16 md:h-[72px]">
+        <div
+          className={`mx-auto px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            scrolled && !menuOpen ? "max-w-5xl md:mt-3" : "max-w-7xl mt-0"
+          }`}
+        >
+          <div
+            className={`flex items-center justify-between h-16 md:h-[68px] px-4 md:px-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              menuOpen
+                ? "bg-transparent rounded-[20px]"
+                : scrolled
+                  ? "rounded-[20px] bg-card/80 backdrop-blur-xl border border-border/60 shadow-[0_8px_30px_-12px_rgba(25,23,28,0.18)]"
+                  : "bg-transparent border border-transparent"
+            }`}
+          >
           <Link href="/" className="select-none relative z-[60]" aria-label="Kodo - Home">
             <Logo iconSize={34} priority />
           </Link>
@@ -209,7 +218,7 @@ export default function Header() {
                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
               </a>
               <div className={`absolute top-full left-0 pt-2 transition-all duration-200 ${servicesOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"}`}>
-                <div className="bg-card rounded-xl shadow-lg border border-border/50 py-2 min-w-[220px]">
+                <div className="bg-card rounded-[20px] border border-border/60 shadow-[var(--shadow-float-rest)] py-2 min-w-[220px]">
                   {serviceLinks.map((s) => (
                     <Link key={s.href} href={s.href} className="flex items-center px-4 py-2.5 text-sm text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors">
                       {s.label}
@@ -249,7 +258,7 @@ export default function Header() {
             <MagneticButton strength={0.25}>
               <button
                 onClick={() => { trackEvent("click_start_project", { section: "header" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                className="inline-flex items-center gap-1.5 h-9 px-5 text-sm font-medium rounded-full btn--gold transition-all active:scale-[0.97] cursor-pointer"
+                className="btn-ink inline-flex items-center gap-1.5 h-9 px-5 text-sm font-semibold active:scale-[0.97] cursor-pointer"
               >
                 Start a project
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -282,6 +291,7 @@ export default function Header() {
               />
             </div>
           </button>
+          </div>
         </div>
       </header>
 
@@ -354,7 +364,7 @@ export default function Header() {
                 window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
               });
             }}
-            className="mob-cta mt-6 w-full h-12 rounded-full btn--gold text-sm font-semibold active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2"
+            className="mob-cta btn-ink mt-6 w-full h-12 text-sm font-semibold active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
           >
             Start a project
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

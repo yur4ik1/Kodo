@@ -1,16 +1,16 @@
 <svg width="220" height="48" viewBox="0 0 220 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kodo">
   <g transform="scale(0.24)">
     <rect width="200" height="200" rx="44" fill="#141210"/>
-    <rect x="58" y="34" width="36" height="132" rx="18" fill="#d97757" transform="rotate(-15 76 100)"/>
-    <rect x="106" y="34" width="36" height="132" rx="18" fill="#d97757" opacity="0.38" transform="rotate(-15 124 100)"/>
+    <rect x="58" y="34" width="36" height="132" rx="18" fill="#7a40ed" transform="rotate(-15 76 100)"/>
+    <rect x="106" y="34" width="36" height="132" rx="18" fill="#7a40ed" opacity="0.38" transform="rotate(-15 124 100)"/>
   </g>
   <text
     x="58"
     y="34"
-    font-family="Plus Jakarta Sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    font-family="Inter Tight, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
     font-size="26"
     font-weight="800"
     letter-spacing="-1.1"
-    fill="#1c1917"
+    fill="#19171c"
   >Kodo</text>
 </svg>

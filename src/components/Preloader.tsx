@@ -1,86 +1,84 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Logo from "./Logo";
 import gsap from "gsap";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export default function Preloader({ onComplete }: { onComplete: () => void }) {
-  const preloaderRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLSpanElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const [ready, setReady] = useState(false);
 
+  /* Count 0 → 100: the wordmark fills violet left→right, the dot lights up last. */
   useEffect(() => {
-    const counter = { value: 0 };
-    const tl = gsap.timeline({
-      onComplete: () => setReady(true),
-    });
+    if (prefersReducedMotion()) {
+      fillRef.current?.style.setProperty("--fill", "100%");
+      if (dotRef.current) dotRef.current.style.opacity = "1";
+      if (counterRef.current) counterRef.current.textContent = "100";
+      setReady(true);
+      return;
+    }
 
-    tl.to(counter, {
-      value: 100,
-      duration: 1,
+    const obj = { v: 0 };
+    const tl = gsap.timeline({ onComplete: () => setReady(true) });
+    tl.to(obj, {
+      v: 100,
+      duration: 1.4,
       ease: "power2.inOut",
       onUpdate: () => {
-        if (counterRef.current) {
-          counterRef.current.textContent = `${Math.round(counter.value)}`;
-        }
-        if (progressRef.current) {
-          progressRef.current.style.transform = `scaleX(${counter.value / 100})`;
-        }
+        const v = obj.v;
+        fillRef.current?.style.setProperty("--fill", `${v}%`);
+        if (dotRef.current) dotRef.current.style.opacity = `${Math.max(0, (v - 86) / 14)}`;
+        if (counterRef.current) counterRef.current.textContent = `${Math.round(v)}`;
       },
     });
+    return () => { tl.kill(); };
   }, []);
 
+  /* Exit: lift + fade the whole overlay away. */
   useEffect(() => {
     if (!ready) return;
-
-    const tl = gsap.timeline({
-      onComplete: () => onComplete(),
-    });
-
-    tl.to(".preloader-text", {
-      y: -40,
-      opacity: 0,
-      duration: 0.4,
-      stagger: 0.05,
-      ease: "power3.in",
-    }).to(
-      preloaderRef.current,
-      {
-        yPercent: -100,
-        duration: 0.6,
-        ease: "power4.inOut",
-      },
-      "-=0.1"
-    );
+    if (prefersReducedMotion()) {
+      onComplete();
+      return;
+    }
+    const tl = gsap.timeline({ onComplete });
+    tl.to(".preloader-word", { scale: 1.06, duration: 0.55, ease: "power2.out" })
+      .to(rootRef.current, { opacity: 0, duration: 0.5, ease: "power2.inOut" }, "-=0.25");
   }, [ready, onComplete]);
 
   return (
-    <div
-      ref={preloaderRef}
-      className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center"
-    >
-      <div className="flex flex-col items-center gap-8">
-        <div className="preloader-text">
-          <Logo iconSize={40} textClassName="text-2xl font-extrabold tracking-[-0.045em]" priority />
-        </div>
-
-        <div className="w-48 md:w-64 flex flex-col items-center gap-4">
-          <div className="w-full h-[2px] bg-foreground/10 rounded-full overflow-hidden">
-            <div
-              ref={progressRef}
-              className="h-full bg-accent origin-left"
-              style={{ transform: "scaleX(0)" }}
-            />
-          </div>
-          <span
-            ref={counterRef}
-            className="preloader-text text-muted text-sm font-mono tabular-nums"
-          >
-            0
-          </span>
-        </div>
+    <div ref={rootRef} className="fixed inset-0 z-[100] bg-background flex items-center justify-center">
+      <div className="preloader-word inline-flex items-end">
+        <span
+          ref={fillRef}
+          className="font-display lowercase font-bold text-[clamp(3rem,11vw,5.5rem)] tracking-[-0.04em] leading-none"
+          style={{
+            background:
+              "linear-gradient(90deg, var(--color-accent) var(--fill, 0%), rgba(25,23,28,0.12) var(--fill, 0%))",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+          }}
+        >
+          kodo
+        </span>
+        <span
+          ref={dotRef}
+          aria-hidden
+          className="ml-[0.16em] mb-[0.16em] w-3.5 h-3.5 md:w-5 md:h-5 rounded-[3px] bg-accent"
+          style={{ opacity: 0 }}
+        />
       </div>
+
+      <span
+        ref={counterRef}
+        className="absolute bottom-8 right-8 text-sm font-mono tabular-nums text-muted"
+      >
+        0
+      </span>
     </div>
   );
 }

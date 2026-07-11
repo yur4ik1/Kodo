@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 import gsap from "gsap";
 import { useReveal } from "@/hooks/useReveal";
 import { trackEvent } from "@/lib/analytics";
+import { prefersReducedMotion } from "@/lib/motion";
 
 const WebflowIcon = () => (
   <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
@@ -39,126 +40,113 @@ const services = [
   {
     label: "For fast launch",
     title: "Webflow Websites",
-    description: "Marketing sites with optional UI/UX-or pixel-perfect build from your handoff. Weeks, not months.",
+    description: "Marketing sites with optional UI/UX — or pixel-perfect build from your handoff. Weeks, not months.",
     tags: ["Fast and responsive", "Easy to manage", "Built for conversions"],
     icon: <WebflowIcon />,
-    iconBg: "bg-gradient-to-br from-blue-500 to-indigo-600",
   },
   {
     label: "For scale",
     title: "Custom React Apps",
-    description: "When your product needs more than a simple website.",
-    tags: ["Scalable architecture", "Integrations & logic", "Built for long-term growth"],
+    description: "When your product needs more than a simple website — dashboards, SaaS interfaces, internal tools.",
+    tags: ["Scalable architecture", "Integrations & logic", "Long-term growth"],
     icon: <ReactIcon />,
-    iconBg: "bg-gradient-to-br from-cyan-400 to-sky-600",
   },
   {
     label: "Ongoing support",
     title: "Maintenance & Retainer",
-    description: "We keep your product running - so you don't worry about it.",
-    tags: ["Updates & improvements", "Performance optimization", "Long-term support"],
+    description: "We keep your product running — so you don't worry about it. Updates, features, fixes, performance.",
+    tags: ["Updates & improvements", "Performance", "Long-term support"],
     icon: <SupportIcon />,
-    iconBg: "bg-gradient-to-br from-violet-500 to-purple-600",
   },
   {
-    label: "HubSpot Development",
+    label: "HubSpot",
     title: "HubSpot Themes & Modules",
-    description: "Custom HubSpot themes and modules - design + build together, or implementation from approved files. Fully integrated with HubSpot CMS.",
+    description: "Custom HubSpot themes and modules — design + build together, or implementation from approved files.",
     tags: ["Custom themes", "Custom modules", "HubSpot CMS"],
     icon: <HubSpotIcon />,
-    iconBg: "bg-gradient-to-br from-orange-400 to-orange-600",
   },
   {
     label: "Turnkey",
     title: "Design & Development",
-    description: "End-to-end: discovery, UI/UX, build, and launch - or dev-only when your design is already signed off.",
+    description: "End-to-end: discovery, UI/UX, build, and launch — or dev-only when your design is already signed off.",
     tags: ["UI/UX Design", "Webflow or React", "Ready to launch"],
     icon: <DesignIcon />,
-    iconBg: "bg-gradient-to-br from-orange-400 to-orange-700",
   },
 ];
 
 type Service = (typeof services)[number];
 
+function openProjectModal(source: string) {
+  trackEvent("click_service_estimate", { service: source });
+  window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
+}
+
 function ServiceCard({ s }: { s: Service }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
+  return (
+    <div className="service-card float-card float-card--interactive p-7 md:p-8 flex flex-col">
+      <div className="w-12 h-12 rounded-[20px] bg-accent/10 text-accent flex items-center justify-center mb-6">
+        {s.icon}
+      </div>
+      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-accent mb-2">{s.label}</span>
+      <h3 className="text-xl font-bold tracking-tight mb-2">{s.title}</h3>
+      <p className="text-sm text-muted mb-6 leading-relaxed flex-1">{s.description}</p>
+      <div className="flex flex-wrap gap-2 mb-6">
+        {s.tags.map((tag) => (
+          <span key={tag} className="px-3 py-1.5 rounded-full border border-border bg-surface text-foreground/70 text-xs font-medium">
+            {tag}
+          </span>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => openProjectModal(s.title)}
+        className="group/btn mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent cursor-pointer"
+      >
+        Get a scoped quote
+        <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+        </svg>
+      </button>
+    </div>
+  );
+}
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current || !glowRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    glowRef.current.style.opacity = "1";
-    glowRef.current.style.background = `radial-gradient(300px circle at ${x}px ${y}px, var(--color-accent), transparent 70%)`;
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    if (glowRef.current) glowRef.current.style.opacity = "0";
-  }, []);
-
+function CtaCard() {
   return (
     <div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="service-card accent-surface-card pricing-card p-8 cursor-default flex flex-col"
+      className="service-card relative overflow-hidden rounded-[40px] p-8 flex flex-col justify-between min-h-[240px]"
+      style={{ background: "linear-gradient(150deg, #b492ff 0%, #7a40ed 100%)" }}
     >
-      <div className="accent-surface-card__wash" aria-hidden />
-      <div
-        ref={glowRef}
-        className="pricing-glow-layer absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 pointer-events-none"
-        style={{ opacity: 0 }}
-      />
-      <div className="relative z-[1] flex flex-col flex-1 min-h-0">
-        <div className={`w-12 h-12 rounded-xl ${s.iconBg} text-white flex items-center justify-center mb-6`}>
-          {s.icon}
-        </div>
-        <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-orange-700 mb-2">
-          <span className="w-5 h-px bg-orange-500/80 shrink-0" />
-          {s.label}
-        </p>
-        <h3 className="text-xl font-bold mb-2 tracking-tight">{s.title}</h3>
-        <p className="text-sm text-muted mb-6 text-pretty leading-relaxed">{s.description}</p>
-        <div className="flex flex-wrap gap-2 mb-6">
-          {s.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-3 py-1.5 rounded-full border border-border/60 bg-card text-foreground/75 text-xs font-medium"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            trackEvent("click_service_estimate", { service: s.title });
-            window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
-          }}
-          className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent/80 transition-colors cursor-pointer group/btn"
-        >
-          Get a scoped quote
-          <svg className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-          </svg>
-        </button>
+      <div>
+        <h3 className="text-2xl font-bold tracking-tight text-white mb-3 leading-tight">Not sure what you need?</h3>
+        <p className="text-white/85 text-sm leading-relaxed">Tell us the goal — we'll scope the fastest path and send a fixed quote within 24 hours.</p>
       </div>
+      <button
+        type="button"
+        onClick={() => openProjectModal("cta_card")}
+        className="mt-6 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-white text-foreground font-semibold w-fit hover:-translate-y-0.5 transition-transform cursor-pointer"
+      >
+        Get a scoped quote
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
+        </svg>
+      </button>
     </div>
   );
 }
 
 export default function Services() {
   const onReveal = useCallback((el: HTMLElement) => {
+    if (prefersReducedMotion()) return;
     gsap.fromTo(
-      el.querySelectorAll(".service-label, .service-heading"),
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
+      el.querySelectorAll(".service-head"),
+      { y: 24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out" }
     );
     gsap.fromTo(
       el.querySelectorAll(".service-card"),
-      { y: 50, opacity: 0, rotateX: 8 },
-      { y: 0, opacity: 1, rotateX: 0, duration: 0.8, stagger: 0.15, ease: "power3.out", delay: 0.15 }
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out", delay: 0.15 }
     );
   }, []);
 
@@ -166,29 +154,24 @@ export default function Services() {
 
   return (
     <section ref={ref} id="services" className="py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-16 max-w-2xl">
-          <p className="service-label inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
-            <span className="w-5 h-px bg-accent" />
-            What we do
-          </p>
-          <h2 className="service-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] mb-4 text-balance">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="max-w-2xl mb-14">
+          <div className="service-head mb-5">
+            <span className="kicker">What we do</span>
+          </div>
+          <h2 className="service-head text-4xl md:text-5xl font-bold tracking-[-0.02em] leading-[1.05] mb-4 text-balance">
             Systems you can run without us
           </h2>
-          <p className="service-heading text-muted text-base max-w-2xl leading-relaxed">
-            Marketing sites, HubSpot themes, React products - scoped in writing, then shipped with performance and CMS ergonomics baked in.
+          <p className="service-head text-lg text-muted leading-relaxed">
+            Marketing sites, HubSpot themes, React products — scoped in writing, then shipped with performance and CMS ergonomics baked in.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" style={{ perspective: "1200px" }}>
-          {services.slice(0, 3).map((s) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {services.map((s) => (
             <ServiceCard key={s.title} s={s} />
           ))}
-        </div>
-        <div className="grid sm:grid-cols-2 gap-5 mt-5 lg:max-w-[calc(66.666%+0.625rem)] lg:mx-auto" style={{ perspective: "1200px" }}>
-          {services.slice(3).map((s) => (
-            <ServiceCard key={s.title} s={s} />
-          ))}
+          <CtaCard />
         </div>
       </div>
     </section>

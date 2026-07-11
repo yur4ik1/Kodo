@@ -1,37 +1,30 @@
-import Image from "next/image";
-
 type LogoProps = {
   className?: string;
+  /** @deprecated kept for call-site compatibility; the mark is now text-only */
   iconSize?: number;
   textClassName?: string;
+  /** @deprecated no image to prioritize anymore */
   priority?: boolean;
+  dotClassName?: string;
 };
 
-/** Mark + wordmark — text uses site font instead of converted SVG paths */
+/** Wordmark: lowercase "kodo" in the display face + a small square accent dot. */
 export default function Logo({
   className = "",
-  iconSize = 32,
-  textClassName = "text-[1.28rem] md:text-[1.36rem] font-extrabold tracking-[-0.045em]",
-  priority = false,
+  textClassName = "text-[1.4rem] md:text-[1.5rem] font-bold tracking-[-0.03em]",
+  dotClassName = "bg-accent",
 }: LogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`.trim()}>
-      <Image
-        src="/logo-only.svg"
-        alt=""
-        width={iconSize}
-        height={iconSize}
-        className="shrink-0"
-        style={{ width: iconSize, height: iconSize }}
-        priority={priority}
-        aria-hidden
-      />
+    <span
+      className={`inline-flex items-end font-display lowercase text-foreground leading-none select-none ${textClassName} ${className}`.trim()}
+      aria-label="Kodo"
+    >
+      kodo
       <span
-        className={`font-sans text-foreground leading-none select-none ${textClassName}`.trim()}
         aria-hidden
-      >
-        Kodo
-      </span>
+        className={`inline-block ml-[0.16em] mb-[0.14em] rounded-[2px] ${dotClassName}`}
+        style={{ width: "0.28em", height: "0.28em" }}
+      />
     </span>
   );
 }
