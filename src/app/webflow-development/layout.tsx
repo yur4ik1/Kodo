@@ -53,26 +53,6 @@ const jsonLd = {
       ],
     },
     {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do I need a finished design file to start?",
-          acceptedAnswer: { "@type": "Answer", text: "No. We often implement from Figma or other handoffs, and we also deliver turnkey UI/UX plus Webflow development. Scope, deliverables, and revision rounds are fixed before kickoff." },
-        },
-        {
-          "@type": "Question",
-          name: "Can you work with my existing Webflow site?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes, we can jump into any existing project for updates, improvements or a full rebuild." },
-        },
-        {
-          "@type": "Question",
-          name: "Do you set up the CMS?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes, CMS setup is included in all multi-page projects." },
-        },
-      ],
-    },
-    {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://kodo.build" },

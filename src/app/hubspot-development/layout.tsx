@@ -52,36 +52,6 @@ const jsonLd = {
       ],
     },
     {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do you only build from Figma?",
-          acceptedAnswer: { "@type": "Answer", text: "No. We frequently implement from Figma or other specs, and we also run turnkey engagements where we shape UX/UI before HubSpot development. The proposal separates design and dev deliverables." },
-        },
-        {
-          "@type": "Question",
-          name: "Can you match complex layouts in HubSpot?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes - custom themes and modules support sophisticated marketing layouts. Share your handoff or references and we confirm feasibility in the proposal." },
-        },
-        {
-          "@type": "Question",
-          name: "Can you build custom functionality in HubSpot?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. We build custom modules with interactive tools, dynamic content, custom forms, pricing calculators, and more." },
-        },
-        {
-          "@type": "Question",
-          name: "Do you work with existing HubSpot sites?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. We can add new modules to your existing HubSpot site or rebuild the entire theme from scratch." },
-        },
-        {
-          "@type": "Question",
-          name: "How long does a HubSpot theme take?",
-          acceptedAnswer: { "@type": "Answer", text: "A single landing page template: 7-10 days. Full theme with multiple templates: 3-4 weeks. Individual custom module: 3-5 days." },
-        },
-      ],
-    },
-    {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://kodo.build" },

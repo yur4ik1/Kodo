@@ -1,95 +1,106 @@
-"use client";
+import type { ReactNode } from "react";
+import Icon, { type IconName } from "./Icon";
+import ModalButton from "./ModalButton";
 
-import { useCallback } from "react";
-import gsap from "gsap";
-import { useReveal } from "@/hooks/useReveal";
-import MagneticButton from "./MagneticButton";
-import { trackEvent } from "@/lib/analytics";
-import { prefersReducedMotion } from "@/lib/motion";
+export type ProcessStep = { title: string; text: string; icon?: IconName };
 
-const steps = [
-  { number: "01", title: "Quick audit", description: "We analyze your needs and current setup." },
-  { number: "02", title: "Clear plan", description: "Written scope — UX/UI (if needed), build, milestones, and revision rounds." },
-  { number: "03", title: "Design & build", description: "UI/UX when required, then implementation — performance and conversion stay non-negotiable." },
-  { number: "04", title: "Launch", description: "Your site or product goes live — documented, tested, and ready to perform." },
-  { number: "05", title: "Support", description: "We stay with you if needed — updates, fixes, and new features on a retainer." },
+const HOME_STEPS: ProcessStep[] = [
+  { icon: "search", title: "Quick audit", text: "We analyze your needs and current setup." },
+  { icon: "file-text", title: "Clear plan", text: "Written scope: UX/UI if needed, build, milestones and revision rounds." },
+  {
+    icon: "pen-tool",
+    title: "Design & build",
+    text: "UI/UX when required, then implementation. Performance and conversion stay non-negotiable.",
+  },
+  { icon: "rocket", title: "Launch", text: "Your site or product goes live: documented, tested and ready to perform." },
+  { icon: "wrench", title: "Support", text: "We stay with you if needed: updates, fixes and new features on a retainer." },
 ];
 
-export default function Process() {
-  const onReveal = useCallback((el: HTMLElement) => {
-    if (prefersReducedMotion()) return;
-    gsap.fromTo(
-      el.querySelectorAll(".process-head"),
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out" }
-    );
-    gsap.fromTo(
-      el.querySelectorAll(".process-step"),
-      { y: 32, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.12, ease: "power3.out", delay: 0.1 }
-    );
-  }, []);
+const HOME_NOTE = (
+  <>
+    <strong className="font-semibold text-cream">What you can expect:</strong> a first substantive reply within 24 hours on
+    business days, scope and deliverables in writing before we invoice, and revision rounds exactly as agreed.
+  </>
+);
 
-  const ref = useReveal(onReveal, 0.08);
-
+/* Sticky intro + numbered steps. Homepage copy by default; service pages pass their own. */
+export default function Process({
+  id = "process",
+  title = "Async by default. No meeting theatre.",
+  lead = "Clear steps, fast execution and zero unnecessary complexity. Updates come as Notion notes and Loom videos, so you always know what’s happening without scheduling calls.",
+  note = HOME_NOTE,
+  steps = HOME_STEPS,
+  section = "process",
+}: {
+  id?: string;
+  title?: ReactNode;
+  lead?: ReactNode;
+  note?: ReactNode;
+  steps?: ProcessStep[];
+  /** analytics section name for the CTA */
+  section?: string;
+}) {
   return (
-    <section ref={ref} id="process" className="py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          {/* Sticky heading */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="process-head mb-5">
-              <span className="kicker">Process</span>
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="mx-auto max-w-[1200px] scroll-mt-[84px] px-[clamp(16px,4vw,40px)] pt-[clamp(96px,12vw,160px)]"
+    >
+      <div className="flex flex-wrap items-start gap-[clamp(40px,6vw,88px)]">
+        {/* Sticky only while the columns sit side by side */}
+        <div className="max-w-[440px] min-w-0 flex-[1_1_320px] min-[900px]:sticky min-[900px]:top-[110px]">
+          <span data-reveal="0" className="k-eyebrow">
+            Process
+          </span>
+          <h2 id={`${id}-title`} data-reveal="1" className="k-title mt-5 text-[clamp(34px,4.8vw,58px)]">
+            {title}
+          </h2>
+          <p data-reveal="2" className="k-lead mt-[18px]">
+            {lead}
+          </p>
+          {note && (
+            <div
+              data-reveal="3"
+              className="mt-6 rounded-[22px] border border-[rgba(255,130,70,.2)] bg-[rgba(255,130,70,.07)] px-5 py-[18px] text-[14px] leading-[1.6] text-quiet"
+            >
+              {note}
             </div>
-            <h2 className="process-head text-4xl md:text-5xl font-bold tracking-[-0.02em] leading-[1.05] mb-5 text-balance">
-              Async by default. No meeting theatre.
-            </h2>
-            <p className="process-head text-lg text-muted leading-relaxed max-w-md mb-6">
-              Clear steps, fast execution, and zero unnecessary complexity.
-            </p>
-
-            <p className="process-head max-w-md border-l-2 border-accent/40 pl-4 text-sm text-muted leading-relaxed mb-8">
-              <span className="font-semibold text-foreground">What you can expect:</span> a first substantive reply within{" "}
-              <strong className="text-foreground font-semibold">24 hours</strong> on business days, scope and deliverables in
-              writing before we invoice, and revision rounds exactly as agreed — no surprise add-ons.
-            </p>
-
-            <div className="process-head">
-              <MagneticButton>
-                <button
-                  onClick={() => {
-                    trackEvent("click_start_project", { section: "process" });
-                    window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
-                  }}
-                  className="btn-violet group h-12 px-7 text-base cursor-pointer"
-                >
-                  Start a project
-                  <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-                  </svg>
-                </button>
-              </MagneticButton>
-            </div>
-          </div>
-
-          {/* Editorial numbered steps */}
-          <div className="border-t border-border">
-            {steps.map((step) => (
-              <div
-                key={step.number}
-                className="process-step group grid grid-cols-[auto_1fr] items-baseline gap-5 border-b border-border py-7 md:gap-8 md:py-9"
-              >
-                <span className="font-display text-4xl md:text-5xl font-bold leading-none tabular-nums text-accent/20 transition-colors duration-300 group-hover:text-accent">
-                  {step.number}
-                </span>
-                <div>
-                  <h3 className="mb-2 text-xl md:text-2xl font-bold tracking-[-0.02em]">{step.title}</h3>
-                  <p className="text-muted leading-relaxed text-pretty">{step.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          )}
+          <ModalButton
+            data-reveal="4"
+            magnetic
+            track={["click_start_project", { section }]}
+            className="k-btn k-btn-sun mt-6 h-[52px] px-6 text-[15px]"
+          >
+            Start a project
+            <Icon name="arrow-right" className="size-[15px]" />
+          </ModalButton>
         </div>
+
+        <ol className="min-w-0 flex-[1.3_1_420px] border-t border-haze/8">
+          {steps.map((p, i) => (
+            <li
+              key={p.title}
+              data-reveal={i}
+              className={`grid items-start gap-[clamp(16px,2.4vw,32px)] border-b border-haze/8 py-[clamp(24px,3vw,34px)] ${
+                p.icon ? "grid-cols-[auto_minmax(0,1fr)_auto]" : "grid-cols-[auto_minmax(0,1fr)]"
+              }`}
+            >
+              <span className="bg-[linear-gradient(180deg,#ffb07a_0%,rgba(255,122,61,.12)_100%)] bg-clip-text pb-[.04em] text-[clamp(40px,4.6vw,56px)] leading-[.9] font-semibold tracking-[-0.05em] text-transparent tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[clamp(20px,2vw,25px)] leading-[1.2] font-semibold tracking-[-0.025em]">{p.title}</h3>
+                <p className="mt-2 text-[15px] leading-[1.55] text-pretty text-muted">{p.text}</p>
+              </div>
+              {p.icon && (
+                <span aria-hidden="true" className="grid size-11 place-items-center rounded-[14px] border border-haze/10 bg-haze/4 text-peach">
+                  <Icon name={p.icon} className="size-5" />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -1,635 +1,437 @@
 @import "tailwindcss";
 
-/* Class-based dark mode (html.dark) - optional override */
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ==========================================================================
-   Design tokens — Jitter system (light default)
-   Palette: off-white canvas #f2f1f3 · white cards · ink #19171c · violet #7a40ed
+   Design tokens — Kodo warm-dark system (source: "Kodo Home.dc.html")
+   Canvas #120d0b · panels #1a1310 · cream text #fbf7f3 · ember #ff7a3d · sun #ffd35a
+   Every hairline and glass fill is the warm "haze" rgb(255 236 220) at low alpha,
+   so borders read as bg-haze/5, border-haze/10 … straight from the design values.
    ========================================================================== */
 
-:root {
-  /* Surfaces */
-  --app-background: #f2f1f3;
-  --app-foreground: #19171c;
-  --app-surface: #ececee;
-  --app-card: #ffffff;
-  --app-muted: #6e6e73;
-  --app-border: #e5e4e7;
-
-  /* Accent system — violet is the single brand spark */
-  --app-accent: #7a40ed;
-  --app-accent-foreground: #ffffff;
-
-  /* Extended Jitter palette (tags / status / gradients — chromatic scarcity) */
-  --jit-deep-plum: #17082c;
-  --jit-lilac: #a981ff;
-  --jit-lavender: #cab3f8;
-  --jit-electric-blue: #00b2ff; /* tags/status only */
-  --jit-sky-tint: #e6f4ff;
-  --jit-volt: #f5ff63; /* tags/status only, never on dark w/o dark label */
-  --jit-soft-mist: #97979b;
-
-  /* Fluid canvas base — retuned to off-white */
-  --fluid-back-r: 242;
-  --fluid-back-g: 241;
-  --fluid-back-b: 243;
-
-  /* Named radii — never below 20px */
-  --radius-card: 40px;
-  --radius-preview: 40px;
-  --radius-input: 26px;
-  --radius-btn: 9999px;
-  --radius-nav: 20px;
-  --radius-badge: 40px;
-
-  /* Signature four-layer diffuse float shadow (150px+ vertical spread) */
-  --shadow-float-rest:
-    0 100px 40px rgba(25, 23, 28, 0.004),
-    0 56px 34px rgba(25, 23, 28, 0.03),
-    0 25px 25px rgba(25, 23, 28, 0.06),
-    0 6px 14px rgba(25, 23, 28, 0.07);
-  --shadow-float-hover:
-    0 152px 61px rgba(25, 23, 28, 0.01),
-    0 85px 51px rgba(25, 23, 28, 0.05),
-    0 38px 38px rgba(25, 23, 28, 0.09),
-    0 9px 21px rgba(25, 23, 28, 0.1);
-  --shadow-float-overlay:
-    0 120px 60px rgba(25, 23, 28, 0.1),
-    0 60px 40px rgba(122, 64, 237, 0.1),
-    0 30px 30px rgba(25, 23, 28, 0.14),
-    0 8px 20px rgba(25, 23, 28, 0.16);
-
-  /* Card / panel tokens (mapped onto the float shadows) */
-  --premium-panel-fill: var(--app-card);
-  --gradient-card-featured: none;
-  --border-card-featured: var(--app-border);
-  --shadow-card-featured: var(--shadow-float-rest);
-
-  --gradient-card-matte: linear-gradient(180deg, #ffffff 0%, #f4f2f8 100%);
-  --border-card-matte: 1px solid rgba(25, 23, 28, 0.08);
-  --shadow-card-matte: var(--shadow-float-rest);
-
-  --gradient-cta-panel: var(--gradient-card-featured);
-  --border-cta-panel: var(--border-card-featured);
-  --shadow-cta-panel: var(--shadow-card-featured);
-
-  /* Brand gradients — flat lilac (Jitter buttons are flat fills, no gradient) */
-  --gradient-gold-brand: linear-gradient(#a981ff, #a981ff);
-  --gradient-button-primary: none;
-
-  /* Primary button — flat lilac #a981ff fill, ink label, no border, soft lift */
-  --btn-primary-bg: #a981ff;
-  --btn-primary-text: #19171c;
-  --btn-primary-border: transparent;
-  --btn-primary-shadow: none;
-  --btn-primary-shadow-hover: 0 10px 30px -8px rgba(122, 64, 237, 0.45);
-  --badge-popular-shadow: 0 10px 30px -8px rgba(122, 64, 237, 0.4);
-}
-
-/* Dark palette — same violet system on near-black. Currently inert (site is
-   light-only): ThemeScript never adds .dark. Kept coherent as a future base. */
-.dark {
-  --app-background: #100e14;
-  --app-foreground: #f2f1f3;
-  --app-surface: #17141d;
-  --app-card: #1c1922;
-  --app-muted: #97979b;
-  --app-border: rgba(255, 255, 255, 0.09);
-
-  --app-accent: #a981ff;
-  --app-accent-foreground: #17082c;
-
-  --fluid-back-r: 16;
-  --fluid-back-g: 14;
-  --fluid-back-b: 20;
-
-  --shadow-float-rest:
-    0 100px 40px rgba(0, 0, 0, 0.2),
-    0 40px 30px rgba(0, 0, 0, 0.3),
-    0 12px 16px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(122, 64, 237, 0.1);
-  --shadow-float-hover:
-    0 152px 61px rgba(0, 0, 0, 0.24),
-    0 60px 44px rgba(0, 0, 0, 0.38),
-    0 24px 24px rgba(0, 0, 0, 0.46),
-    0 0 60px rgba(122, 64, 237, 0.16);
-  --shadow-float-overlay:
-    0 120px 60px rgba(0, 0, 0, 0.4),
-    0 40px 40px rgba(122, 64, 237, 0.16),
-    0 8px 20px rgba(0, 0, 0, 0.55);
-
-  --premium-panel-fill: #17141d;
-  --gradient-card-featured: linear-gradient(135deg, rgba(122, 64, 237, 0.14), rgba(122, 64, 237, 0.03));
-  --border-card-featured: rgba(122, 64, 237, 0.32);
-  --shadow-card-featured: var(--shadow-float-rest);
-
-  --gradient-card-matte: linear-gradient(180deg, #241a33 0%, #150e22 100%);
-  --border-card-matte: 1px solid rgba(255, 255, 255, 0.06);
-  --shadow-card-matte: var(--shadow-float-rest);
-
-  --btn-primary-text: #17082c;
-  --btn-primary-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.28) inset,
-    0 2px 10px rgba(0, 0, 0, 0.4),
-    0 8px 24px -4px rgba(122, 64, 237, 0.35);
-  --btn-primary-shadow-hover:
-    0 1px 0 rgba(255, 255, 255, 0.34) inset,
-    0 4px 16px rgba(0, 0, 0, 0.45),
-    0 14px 34px -4px rgba(122, 64, 237, 0.45);
-  --badge-popular-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.3) inset,
-    0 2px 10px rgba(0, 0, 0, 0.42),
-    0 10px 30px -4px rgba(122, 64, 237, 0.5),
-    0 0 36px rgba(169, 129, 255, 0.35);
-}
-
 @theme {
-  --color-background: var(--app-background);
-  --color-foreground: var(--app-foreground);
-  --color-surface: var(--app-surface);
-  --color-card: var(--app-card);
-  --color-muted: var(--app-muted);
-  --color-border: var(--app-border);
-  --color-accent: var(--app-accent);
-  --color-accent-foreground: var(--app-accent-foreground);
+  /* Semantic names shared with older utilities (bg-background, text-muted…) */
+  --color-background: #120d0b;
+  --color-foreground: #fbf7f3;
+  --color-surface: #1a1310;
+  --color-card: #1a1310;
+  --color-muted: #b4a8a0;
+  --color-border: rgb(255 236 220 / 0.08);
+  --color-accent: #ff7a3d;
+  --color-accent-foreground: #1d0f08;
 
-  /* Extended palette exposed as Tailwind color utilities */
-  --color-deep-plum: var(--jit-deep-plum);
-  --color-lilac: var(--jit-lilac);
-  --color-lavender: var(--jit-lavender);
-  --color-electric-blue: var(--jit-electric-blue);
-  --color-sky-tint: var(--jit-sky-tint);
-  --color-volt: var(--jit-volt);
-  --color-soft-mist: var(--jit-soft-mist);
+  /* Surfaces */
+  --color-canvas: #120d0b;
+  --color-panel: #1a1310;
+  --color-cream: #fbf7f3;
+  --color-haze: #ffecdc;
+
+  /* Text ramp, brightest → dimmest */
+  --color-soft: #efe5dd;
+  --color-dim: #e3d8d0;
+  --color-quiet: #cfc3bb;
+  --color-lead: #b9ada5;
+  --color-subtle: #8d817a;
+
+  /* Warm accents */
+  --color-flame: #ff6a2b;
+  --color-ember: #ff7a3d;
+  --color-apricot: #ff9a66;
+  --color-peach: #ffb07a;
+  --color-sun: #ffd35a;
+  --color-ink: #1d140f; /* text on cream / sun */
+  --color-ember-ink: #1d0f08; /* text on ember */
+
+  --breakpoint-xs: 26.25rem; /* 420px — header CTA appears */
+  --breakpoint-nav: 61.25rem; /* 980px — desktop nav, hero chips, 4-up pricing */
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-switzer);
+  --font-sans: var(--font-switzer), system-ui, sans-serif;
+  --font-display: var(--font-switzer), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: light;
-}
-
-.dark {
-  color-scheme: dark;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@layer base {
   html {
-    transition: color-scheme 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    /* the design relies on the browser default, not preflight's 1.5 */
+    line-height: normal;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-canvas);
+    color-scheme: dark;
   }
 
   body {
+    overflow-x: clip;
+    background: var(--color-canvas);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-peach);
+    outline-offset: 3px;
+    border-radius: 10px;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-subtle);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+@layer components {
+  /* Section pill above headings — "What we do", "Process"… */
+  .k-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgb(255 236 220 / 0.05);
+    border: 1px solid rgb(255 236 220 / 0.1);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-soft);
+  }
+  .k-eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-ember);
+  }
+
+  .k-title {
+    margin: 0;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .k-lead {
+    font-size: clamp(16px, 1.4vw, 18px);
+    line-height: 1.6;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+
+  /* Small uppercase label — card corners, footer columns */
+  .k-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-apricot);
+  }
+
+  /* --- Buttons: pill shape; size comes from utilities (h-14 px-[30px]…) --- */
+  .k-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
     transition:
-      background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-      color 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      color 180ms ease,
+      transform 200ms var(--ease-out-soft);
+  }
+  .k-btn:disabled {
+    cursor: default;
+    opacity: 0.7;
   }
 
-  .bg-background,
-  .bg-card,
-  .bg-surface,
-  .border-border,
-  .text-foreground,
-  .text-muted {
-    transition-property: background-color, border-color, color;
-    transition-duration: 0.45s;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  .k-btn-sun {
+    background: linear-gradient(180deg, #ffe16a 0%, #ffc21a 100%);
+    color: var(--color-ink);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
+  }
+  .k-btn-sun-glow {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.65),
+      0 10px 30px -10px rgb(255 190 40 / 0.6);
   }
 
-  .premium-panel {
-    transition:
-      background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-      color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-      border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1),
-      box-shadow 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  .k-btn-cream {
+    background: var(--color-cream);
+    color: var(--color-ink);
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .k-btn-ghost {
+    background: rgb(255 236 220 / 0.06);
+    border: 1px solid rgb(255 236 220 / 0.16);
+    color: var(--color-cream);
   }
-}
 
-body {
-  background-color: var(--color-background);
-  background-image: radial-gradient(60% 45% at 50% -5%, rgba(122, 64, 237, 0.06), transparent 70%);
-  color: var(--color-foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.dark body {
-  background-image: none;
-}
-
-::selection {
-  background: var(--color-accent);
-  color: var(--color-accent-foreground);
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--color-surface);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-muted);
-}
-
-/* ==========================================================================
-   Surfaces & shells
-   ========================================================================== */
-
-.accent-surface-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background-color: var(--app-card);
-  border: 1px solid rgb(122 64 237 / 0.14);
-  box-shadow: var(--shadow-float-rest);
-}
-
-.dark .accent-surface-card {
-  box-shadow: var(--shadow-float-rest);
-}
-
-.accent-surface-card__wash {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0.1;
-  background:
-    linear-gradient(135deg, rgba(122, 64, 237, 0.35), transparent 55%),
-    radial-gradient(80% 60% at 100% 0%, rgba(122, 64, 237, 0.2), transparent);
-}
-
-.dark .accent-surface-card__wash {
-  opacity: 0.14;
-}
-
-.premium-panel {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background-color: var(--premium-panel-fill);
-  background-image: var(--gradient-card-featured);
-  border: 1px solid var(--border-card-featured);
-  box-shadow: var(--shadow-card-featured);
-  color: var(--color-foreground);
-}
-
-.premium-panel::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 55% 45% at 0% 0%, rgba(122, 64, 237, 0.07), transparent 65%),
-    radial-gradient(ellipse 45% 40% at 100% 100%, rgba(122, 64, 237, 0.04), transparent 60%);
-}
-
-.premium-panel > * {
-  position: relative;
-  z-index: 1;
-}
-
-.dark .premium-panel::before {
-  background:
-    linear-gradient(135deg, rgba(122, 64, 237, 0.12), transparent 55%),
-    radial-gradient(80% 60% at 100% 0%, rgba(122, 64, 237, 0.08), transparent);
-}
-
-.card-matte {
-  background: var(--gradient-card-matte);
-  border: var(--border-card-matte);
-  box-shadow: var(--shadow-card-matte);
-  color: var(--color-foreground);
-  border-radius: var(--radius-card);
-}
-
-/* Floating white preview / content card — the signature Jitter surface */
-.float-card {
-  position: relative;
-  border-radius: var(--radius-card);
-  background-color: var(--app-card);
-  box-shadow: var(--shadow-float-rest);
-  transition:
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.float-card--interactive:hover {
-  box-shadow: var(--shadow-float-hover);
-  transform: translateY(-6px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .float-card--interactive:hover {
-    transform: none;
+  .k-btn-outline {
+    background: transparent;
+    border: 1px solid rgb(255 255 255 / 0.4);
+    color: #fff;
   }
-}
 
-/* ==========================================================================
-   Pills — badges & buttons
-   ========================================================================== */
-
-.surface-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border-radius: 9999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--color-foreground);
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 1px 2px rgba(25, 23, 28, 0.04);
-}
-
-/* Section kicker — one lilac pill above each section heading */
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  padding: 0.375rem 0.875rem;
-  border-radius: var(--radius-badge);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  color: var(--jit-deep-plum);
-  background-color: var(--jit-lavender);
-}
-
-.dark .kicker {
-  color: #f2f1f3;
-  background-color: rgba(122, 64, 237, 0.28);
-}
-
-/* Soft neutral eyebrow pill — Jitter's hero badge ("Superagents: … Learn more") */
-.badge-soft {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-badge);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--app-foreground);
-  background-color: var(--app-card);
-  border: 1px solid var(--app-border);
-  box-shadow: 0 1px 2px rgba(25, 23, 28, 0.04);
-}
-
-.pricing-card {
-  isolation: isolate;
-}
-
-.pricing-card .pricing-glow-layer {
-  mix-blend-mode: multiply;
-}
-
-.dark .pricing-card .pricing-glow-layer {
-  mix-blend-mode: soft-light;
-}
-
-.pricing-popular-badge {
-  background-color: var(--btn-primary-bg);
-  background-image: var(--gradient-button-primary);
-  color: var(--btn-primary-text);
-  border: 1px solid var(--btn-primary-border);
-  box-shadow: var(--badge-popular-shadow);
-}
-
-/* Lilac filled pill — primary brand CTA (Jitter hero style): flat fill, ink
-   label, NO border, no gradient, no rest shadow. Soft lift on hover only. */
-.btn-violet {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-btn);
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  border: none;
-  box-shadow: var(--btn-primary-shadow);
-  font-weight: 600;
-  transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-}
-
-.btn-violet:hover {
-  background-color: #b492ff;
-  box-shadow: var(--btn-primary-shadow-hover);
-  transform: translateY(-2px);
-}
-
-.btn-violet:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* Ink filled pill — nav/dark CTA: flat ink fill, white label, no border. */
-.btn-ink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-btn);
-  background-color: var(--app-foreground);
-  color: var(--app-background);
-  border: none;
-  box-shadow: none;
-  font-weight: 600;
-  transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn-ink:hover {
-  box-shadow: 0 10px 28px -10px rgba(25, 23, 28, 0.5);
-  transform: translateY(-2px);
-}
-
-.btn-ink:active {
-  transform: translateY(0) scale(0.98);
-}
-
-/* Legacy alias — subpages referencing btn--gold render the flat lilac pill. */
-.btn--gold,
-.btn-gradient-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  border: none;
-  box-shadow: var(--btn-primary-shadow);
-  font-weight: 600;
-  transition: box-shadow 0.3s ease, transform 0.2s ease, background-color 0.2s ease;
-}
-
-.btn--gold:hover,
-.btn-gradient-primary:hover {
-  background-color: #b492ff;
-  box-shadow: var(--btn-primary-shadow-hover);
-}
-
-.btn--gold:active,
-.btn-gradient-primary:active {
-  transform: scale(0.98);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .btn--gold,
-  .btn-gradient-primary,
-  .btn-violet,
-  .btn-ink {
-    transition: none;
+  @media (hover: hover) {
+    .k-btn-sun:hover {
+      filter: brightness(1.06);
+    }
+    .k-btn-sun-glow:hover {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.7),
+        0 14px 40px -10px rgb(255 190 40 / 0.8);
+    }
+    .k-btn-sun-nav:hover {
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.7),
+        0 10px 30px -10px rgb(255 190 40 / 0.6);
+    }
+    .k-btn-cream:hover {
+      background: #fff;
+      color: var(--color-ink);
+    }
+    .k-btn-ghost:hover {
+      background: rgb(255 255 255 / 0.11);
+      border-color: rgb(255 236 220 / 0.28);
+      color: #fff;
+    }
+    .k-btn-outline:hover {
+      background: rgb(255 236 220 / 0.1);
+    }
   }
-  .btn-violet:active,
-  .btn-ink:active {
-    transform: none;
+
+  /* --- Cards. --mx/--my are set by the pointer spotlight in Motion.tsx --- */
+  .k-card {
+    --spot-size: 520px;
+    --spot: rgb(255 130 70 / 0.12);
+    border-radius: 32px;
+    border: 1px solid rgb(255 236 220 / 0.08);
+    background:
+      radial-gradient(var(--spot-size) circle at var(--mx, -999px) var(--my, -999px), var(--spot), transparent 42%),
+      linear-gradient(180deg, #241a16 0%, #1a1310 100%);
+  }
+
+  .k-card-ember {
+    border-radius: 32px;
+    border: 1px solid rgb(255 190 150 / 0.3);
+    background:
+      radial-gradient(640px circle at var(--mx, -999px) var(--my, -999px), rgb(255 236 220 / 0.12), transparent 42%),
+      linear-gradient(165deg, #d65f2e 0%, #a4421e 34%, #4c2616 72%, #231814 100%);
+    box-shadow: 0 40px 80px -40px rgb(255 106 43 / 0.6);
+  }
+
+  /* Rounded panel with the starfield — hero, contact, footer, page heroes */
+  .k-panel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: clamp(26px, 4vw, 44px);
+    background: var(--color-panel);
+    border: 1px solid rgb(255 236 220 / 0.06);
+  }
+
+  /* Ember icon tile — services, principles, menu items */
+  .k-tile {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    background: linear-gradient(160deg, rgb(255 130 70 / 0.26), rgb(255 106 43 / 0.08));
+    border: 1px solid rgb(255 130 70 / 0.28);
+    color: var(--color-peach);
+  }
+
+  .k-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgb(255 236 220 / 0.04);
+    border: 1px solid rgb(255 236 220 / 0.1);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--color-dim);
+  }
+
+  /* Planet horizon — the glowing arc under the hero stage and the contact panel */
+  .k-horizon {
+    position: absolute;
+    left: 50%;
+    width: 2600px;
+    height: 2600px;
+    margin-left: -1300px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: rgb(255 176 128 / 0.95);
+    background: #140e0c;
+    box-shadow:
+      0 -34px 120px -30px rgb(255 106 43 / 0.85),
+      inset 0 50px 110px -60px rgb(255 130 70 / 0.55);
+  }
+
+  /* Hero headline fills */
+  .k-text-sheen {
+    background: linear-gradient(180deg, #fffaf6 25%, #cdb6a7 120%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .k-text-fire {
+    background: linear-gradient(90deg, #ff6a2b 0%, #ff9a4d 45%, #ffd35a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Long-form copy (blog posts, privacy) */
+  .k-prose {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+  .k-prose h2 {
+    margin: 2.4em 0 0.7em;
+    font-size: clamp(24px, 2.4vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-cream);
+    text-wrap: balance;
+  }
+  .k-prose h2:first-child {
+    margin-top: 0;
+  }
+  .k-prose p {
+    margin: 0 0 1.1em;
+  }
+  .k-prose ul {
+    margin: 0 0 1.2em;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .k-prose li {
+    position: relative;
+    padding-left: 20px;
+  }
+  .k-prose li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.72em;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-ember);
+  }
+  .k-prose strong {
+    font-weight: 600;
+    color: var(--color-cream);
+  }
+  .k-prose a {
+    color: var(--color-peach);
+    font-weight: 500;
+    transition: color 180ms ease;
+  }
+  .k-prose a:hover {
+    color: #fff;
+  }
+
+  /* --- Motion hooks (JS side lives in Motion.tsx) --- */
+
+  /* Hero entrance: CSS so it runs on first paint, before hydration */
+  [data-intro] {
+    animation: k-intro 800ms var(--ease-out-soft) backwards;
+  }
+  [data-intro="0"] {
+    animation-delay: 100ms;
+  }
+  [data-intro="1"] {
+    animation-delay: 210ms;
+  }
+  [data-intro="2"] {
+    animation-delay: 320ms;
+  }
+  [data-intro="3"] {
+    animation-delay: 430ms;
+  }
+  [data-intro="4"] {
+    animation-delay: 540ms;
+  }
+  /* Held at frame 0 while the (desktop-only) preloader covers the page */
+  @media (min-width: 768px) {
+    [data-preloading] [data-intro] {
+      animation-play-state: paused;
+    }
+  }
+
+  .k-marquee {
+    animation: k-marquee 42s linear infinite;
+  }
+
+  .k-pulse {
+    animation: k-pulse 1900ms ease-out infinite;
   }
 }
 
-/* ==========================================================================
-   Keyframes
-   ========================================================================== */
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+@keyframes k-intro {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes k-marquee {
+  to {
+    transform: translateX(-33.333%);
+  }
 }
 
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes orbFloat1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(15vw, -10vh) scale(1.15); }
-  66% { transform: translate(-8vw, 8vh) scale(0.9); }
-}
-
-@keyframes orbFloat2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  40% { transform: translate(-12vw, 8vh) scale(1.12); }
-  70% { transform: translate(8vw, -6vh) scale(0.88); }
-}
-
-@keyframes orbFloat3 {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.08; }
-  50% { transform: translate(-10vw, -8vh) scale(1.2); opacity: 0.14; }
-}
-
-@keyframes fadeSlideIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Slow idle drift for floating cards */
-@keyframes cardFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-blink {
-  animation: blink 1.5s ease-in-out infinite;
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
-}
-
-.animate-card-float {
-  animation: cardFloat 7s ease-in-out infinite;
-}
-
-/* Ambient drifting gradient orbs — soft violet motion behind the hero */
-.hero-orb-1 {
-  animation: orbFloat1 22s ease-in-out infinite;
-  will-change: transform;
-}
-.hero-orb-2 {
-  animation: orbFloat2 26s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* ---- Motion tiles — full-bleed, elegant, soft-shadowed ---- */
-@keyframes tileDrift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(14%, 10%) scale(1.18); }
-}
-@keyframes tileDrift2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-16%, -8%) scale(1.12); }
-}
-
-.tile-drift-1 { animation: tileDrift 9s ease-in-out infinite; will-change: transform; }
-.tile-drift-2 { animation: tileDrift2 12s ease-in-out infinite; will-change: transform; }
-
-.motion-tile {
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background-color: var(--app-card);
-  box-shadow:
-    0 24px 60px -28px rgba(25, 23, 28, 0.2),
-    0 6px 16px -10px rgba(25, 23, 28, 0.12);
-  transition:
-    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-.motion-tile:hover {
-  transform: translateY(-6px);
-  box-shadow:
-    0 44px 90px -34px rgba(25, 23, 28, 0.26),
-    0 10px 24px -12px rgba(25, 23, 28, 0.14);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .motion-tile:hover { transform: none; }
-}
-
-/* ==========================================================================
-   Typography — Inter Tight owns display (≥36px); Inter owns UI/body
-   ========================================================================== */
-
-h1, h2, h3, h4 {
-  font-family: var(--font-switzer), "Switzer", system-ui, sans-serif;
+@keyframes k-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 130 70 / 0.6);
+  }
+  to {
+    box-shadow: 0 0 0 9px rgb(255 130 70 / 0);
+  }
 }

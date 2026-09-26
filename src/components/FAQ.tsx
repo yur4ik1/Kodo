@@ -1,193 +1,107 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
-import gsap from "gsap";
-import { useReveal } from "@/hooks/useReveal";
-import MagneticButton from "./MagneticButton";
-import { trackEvent } from "@/lib/analytics";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useState, type ReactNode } from "react";
+import Icon from "./Icon";
+import ModalButton from "./ModalButton";
+import { HOME_FAQ } from "@/lib/site";
 
-const faqs = [
-  {
-    q: "Do I need a finished design file (e.g. Figma) to start?",
-    a: "No. We offer full turnkey design and development-from goals and references through UI/UX and build-or implementation-only when your Figma or other handoff is already approved. Scope, timeline, and revision rounds are fixed in writing before work begins.",
-  },
-  {
-    q: "How much does a website cost?",
-    a: "A landing page starts at $500, a multi-page site from $1,000, React apps from $3,000. We send a clear quote within 24 hours after you describe your project.",
-  },
-  {
-    q: "How long does it take?",
-    a: "Landing page: 7-10 days. Multi-page site: 2-3 weeks. React app: 3-5 weeks. We always agree on a deadline upfront.",
-  },
-  {
-    q: "How do design and development work together?",
-    a: "We scope UI/UX and engineering as one roadmap. You can hire us for a full turnkey engagement or for development only when your design is ready. Deliverables and revision rounds are agreed before kickoff-no surprise add-ons.",
-  },
-  {
-    q: "Do you offer ongoing support?",
-    a: "Yes. We have monthly retainer plans for updates, improvements, and new features.",
-  },
-  {
-    q: "How do we communicate during the project?",
-    a: "Via Notion and Loom updates. You always know what's happening without scheduling calls.",
-  },
-];
-
-function FAQItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const node = contentRef.current;
-    if (!node) return;
-
-    // Reduced motion: snap open/closed, no tween.
-    if (prefersReducedMotion()) {
-      node.style.height = open ? "auto" : "0px";
-      node.style.opacity = open ? "1" : "0";
-      return;
-    }
-
-    let cancelled = false;
-
-    // Measure + reveal only once fonts are ready, so the answer's height is
-    // correct (measuring before webfonts swap in gives a short, clipped panel).
-    const animate = () => {
-      if (cancelled || !contentRef.current) return;
-      const el = contentRef.current;
-      gsap.killTweensOf(el);
-      if (open) {
-        gsap.fromTo(
-          el,
-          { height: 0, opacity: 0 },
-          {
-            height: "auto",
-            opacity: 1,
-            duration: 0.5,
-            ease: "power3.out",
-            onComplete: () => {
-              if (contentRef.current) contentRef.current.style.height = "auto";
-            },
-          }
-        );
-      } else {
-        gsap.to(el, { height: 0, opacity: 0, duration: 0.4, ease: "power3.inOut" });
-      }
-    };
-
-    if (typeof document !== "undefined" && document.fonts?.ready) {
-      document.fonts.ready.then(animate);
-    } else {
-      animate();
-    }
-
-    return () => {
-      cancelled = true;
-    };
-  }, [open]);
+/* Accordion; the first answer starts open. Homepage questions by default.
+   Emits its own FAQPage JSON-LD, so the schema always matches what's shown. */
+export default function FAQ({
+  id = "faq",
+  title = "Common questions",
+  lead = "Pricing, timelines, and how we run design and development engagements.",
+  items = HOME_FAQ,
+  section = "after_faq",
+}: {
+  id?: string;
+  title?: ReactNode;
+  lead?: ReactNode;
+  items?: { q: string; a: string }[];
+  /** analytics section name for the CTA */
+  section?: string;
+}) {
+  const [open, setOpen] = useState(0);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
 
   return (
-    <div className="border-b border-border/70 last:border-b-0">
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="group flex w-full items-center justify-between gap-5 py-5 md:py-6 text-left cursor-pointer"
-      >
-        <span className="text-base md:text-lg font-semibold tracking-[-0.01em] transition-colors group-hover:text-accent">
-          {q}
-        </span>
-        <span
-          className={`flex-none grid place-items-center w-9 h-9 rounded-full transition-colors duration-300 ${
-            open ? "bg-accent text-white" : "bg-accent/10 text-accent group-hover:bg-accent/15"
-          }`}
-        >
-          <svg
-            className={`w-4 h-4 transition-transform duration-300 ${open ? "rotate-45" : ""}`}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2.5}
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 5v14M5 12h14" />
-          </svg>
-        </span>
-      </button>
-      <div ref={contentRef} className="overflow-hidden" style={{ height: 0, opacity: 0 }}>
-        <p className="pb-6 -mt-1 max-w-xl text-sm md:text-[15px] text-muted leading-relaxed">{a}</p>
-      </div>
-    </div>
-  );
-}
-
-export default function FAQ() {
-  const onReveal = useCallback((el: HTMLElement) => {
-    if (prefersReducedMotion()) return;
-    gsap.fromTo(
-      el.querySelectorAll(".faq-head"),
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out" }
-    );
-    gsap.fromTo(
-      el.querySelectorAll(".faq-card"),
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", delay: 0.15 }
-    );
-  }, []);
-
-  const ref = useReveal(onReveal, 0.1);
-
-  return (
-    <section ref={ref} id="faq" className="py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Sticky heading rail */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <div className="faq-head mb-5">
-              <span className="kicker">Support</span>
-            </div>
-            <h2 className="faq-head text-4xl md:text-5xl font-bold tracking-[-0.02em] leading-[1.05] text-balance mb-5">
-              Common questions
-            </h2>
-            <p className="faq-head text-lg text-muted leading-relaxed max-w-md mb-10">
-              Pricing, timelines, and how we run design + development engagements.
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="mx-auto max-w-[1200px] scroll-mt-[84px] px-[clamp(16px,4vw,40px)] py-[clamp(96px,12vw,160px)]"
+    >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <div className="flex flex-wrap items-start gap-[clamp(28px,5vw,72px)]">
+        <div className="max-w-[420px] min-w-0 flex-[1_1_280px]">
+          <span data-reveal="0" className="k-eyebrow">
+            FAQ
+          </span>
+          <h2 id={`${id}-title`} data-reveal="1" className="k-title mt-5 text-[clamp(34px,4.6vw,56px)]">
+            {title}
+          </h2>
+          {lead && (
+            <p data-reveal="2" className="mt-4 text-[16px] leading-[1.6] text-pretty text-muted">
+              {lead}
             </p>
+          )}
+          <ModalButton
+            data-reveal="3"
+            track={["click_start_project", { section }]}
+            className="k-btn k-btn-cream mt-6 h-[50px] px-[22px] text-[15px]"
+          >
+            Still have questions? Let’s talk
+          </ModalButton>
+        </div>
 
-            <div className="faq-head">
-              <p className="text-sm font-semibold mb-4">Still have questions?</p>
-              <MagneticButton>
-                <button
-                  type="button"
-                  onClick={() => {
-                    trackEvent("click_start_project", { section: "after_faq" });
-                    window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
-                  }}
-                  className="btn-violet group h-12 px-7 text-base cursor-pointer"
-                >
-                  Let&apos;s talk
-                  <svg
-                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
+        <div className="flex min-w-0 flex-[2_1_460px] flex-col gap-2.5">
+          {items.map((item, i) => {
+            const o = open === i;
+            return (
+              <div
+                key={item.q}
+                data-reveal={i}
+                className={`rounded-3xl border bg-panel transition-[border-color] duration-[240ms] ease-[ease] ${
+                  o ? "border-[rgba(255,130,70,.4)]" : "border-haze/8"
+                }`}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    id={`${id}-b-${i}`}
+                    aria-expanded={o}
+                    aria-controls={`${id}-p-${i}`}
+                    onClick={() => setOpen(o ? -1 : i)}
+                    className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-[22px] py-[18px] text-left text-[clamp(16px,1.5vw,18px)] font-semibold tracking-[-0.015em] text-cream"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-                  </svg>
-                </button>
-              </MagneticButton>
-            </div>
-          </div>
-
-          {/* Accordion card */}
-          <div className="lg:col-span-7">
-            <div className="faq-card float-card px-6 md:px-9 py-2 md:py-3">
-              {faqs.map((faq) => (
-                <FAQItem key={faq.q} q={faq.q} a={faq.a} />
-              ))}
-            </div>
-          </div>
+                    <span>{item.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`grid size-[34px] flex-none place-items-center rounded-full transition-[transform,background-color] duration-[320ms,240ms] ease-[cubic-bezier(.22,.61,.36,1),ease] ${
+                        o ? "bg-ember text-ember-ink [transform:rotate(45deg)]" : "bg-haze/7 text-cream"
+                      }`}
+                    >
+                      <Icon name="plus" className="size-4" />
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={`${id}-p-${i}`}
+                  role="region"
+                  aria-labelledby={`${id}-b-${i}`}
+                  aria-hidden={!o}
+                  className={`grid transition-[grid-template-rows] duration-[360ms] ease-out-soft ${o ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-[44rem] px-[22px] pb-[22px] text-[15px] leading-[1.6] text-pretty text-muted">{item.a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

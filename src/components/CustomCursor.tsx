@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { prefersReducedMotion, canHover } from "@/lib/motion";
 
 export default function CustomCursor() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const dotWrapRef = useRef<HTMLDivElement>(null);
   const ringWrapRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -19,7 +20,7 @@ export default function CustomCursor() {
     if (!dotWrap || !ringWrap || !ring || !dot) return;
 
     const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const ringPos = { ...mouse };
+    const ringPos = { ...mouse, shown: false };
     let isHovering = false;
     let raf = 0;
 
@@ -29,6 +30,13 @@ export default function CustomCursor() {
     const dotY = gsap.quickSetter(dotWrap, "y", "px");
 
     const onMove = (e: MouseEvent) => {
+      if (!ringPos.shown) {
+        /* Hidden until the first real mouse move (touch / reduced motion never get here) */
+        ringPos.shown = true;
+        ringPos.x = e.clientX;
+        ringPos.y = e.clientY;
+        if (rootRef.current) rootRef.current.style.opacity = "1";
+      }
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       dotX(mouse.x);
@@ -46,12 +54,12 @@ export default function CustomCursor() {
 
     const onEnter = () => {
       isHovering = true;
-      gsap.to(ring, { width: 56, height: 56, borderWidth: 0, backgroundColor: "rgba(122,64,237,0.14)", duration: 0.3, ease: "power2.out" });
+      gsap.to(ring, { width: 56, height: 56, borderWidth: 0, backgroundColor: "rgba(255,122,61,0.14)", duration: 0.3, ease: "power2.out" });
       gsap.to(dot, { width: 4, height: 4, duration: 0.3, ease: "power2.out" });
     };
     const onLeave = () => {
       isHovering = false;
-      gsap.to(ring, { width: 34, height: 34, borderWidth: 1.5, backgroundColor: "rgba(122,64,237,0)", duration: 0.3, ease: "power2.out" });
+      gsap.to(ring, { width: 34, height: 34, borderWidth: 1.5, backgroundColor: "rgba(255,122,61,0)", duration: 0.3, ease: "power2.out" });
       gsap.to(dot, { width: 8, height: 8, duration: 0.3, ease: "power2.out" });
     };
 
@@ -85,16 +93,16 @@ export default function CustomCursor() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[9999] hidden md:block">
+    <div ref={rootRef} className="pointer-events-none fixed inset-0 z-[9999] hidden opacity-0 md:block">
       <div ref={ringWrapRef} className="fixed top-0 left-0 will-change-transform">
         <div
           ref={ringRef}
-          className="rounded-full border-accent -translate-x-1/2 -translate-y-1/2"
+          className="rounded-full border-ember -translate-x-1/2 -translate-y-1/2"
           style={{ width: 34, height: 34, borderWidth: 1.5, borderStyle: "solid" }}
         />
       </div>
       <div ref={dotWrapRef} className="fixed top-0 left-0 will-change-transform">
-        <div ref={dotRef} className="w-2 h-2 rounded-full bg-accent -translate-x-1/2 -translate-y-1/2" />
+        <div ref={dotRef} className="w-2 h-2 rounded-full bg-ember -translate-x-1/2 -translate-y-1/2" />
       </div>
     </div>
   );

@@ -1,21 +1,20 @@
 "use client";
 
-import { useCallback } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import gsap from "gsap";
+import Icon from "./Icon";
 import Logo from "./Logo";
-import { useReveal } from "@/hooks/useReveal";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useSectionNav } from "@/hooks/useSectionNav";
+import { SOCIALS } from "@/lib/site";
 
-const sectionLinks = [
-  { href: "/#services", label: "Services" },
-  { href: "/#work", label: "Work" },
-  { href: "/#pricing", label: "Pricing" },
-  { href: "/#contact", label: "Contact" },
+const SECTIONS = [
+  { hash: "#services", label: "Services" },
+  { hash: "#work", label: "Work" },
+  { hash: "#process", label: "Process" },
+  { hash: "#faq", label: "FAQ" },
+  { hash: "#contact", label: "Contact" },
 ];
 
-const pageLinks = [
+const PAGES = [
   { href: "/about", label: "About" },
   { href: "/webflow-development", label: "Webflow" },
   { href: "/react-development", label: "React" },
@@ -24,148 +23,75 @@ const pageLinks = [
   { href: "/privacy", label: "Privacy" },
 ];
 
-const socials = [
-  {
-    href: "https://t.me/yur4ik_69",
-    label: "Telegram",
-    icon: (
-      <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-      </svg>
-    ),
-  },
-  {
-    href: "https://wa.me/380675455731",
-    label: "WhatsApp",
-    icon: (
-      <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
-      </svg>
-    ),
-  },
-  {
-    href: "https://www.linkedin.com/in/yurii-kachan-37919a224/",
-    label: "LinkedIn",
-    icon: (
-      <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-      </svg>
-    ),
-  },
-];
+const link = "inline-flex min-h-9 items-center transition-colors duration-[180ms] ease-[ease] hover:text-white";
 
 export default function Footer() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const isHome = pathname === "/";
-
-  const handleSectionClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>) => {
-      e.preventDefault();
-      const href = e.currentTarget.getAttribute("href") || "";
-      const hash = href.includes("#") ? "#" + href.split("#")[1] : "";
-      if (!hash) return;
-
-      const id = hash.replace("#", "");
-      const tryScroll = (attempts = 0) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        } else if (attempts < 20) {
-          setTimeout(() => tryScroll(attempts + 1), 100);
-        }
-      };
-
-      if (isHome) {
-        tryScroll();
-      } else {
-        router.push("/");
-        setTimeout(tryScroll, 300);
-      }
-    },
-    [isHome, router]
-  );
-
-  const onReveal = useCallback((el: HTMLElement) => {
-    if (prefersReducedMotion()) return;
-    gsap.fromTo(
-      el.querySelectorAll(".footer-reveal"),
-      { y: 28, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.08, ease: "power3.out" }
-    );
-  }, []);
-
-  const ref = useReveal(onReveal, 0.12);
+  const { isHome, href, onClick } = useSectionNav();
 
   return (
-    <footer ref={ref} className="px-6 pb-10 md:pb-14">
-      <div className="mx-auto max-w-7xl">
-        <div className="footer-reveal float-card rounded-[40px] p-8 md:p-12 lg:p-14">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-14">
-            {/* Brand */}
-            <div>
-              <Link href="/" aria-label="Kodo - Home" className="inline-flex">
-                <Logo textClassName="text-2xl font-bold tracking-[-0.03em]" />
+    <footer className="p-[clamp(8px,1.4vw,18px)]">
+      <div className="mx-auto max-w-[1240px] rounded-[clamp(26px,4vw,40px)] border border-haze/6 bg-panel p-[clamp(28px,4vw,56px)]">
+        <div className="flex flex-wrap gap-x-[clamp(40px,6vw,96px)] gap-y-10">
+          <div className="min-w-0 flex-[1.4_1_280px]">
+            {isHome ? (
+              <a href="#top" aria-label="Kodo, back to top" className="inline-flex">
+                <Logo className="text-[30px]" />
+              </a>
+            ) : (
+              <Link href="/" aria-label="Kodo, home" className="inline-flex">
+                <Logo className="text-[30px]" />
               </Link>
-              <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-                Webflow sites, React products, and HubSpot themes — scoped in writing, then shipped fast so you can run them without us.
-              </p>
-              <div className="mt-7 flex items-center gap-3">
-                {socials.map((s) => (
-                  <a
-                    key={s.href}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground/70 transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-white"
-                  >
-                    {s.icon}
-                  </a>
-                ))}
-              </div>
+            )}
+            <p className="mt-[18px] max-w-[22rem] text-[14px] leading-[1.6] text-muted">
+              Webflow sites, React products and HubSpot themes. Scoped in writing, then shipped fast so you can run them
+              without us.
+            </p>
+            <div className="mt-[22px] flex gap-2">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="grid size-11 place-items-center rounded-full border border-haze/12 text-dim transition-colors duration-[180ms] ease-[ease] hover:border-ember hover:bg-ember hover:text-ember-ink"
+                >
+                  <Icon name={s.icon} className="size-[18px]" />
+                </a>
+              ))}
             </div>
-
-            {/* Explore */}
-            <nav aria-label="Footer sections">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Explore</span>
-              <ul className="mt-5 space-y-3.5">
-                {sectionLinks.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={handleSectionClick}
-                      className="text-sm font-medium text-foreground/75 transition-colors hover:text-accent"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            {/* Pages */}
-            <nav aria-label="Footer pages">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Pages</span>
-              <ul className="mt-5 space-y-3.5">
-                {pageLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm font-medium text-foreground/75 transition-colors hover:text-accent"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
 
-          <div className="footer-reveal mt-12 flex flex-col-reverse items-center gap-4 border-t border-border pt-7 md:flex-row md:justify-between">
-            <span className="text-xs text-muted">&copy; {new Date().getFullYear()} Kodo. All rights reserved.</span>
-            <span className="text-xs text-muted">Built in Ukraine · Available worldwide</span>
-          </div>
+          <nav aria-label="Footer sections" className="flex-[1_1_140px]">
+            <p className="k-label">Explore</p>
+            <ul className="mt-[18px] flex flex-col gap-1 text-[15px] font-medium text-dim">
+              {SECTIONS.map((s) => (
+                <li key={s.hash}>
+                  <a href={href(s.hash)} onClick={onClick} className={link}>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer pages" className="flex-[1_1_140px]">
+            <p className="k-label">Pages</p>
+            <ul className="mt-[18px] flex flex-col gap-1 text-[15px] font-medium text-dim">
+              {PAGES.map((p) => (
+                <li key={p.href}>
+                  <Link href={p.href} className={link}>
+                    {p.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="mt-11 flex flex-wrap justify-between gap-x-6 gap-y-2.5 border-t border-haze/8 pt-6 text-[13px] text-subtle">
+          <span>© {new Date().getFullYear()} Kodo. All rights reserved.</span>
+          <span>Built in Ukraine · Available worldwide</span>
         </div>
       </div>
     </footer>

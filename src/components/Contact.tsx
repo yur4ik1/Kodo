@@ -1,128 +1,102 @@
-"use client";
+import type { ReactNode } from "react";
+import Icon, { type IconName } from "./Icon";
+import ModalButton from "./ModalButton";
+import TrustChips from "./TrustChips";
+import { CONTACT, SOCIALS } from "@/lib/site";
 
-import { useCallback } from "react";
-import gsap from "gsap";
-import { useReveal } from "@/hooks/useReveal";
-import MagneticButton from "./MagneticButton";
-import AccentSurface from "./AccentSurface";
-import { trackEvent } from "@/lib/analytics";
-import { prefersReducedMotion } from "@/lib/motion";
-
-const trustPoints = ["No hidden fees", "24h first reply", "50+ projects delivered"];
-
-const socials = [
-  {
-    label: "Telegram",
-    href: "https://t.me/yur4ik_69",
-    path: "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z",
-  },
-  {
-    label: "WhatsApp",
-    href: "https://wa.me/380675455731",
-    path: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z",
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/yurii-kachan-37919a224/",
-    path: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
-  },
+const DIRECT: { label: string; href: string; icon: IconName; external: boolean }[] = [
+  ...SOCIALS.map((s) => ({ ...s, external: true })),
+  { label: "Email", href: `mailto:${CONTACT.email}`, icon: "mail", external: false },
 ];
 
-export default function Contact() {
-  const onReveal = useCallback((el: HTMLElement) => {
-    if (prefersReducedMotion()) return;
-    gsap.fromTo(
-      el.querySelector(".contact-box"),
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }
-    );
-    gsap.fromTo(
-      el.querySelectorAll(".contact-el"),
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out", delay: 0.15 }
-    );
-  }, []);
+const PROMISES = ["No hidden fees", "24h first reply", "50+ projects delivered"];
 
-  const ref = useReveal(onReveal, 0.1);
-
+/* Closing CTA panel with starfield and horizon. Homepage copy by default;
+   service pages and posts reuse it with their own heading. */
+export default function Contact({
+  id = "contact",
+  eyebrow = "Get in touch",
+  title = "Let’s build something that actually works",
+  lead = "From $500. Turnkey design and build, or dev-only from your handoff. First reply within 24 hours, no calls required.",
+  section = "contact",
+  direct = true,
+}: {
+  id?: string;
+  eyebrow?: string;
+  title?: ReactNode;
+  lead?: ReactNode;
+  /** analytics section name for the CTAs */
+  section?: string;
+  /** show the "Or reach out directly" channels */
+  direct?: boolean;
+}) {
   return (
-    <section ref={ref} id="contact" className="py-24 md:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <AccentSurface className="contact-box" innerClassName="text-center mx-auto max-w-2xl">
-          <div className="contact-el mb-5 flex justify-center">
-            <span className="kicker">Get in touch</span>
-          </div>
-
-          <h2 className="contact-el text-4xl md:text-5xl font-bold tracking-[-0.02em] leading-[1.05] text-balance mb-4">
-            Let&apos;s build something that actually works
+    <div className="px-[clamp(8px,1.4vw,18px)]">
+      <section
+        id={id}
+        aria-labelledby={`${id}-title`}
+        className="k-panel scroll-mt-3 px-[clamp(16px,4vw,48px)] pt-[clamp(88px,11vw,150px)] pb-[clamp(150px,16vw,220px)] text-center"
+      >
+        <canvas data-stars aria-hidden="true" className="pointer-events-none absolute inset-0 z-[-1] size-full" />
+        <div aria-hidden="true" className="k-horizon top-[calc(100%_-_120px)] z-[-1] rotate-3" />
+        <div
+          aria-hidden="true"
+          className="absolute top-[20%] right-[-4%] z-[-1] h-px w-[34%] origin-right rotate-[-24deg] bg-[linear-gradient(90deg,transparent,rgba(255,130,70,.85)_40%,transparent)] shadow-[0_0_16px_rgba(255,130,70,.5)]"
+        />
+        <div className="mx-auto flex max-w-[860px] flex-col items-center">
+          <span data-reveal="0" className="k-eyebrow bg-haze/6">
+            {eyebrow}
+          </span>
+          <h2
+            id={`${id}-title`}
+            data-reveal="1"
+            className="mt-6 bg-[linear-gradient(180deg,#fffaf6_30%,#cdb6a7_120%)] bg-clip-text pb-[.06em] text-[clamp(40px,7vw,96px)] leading-none font-semibold tracking-[-0.048em] text-balance text-transparent"
+          >
+            {title}
           </h2>
-
-          <p className="contact-el text-lg text-muted leading-relaxed text-pretty mb-9">
-            From $500. Turnkey design and build, or dev-only from your handoff — first reply within 24 hours, no calls required.
+          <p data-reveal="2" className="mt-5 max-w-[36rem] text-[clamp(16px,1.5vw,19px)] leading-[1.6] text-pretty text-lead">
+            {lead}
           </p>
-
-          <div className="contact-el flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
-            <MagneticButton className="w-full sm:w-auto">
-              <button
-                onClick={() => {
-                  trackEvent("click_get_audit", { section: "contact" });
-                  window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "audit" } }));
-                }}
-                className="btn-ink group/btn h-12 px-7 text-base w-full cursor-pointer active:scale-[0.98]"
-              >
-                Get a free audit
-                <svg className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-                </svg>
-              </button>
-            </MagneticButton>
-            <MagneticButton className="w-full sm:w-auto">
-              <button
-                onClick={() => {
-                  trackEvent("click_start_project", { section: "contact" });
-                  window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
-                }}
-                className="inline-flex items-center justify-center h-12 px-7 text-base font-semibold rounded-full border border-border bg-card/50 hover:bg-card text-foreground transition-colors active:scale-[0.98] cursor-pointer w-full"
-              >
-                Start your project
-              </button>
-            </MagneticButton>
+          <div data-reveal="3" className="mt-9 flex flex-wrap justify-center gap-3">
+            <ModalButton
+              mode="audit"
+              magnetic
+              track={["click_get_audit", { section }]}
+              className="k-btn k-btn-sun k-btn-sun-glow h-14 px-[30px] text-[16px]"
+            >
+              Get a free audit
+              <Icon name="arrow-right" className="size-4" />
+            </ModalButton>
+            <ModalButton magnetic track={["click_start_project", { section }]} className="k-btn k-btn-cream h-14 px-7 text-[16px]">
+              Start your project
+            </ModalButton>
           </div>
-
-          <div className="contact-el flex flex-wrap items-center justify-center gap-2.5 mb-10">
-            {trustPoints.map((label) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-surface text-sm font-medium text-foreground/70"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden />
-                {label}
-              </span>
-            ))}
+          <div data-reveal="4" className="mt-[26px]">
+            <TrustChips items={PROMISES} />
           </div>
-
-          <div className="contact-el flex flex-col items-center gap-4">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Or reach out directly</span>
-            <div className="flex items-center justify-center gap-3">
-              {socials.map((s) => (
-                <MagneticButton key={s.label} strength={0.3}>
+          {direct && (
+            <>
+              <p data-reveal="5" className="k-label mt-[34px] mb-3">
+                Or reach out directly
+              </p>
+              <div data-reveal="5" className="flex flex-wrap justify-center gap-2.5">
+                {DIRECT.map((d) => (
                   <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 rounded-full border border-border bg-card text-foreground/70 hover:text-accent hover:border-accent/40 flex items-center justify-center transition-colors"
-                    aria-label={s.label}
+                    key={d.label}
+                    href={d.href}
+                    {...(d.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    data-magnetic
+                    className="k-btn k-btn-ghost h-[50px] border-haze/14 px-5 text-[15px] hover:border-haze/26"
                   >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                      <path d={s.path} />
-                    </svg>
+                    <Icon name={d.icon} className="size-[17px]" />
+                    {d.label}
                   </a>
-                </MagneticButton>
-              ))}
-            </div>
-          </div>
-        </AccentSurface>
-      </div>
-    </section>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }
