@@ -108,98 +108,100 @@ export default function Hero({ t }: { t: Dict["home"]["hero"] }) {
           </p>
         </div>
 
-        <div
-          data-intro="4"
-          className="relative mx-auto mt-[clamp(48px,7vw,88px)] min-h-[clamp(500px,56vw,580px)] w-full max-w-[1040px] pb-2 mask-[linear-gradient(to_bottom,#000_64%,transparent_100%)]"
-        >
-          <div aria-hidden="true" className="k-horizon top-[30%] rotate-[-4deg]" />
+        <div data-intro="4" className="relative mt-[clamp(48px,7vw,88px)]">
+          {/* Horizon spans the whole panel: outside the stage, whose mask would crop it to the 1040px column */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-[calc(30%_-_240px)] left-1/2 -ml-[600px] h-[280px] w-[1200px] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(255,106,43,.3),transparent_70%)]"
-          />
-
-          <div aria-hidden="true" className="absolute top-[15%] left-0 z-[1] w-[min(330px,58%)]">
-            <div data-depth="0.5" className={depthLayer}>
-              <div className="origin-top-right rotate-[-8deg]">
-                <ShotCard src="/portfolio/pcp.webp" domain="prompt-copilot.ai" title="Prompt Copilot" tag={t.shotTags[0]} />
-              </div>
-            </div>
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 mask-[linear-gradient(to_bottom,#000_64%,transparent_100%)]"
+          >
+            <div className="k-horizon top-[30%] rotate-[-4deg]" />
+            <div className="absolute top-[calc(30%_-_240px)] left-1/2 -ml-[600px] h-[280px] w-[1200px] bg-[radial-gradient(50%_100%_at_50%_100%,rgba(255,106,43,.3),transparent_70%)]" />
           </div>
 
-          <div aria-hidden="true" className="absolute top-[9%] right-0 z-[1] w-[min(330px,58%)]">
-            <div data-depth="0.7" className={depthLayer}>
-              <div className="origin-top-left rotate-[7deg]">
-                <ShotCard src="/portfolio/ninjable.webp" domain="ninjable.io" title="Ninjable" tag={t.shotTags[1]} />
-              </div>
-            </div>
-          </div>
-
-          {/* In flow: a taller card (longer copy, narrow phones) grows the stage instead of spilling past the panel */}
-          <div className="relative z-[3] mx-auto w-[min(372px,84%)]">
-            <div data-depth="1" className={depthLayer}>
-              <div className="rounded-[28px] border border-[rgba(255,176,128,.35)] bg-[linear-gradient(172deg,#dc6431_0%,#b64b22_28%,#6a3120_58%,#291c17_100%)] p-[22px] text-left shadow-[0_44px_100px_-34px_rgba(0,0,0,.85),0_0_60px_-20px_rgba(255,106,43,.55),inset_0_1px_0_rgba(255,255,255,.3)]">
-                <div className="flex items-center justify-between gap-2.5">
-                  <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#ffe9dc]">
-                    <span aria-hidden="true" className="size-[7px] rounded-[2px] bg-sun" />
-                    {t.featured}
-                  </span>
-                  <span className="inline-flex h-6 items-center rounded-full bg-sun px-2.5 text-[11px] font-semibold text-ink">
-                    {t.score}
-                  </span>
+          <div className="relative mx-auto min-h-[clamp(500px,56vw,580px)] w-full max-w-[1040px] pb-2 mask-[linear-gradient(to_bottom,#000_64%,transparent_100%)]">
+            <div aria-hidden="true" className="absolute top-[15%] left-0 z-[1] w-[min(330px,58%)]">
+              <div data-depth="0.5" className={depthLayer}>
+                <div className="origin-top-right rotate-[-8deg]">
+                  <ShotCard src="/portfolio/pcp.webp" domain="prompt-copilot.ai" title="Prompt Copilot" tag={t.shotTags[0]} />
                 </div>
-                <p className="mt-[18px] text-[32px] leading-[1.02] font-semibold tracking-[-0.04em] text-white">SimplyNode</p>
-                <p className="mt-2 text-[14px] leading-[1.45] text-[rgba(255,241,232,.9)]">{t.caseText}</p>
-                <div className="mt-5 flex gap-7">
-                  <div>
-                    <p className="text-[32px] leading-none font-semibold tracking-[-0.045em] tabular-nums">
-                      ~<span data-count="700">700</span>
-                    </p>
-                    <p className="mt-1.5 text-[12px] text-[rgba(255,236,226,.82)]">{t.statPages}</p>
-                  </div>
-                  <div>
-                    <p className="text-[32px] leading-none font-semibold tracking-[-0.045em] tabular-nums">
-                      37→<span data-count="90">90</span>+
-                    </p>
-                    <p className="mt-1.5 text-[12px] text-[rgba(255,236,226,.82)]">{t.statSpeed}</p>
-                  </div>
-                </div>
-                <a
-                  href="#case-simplynode"
-                  className="mt-5 flex h-[46px] items-center justify-center gap-2 rounded-full bg-cream text-[15px] font-semibold text-ink transition-colors duration-[180ms] ease-[ease] hover:bg-white"
-                >
-                  {t.viewCase}
-                  <Icon name="arrow-down" className="size-[15px]" />
-                </a>
-                <ul className="mt-[18px] flex flex-col gap-2.5 border-t border-haze/14 pt-4 text-[13px] leading-[1.4] text-[rgba(255,241,232,.92)]">
-                  {t.points.map((p) => (
-                    <li key={p} className="flex gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[5px] h-[5px] w-[9px] flex-none -rotate-45 border-b-[1.6px] border-l-[1.6px] border-sun"
-                      />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
-          </div>
 
-          {CHIPS.map((c) => (
-            <div
-              key={c.label}
-              aria-hidden="true"
-              data-depth={c.depth}
-              className={`absolute z-[4] hidden nav:block ${c.pos} ${depthLayer}`}
-            >
-              <span
-                className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold shadow-[0_14px_30px_-12px_rgba(0,0,0,.6)] ${c.tone}`}
+            <div aria-hidden="true" className="absolute top-[9%] right-0 z-[1] w-[min(330px,58%)]">
+              <div data-depth="0.7" className={depthLayer}>
+                <div className="origin-top-left rotate-[7deg]">
+                  <ShotCard src="/portfolio/ninjable.webp" domain="ninjable.io" title="Ninjable" tag={t.shotTags[1]} />
+                </div>
+              </div>
+            </div>
+
+            {/* In flow: a taller card (longer copy, narrow phones) grows the stage instead of spilling past the panel */}
+            <div className="relative z-[3] mx-auto w-[min(372px,84%)]">
+              <div data-depth="1" className={depthLayer}>
+                <div className="rounded-[28px] border border-[rgba(255,176,128,.35)] bg-[linear-gradient(172deg,#dc6431_0%,#b64b22_28%,#6a3120_58%,#291c17_100%)] p-[22px] text-left shadow-[0_44px_100px_-34px_rgba(0,0,0,.85),0_0_60px_-20px_rgba(255,106,43,.55),inset_0_1px_0_rgba(255,255,255,.3)]">
+                  <div className="flex items-center justify-between gap-2.5">
+                    <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#ffe9dc]">
+                      <span aria-hidden="true" className="size-[7px] rounded-[2px] bg-sun" />
+                      {t.featured}
+                    </span>
+                    <span className="inline-flex h-6 items-center rounded-full bg-sun px-2.5 text-[11px] font-semibold text-ink">
+                      {t.score}
+                    </span>
+                  </div>
+                  <p className="mt-[18px] text-[32px] leading-[1.02] font-semibold tracking-[-0.04em] text-white">SimplyNode</p>
+                  <p className="mt-2 text-[14px] leading-[1.45] text-[rgba(255,241,232,.9)]">{t.caseText}</p>
+                  <div className="mt-5 flex gap-7">
+                    <div>
+                      <p className="text-[32px] leading-none font-semibold tracking-[-0.045em] tabular-nums">
+                        ~<span data-count="700">700</span>
+                      </p>
+                      <p className="mt-1.5 text-[12px] text-[rgba(255,236,226,.82)]">{t.statPages}</p>
+                    </div>
+                    <div>
+                      <p className="text-[32px] leading-none font-semibold tracking-[-0.045em] tabular-nums">
+                        37→<span data-count="90">90</span>+
+                      </p>
+                      <p className="mt-1.5 text-[12px] text-[rgba(255,236,226,.82)]">{t.statSpeed}</p>
+                    </div>
+                  </div>
+                  <a
+                    href="#case-simplynode"
+                    className="mt-5 flex h-[46px] items-center justify-center gap-2 rounded-full bg-cream text-[15px] font-semibold text-ink transition-colors duration-[180ms] ease-[ease] hover:bg-white"
+                  >
+                    {t.viewCase}
+                    <Icon name="arrow-down" className="size-[15px]" />
+                  </a>
+                  <ul className="mt-[18px] flex flex-col gap-2.5 border-t border-haze/14 pt-4 text-[13px] leading-[1.4] text-[rgba(255,241,232,.92)]">
+                    {t.points.map((p) => (
+                      <li key={p} className="flex gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-[5px] h-[5px] w-[9px] flex-none -rotate-45 border-b-[1.6px] border-l-[1.6px] border-sun"
+                        />
+                        <span>{p}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {CHIPS.map((c) => (
+              <div
+                key={c.label}
+                aria-hidden="true"
+                data-depth={c.depth}
+                className={`absolute z-[4] hidden nav:block ${c.pos} ${depthLayer}`}
               >
-                <Icon name={c.icon} className="size-4" />
-                {c.label}
-              </span>
-            </div>
-          ))}
+                <span
+                  className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold shadow-[0_14px_30px_-12px_rgba(0,0,0,.6)] ${c.tone}`}
+                >
+                  <Icon name={c.icon} className="size-4" />
+                  {c.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>
