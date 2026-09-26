@@ -2,17 +2,21 @@ import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
 import Icon from "@/components/Icon";
+import { getDict } from "@/i18n";
 import { getAllPosts } from "@/lib/blog";
 
 const posts = getAllPosts();
+const t = getDict("en");
 
 const dateFmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 export default function BlogPage() {
   return (
-    <SiteShell>
+    <SiteShell locale="en" chrome={t.chrome}>
       <PageHero
         crumbs={[{ label: "Blog" }]}
+        crumbHome={{ label: t.chrome.breadcrumbs.home, href: "/" }}
+        crumbLabel={t.chrome.breadcrumbs.label}
         eyebrow="Blog"
         title="Insights on web development, AI tools, and building for startups."
         size="md"

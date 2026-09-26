@@ -28,18 +28,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: "article",
       url: `/blog/${post.slug}`,
+      locale: "en_US",
       title: `${post.title} | Kodo`,
       description: post.description,
       publishedTime: post.date,
-      authors: ["Kodo Agency"],
+      authors: ["Yurii Kachan"],
       tags: post.tags,
-      images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: post.title }],
+      images: [{ url: "/og/kodo-en.png", width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | Kodo`,
       description: post.description,
-      images: ["/kodo-gradient-bg.png"],
+      images: ["/og/kodo-en.png"],
     },
   };
 }
@@ -58,11 +59,11 @@ export default async function Layout({ params, children }: Props) {
         headline: post.title,
         description: post.description,
         datePublished: post.date,
-        author: { "@id": "https://kodo.build/#organization" },
+        author: { "@id": "https://kodo.build/#founder" },
         publisher: { "@id": "https://kodo.build/#organization" },
         url: `https://kodo.build/blog/${post.slug}`,
         keywords: post.tags.join(", "),
-        image: "https://kodo.build/kodo-gradient-bg.png",
+        image: "https://kodo.build/og/kodo-en.png",
       },
       {
         "@type": "BreadcrumbList",

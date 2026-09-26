@@ -4,6 +4,7 @@ import Icon from "./Icon";
 import ModalButton from "./ModalButton";
 import SectionHead from "./SectionHead";
 import SectionLink from "./SectionLink";
+import type { Dict } from "@/i18n/en";
 
 /* Building blocks for the Webflow / React / HubSpot pages, in the homepage
    design language. Shared sections (Process, Pricing, FAQ, Contact) come
@@ -11,7 +12,7 @@ import SectionLink from "./SectionLink";
 
 const section = "mx-auto max-w-[1200px] scroll-mt-[84px] px-[clamp(16px,4vw,40px)]";
 
-export function ServiceActions({ track }: { track: string }) {
+export function ServiceActions({ track, t }: { track: string; t: Dict["service"] }) {
   return (
     <div className="flex flex-wrap justify-center gap-3">
       <ModalButton
@@ -19,11 +20,11 @@ export function ServiceActions({ track }: { track: string }) {
         track={["click_start_project", { section: track }]}
         className="k-btn k-btn-sun k-btn-sun-glow h-14 px-[30px] text-[16px]"
       >
-        Start a project
+        {t.start}
         <Icon name="arrow-right" className="size-4" />
       </ModalButton>
       <SectionLink hash="#work" data-magnetic className="k-btn k-btn-ghost h-14 px-7 text-[16px]">
-        See our work
+        {t.work}
       </SectionLink>
       <ModalButton
         mode="audit"
@@ -31,7 +32,7 @@ export function ServiceActions({ track }: { track: string }) {
         track={["click_free_audit", { section: track }]}
         className="k-btn k-btn-cream h-14 px-7 text-[16px]"
       >
-        Get a free audit
+        {t.audit}
       </ModalButton>
     </div>
   );
@@ -39,12 +40,12 @@ export function ServiceActions({ track }: { track: string }) {
 
 export function FeatureGrid({
   id = "features",
-  eyebrow = "What you get",
+  eyebrow,
   title,
   items,
 }: {
   id?: string;
-  eyebrow?: string;
+  eyebrow: string;
   title: ReactNode;
   items: { title: string; description: string }[];
 }) {
@@ -116,12 +117,12 @@ export function Checklist({
 /* Case study cards linking to live sites */
 export function CaseGrid({
   id = "cases",
-  eyebrow = "Case study",
+  eyebrow,
   title,
   items,
 }: {
   id?: string;
-  eyebrow?: string;
+  eyebrow: string;
   title: ReactNode;
   items: readonly { title: string; body: string; tags: readonly string[]; href: string; cta: string }[];
 }) {
@@ -160,7 +161,7 @@ export function CaseGrid({
 /* One featured case on the ember card */
 export function CaseFeature({
   id = "case",
-  badge = "Case study",
+  badge,
   title,
   body,
   tags = [],
@@ -168,7 +169,7 @@ export function CaseFeature({
   cta,
 }: {
   id?: string;
-  badge?: string;
+  badge: string;
   title: ReactNode;
   body?: ReactNode;
   tags?: string[];

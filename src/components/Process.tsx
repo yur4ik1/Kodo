@@ -4,39 +4,24 @@ import ModalButton from "./ModalButton";
 
 export type ProcessStep = { title: string; text: string; icon?: IconName };
 
-const HOME_STEPS: ProcessStep[] = [
-  { icon: "search", title: "Quick audit", text: "We analyze your needs and current setup." },
-  { icon: "file-text", title: "Clear plan", text: "Written scope: UX/UI if needed, build, milestones and revision rounds." },
-  {
-    icon: "pen-tool",
-    title: "Design & build",
-    text: "UI/UX when required, then implementation. Performance and conversion stay non-negotiable.",
-  },
-  { icon: "rocket", title: "Launch", text: "Your site or product goes live: documented, tested and ready to perform." },
-  { icon: "wrench", title: "Support", text: "We stay with you if needed: updates, fixes and new features on a retainer." },
-];
-
-const HOME_NOTE = (
-  <>
-    <strong className="font-semibold text-cream">What you can expect:</strong> a first substantive reply within 24 hours on
-    business days, scope and deliverables in writing before we invoice, and revision rounds exactly as agreed.
-  </>
-);
-
-/* Sticky intro + numbered steps. Homepage copy by default; service pages pass their own. */
+/* Sticky intro + numbered steps (icons optional). */
 export default function Process({
   id = "process",
-  title = "Async by default. No meeting theatre.",
-  lead = "Clear steps, fast execution and zero unnecessary complexity. Updates come as Notion notes and Loom videos, so you always know what’s happening without scheduling calls.",
-  note = HOME_NOTE,
-  steps = HOME_STEPS,
+  eyebrow,
+  title,
+  lead,
+  note,
+  steps,
+  cta,
   section = "process",
 }: {
   id?: string;
-  title?: ReactNode;
-  lead?: ReactNode;
+  eyebrow: string;
+  title: ReactNode;
+  lead: ReactNode;
   note?: ReactNode;
-  steps?: ProcessStep[];
+  steps: ProcessStep[];
+  cta: string;
   /** analytics section name for the CTA */
   section?: string;
 }) {
@@ -50,7 +35,7 @@ export default function Process({
         {/* Sticky only while the columns sit side by side */}
         <div className="max-w-[440px] min-w-0 flex-[1_1_320px] min-[900px]:sticky min-[900px]:top-[110px]">
           <span data-reveal="0" className="k-eyebrow">
-            Process
+            {eyebrow}
           </span>
           <h2 id={`${id}-title`} data-reveal="1" className="k-title mt-5 text-[clamp(34px,4.8vw,58px)]">
             {title}
@@ -72,7 +57,7 @@ export default function Process({
             track={["click_start_project", { section }]}
             className="k-btn k-btn-sun mt-6 h-[52px] px-6 text-[15px]"
           >
-            Start a project
+            {cta}
             <Icon name="arrow-right" className="size-[15px]" />
           </ModalButton>
         </div>

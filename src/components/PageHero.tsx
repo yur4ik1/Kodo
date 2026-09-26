@@ -6,6 +6,8 @@ import Breadcrumbs, { type BreadcrumbItem } from "./Breadcrumbs";
    phrase in <span className="k-text-fire">…</span> inside the title. */
 export default function PageHero({
   crumbs,
+  crumbHome,
+  crumbLabel,
   eyebrow,
   title,
   lead,
@@ -14,6 +16,8 @@ export default function PageHero({
   horizon = true,
 }: {
   crumbs: BreadcrumbItem[];
+  crumbHome: BreadcrumbItem;
+  crumbLabel: string;
   eyebrow?: string;
   title: ReactNode;
   lead?: ReactNode;
@@ -40,7 +44,7 @@ export default function PageHero({
 
         <div className="mx-auto flex max-w-[980px] flex-col items-center">
           <div data-intro="0">
-            <Breadcrumbs items={crumbs} />
+            <Breadcrumbs items={crumbs} home={crumbHome} label={crumbLabel} />
           </div>
           {eyebrow && (
             <div

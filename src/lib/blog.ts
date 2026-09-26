@@ -11,40 +11,38 @@ export interface BlogPost {
 export const posts: BlogPost[] = [
   {
     slug: "soax-case-study",
-    title:
-      "How we migrated SOAX from HubSpot to Next.js and made it 3x faster",
+    title: "How SOAX moved its marketing site from HubSpot to Next.js",
     description:
-      "A deep dive into how we rebuilt SOAX's marketing site from HubSpot to Next.js - cutting load times by 3x and boosting conversion rates.",
+      "How SOAX's marketing site moved off HubSpot onto Next.js with a headless CMS - a rebuild our founder led as SOAX's developer, before Kodo.",
     date: "2026-03-15",
-    readingTime: "5 min",
-    tags: ["Case Study", "Next.js", "Performance"],
+    readingTime: "4 min",
+    tags: ["Case Study", "Next.js", "Migration"],
     content: `
-<h2>The challenge</h2>
-<p>SOAX had been running their marketing site on HubSpot for years. It worked - but barely. Pages took 6-8 seconds to load, the design felt dated, and every small change required navigating a maze of HubSpot modules. Their team was spending more time fighting the CMS than shipping content.</p>
-<p>They came to us with a clear goal: <strong>rebuild the entire site on a modern stack, make it fast, and make it easy to maintain.</strong></p>
+<p><strong>A note up front:</strong> this rebuild happened before Kodo existed. Our founder, Yurii Kachan, led it as SOAX’s developer, so read it as a founder’s project rather than studio work.</p>
 
-<h2>What we built</h2>
+<h2>The challenge</h2>
+<p>SOAX had been running their marketing site on HubSpot for years. It worked - but barely. Pages were slow, the design felt dated, and every small change meant navigating a maze of HubSpot modules. The team was spending more time fighting the CMS than shipping content.</p>
+<p>The goal was clear: <strong>rebuild the site on a modern stack, make it fast, and make it easy to maintain.</strong></p>
+
+<h2>What was built</h2>
 <ul>
 <li>A fully custom Next.js marketing site with server-side rendering and static generation where it made sense</li>
 <li>A headless CMS integration so the marketing team could still edit content without touching code</li>
-<li>Optimized image pipeline with next/image and automatic WebP conversion</li>
-<li>Custom analytics dashboard to track performance improvements in real time</li>
-<li>Responsive design system built from scratch - mobile-first, conversion-focused</li>
+<li>An optimized image pipeline with next/image and automatic WebP conversion</li>
+<li>A responsive design system built from scratch - mobile-first, conversion-focused</li>
 </ul>
 
-<h2>The result</h2>
+<h2>What changed</h2>
 <ul>
-<li><strong>3x faster page load</strong> - average load time dropped from 6.2s to 1.8s</li>
-<li><strong>42% increase in organic traffic</strong> within 3 months of launch</li>
-<li><strong>28% improvement in conversion rate</strong> on key landing pages</li>
-<li><strong>Core Web Vitals all green</strong> - LCP under 2s, CLS near zero, INP under 100ms</li>
-<li><strong>Content publishing time cut by 80%</strong> - from hours to minutes</li>
+<li><strong>Faster pages</strong> on a static-first Next.js front end instead of heavy HubSpot templates</li>
+<li><strong>A publishing flow the marketing team could run on their own</strong>, without waiting on developers</li>
+<li><strong>A cleaner codebase and design system</strong> that is easier to extend than the old module setup</li>
 </ul>
 
 <h2>Tech stack used</h2>
-<p>Next.js 14 with App Router, Tailwind CSS, Framer Motion for animations, Sanity as the headless CMS, Vercel for hosting with edge functions, and a custom CI/CD pipeline for preview deployments on every PR.</p>
+<p>Next.js 14 with App Router, Tailwind CSS, Framer Motion for animations, Sanity as the headless CMS, Vercel for hosting with edge functions, and a CI/CD pipeline with preview deployments on every PR.</p>
 
-<p>If your site is slow, outdated, or stuck on a platform that's holding you back - <strong>we can help.</strong> We've done it before, and we'd love to do it for you. <strong>Reach out and let's talk about your project.</strong></p>
+<p>If your site is slow, outdated, or stuck on a platform that's holding you back, this is exactly the kind of migration Kodo takes on now. <strong>Reach out and let's talk about your project.</strong></p>
 `,
   },
   {

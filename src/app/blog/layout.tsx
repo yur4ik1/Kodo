@@ -19,17 +19,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/blog",
+    locale: "en_US",
     title: "Blog | Kodo",
     description:
       "Case studies and guides: Webflow, HubSpot, Next.js, performance, and product shipping.",
-    images: [{ url: "/kodo-gradient-bg.png", width: 1200, height: 630, alt: "Kodo Blog" }],
+    images: [{ url: "/og/kodo-en.png", width: 1200, height: 630, alt: "Kodo Blog" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog | Kodo",
     description:
       "Design, engineering, and shipping for startups.",
-    images: ["/kodo-gradient-bg.png"],
+    images: ["/og/kodo-en.png"],
   },
 };
 

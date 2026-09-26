@@ -2,25 +2,26 @@
 
 import { useState, type ReactNode } from "react";
 import Icon from "./Icon";
+import { useLocale } from "./LocaleProvider";
 import ModalButton from "./ModalButton";
-import { HOME_FAQ } from "@/lib/site";
 
-/* Accordion; the first answer starts open. Homepage questions by default.
-   Emits its own FAQPage JSON-LD, so the schema always matches what's shown. */
+/* Accordion; the first answer starts open. Emits its own FAQPage JSON-LD,
+   so the schema always matches what's shown. */
 export default function FAQ({
   id = "faq",
-  title = "Common questions",
-  lead = "Pricing, timelines, and how we run design and development engagements.",
-  items = HOME_FAQ,
+  title,
+  lead,
+  items,
   section = "after_faq",
 }: {
   id?: string;
-  title?: ReactNode;
+  title: ReactNode;
   lead?: ReactNode;
-  items?: { q: string; a: string }[];
+  items: { q: string; a: string }[];
   /** analytics section name for the CTA */
   section?: string;
 }) {
+  const ui = useLocale().t.faq;
   const [open, setOpen] = useState(0);
   const jsonLd = {
     "@context": "https://schema.org",
@@ -38,7 +39,7 @@ export default function FAQ({
       <div className="flex flex-wrap items-start gap-[clamp(28px,5vw,72px)]">
         <div className="max-w-[420px] min-w-0 flex-[1_1_280px]">
           <span data-reveal="0" className="k-eyebrow">
-            FAQ
+            {ui.eyebrow}
           </span>
           <h2 id={`${id}-title`} data-reveal="1" className="k-title mt-5 text-[clamp(34px,4.6vw,56px)]">
             {title}
@@ -53,7 +54,7 @@ export default function FAQ({
             track={["click_start_project", { section }]}
             className="k-btn k-btn-cream mt-6 h-[50px] px-[22px] text-[15px]"
           >
-            Still have questions? Let’s talk
+            {ui.cta}
           </ModalButton>
         </div>
 

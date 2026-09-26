@@ -3,41 +3,38 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Icon, { type IconName } from "./Icon";
+import LangSwitch from "./LangSwitch";
+import { useLocale } from "./LocaleProvider";
 import Logo from "./Logo";
 import { lockScroll } from "./SmoothScroll";
 import { useSectionNav } from "@/hooks/useSectionNav";
+import { localePath } from "@/i18n/config";
 import { trackEvent } from "@/lib/analytics";
 import { prefersReducedMotion } from "@/lib/motion";
 import { openContactModal, SERVICE_PAGES, SOCIALS } from "@/lib/site";
-
-const NAV_SECTIONS = [
-  { hash: "#work", label: "Work" },
-  { hash: "#process", label: "Process" },
-  { hash: "#pricing", label: "Pricing" },
-];
-
-const NAV_PAGES = [
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
-];
-
-const MOBILE_SECTIONS = [
-  { hash: "#services", label: "Services" },
-  ...NAV_SECTIONS,
-  { hash: "#faq", label: "FAQ" },
-];
 
 const navItem =
   "flex h-10 items-center rounded-full px-3.5 transition-colors duration-[180ms] ease-[ease] hover:bg-haze/7 hover:text-white";
 
 export default function Header() {
-  const { isHome, href, onClick } = useSectionNav();
+  const { locale, t } = useLocale();
+  const { isHome, home, href, onClick } = useSectionNav();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [svcOpen, setSvcOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const svcTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const sections = [
+    { hash: "#work", label: t.nav.work },
+    { hash: "#process", label: t.nav.process },
+  ];
+  const pages = [
+    { href: "/blog", label: t.nav.blog },
+    { href: localePath(locale, "/about"), label: t.nav.about },
+  ];
+  const servicePages = SERVICE_PAGES.map((p, i) => ({ ...p, href: localePath(locale, p.path), ...t.services[i] }));
 
   /* Scroll progress bar. At the very top the nav is a clear pill with a cream
      outline; once the page moves it fills with dense glass (as in the design). */
@@ -119,8 +116,13 @@ export default function Header() {
   };
 
   const mobileLinks: { label: string; href: string; icon: IconName; hash?: boolean }[] = [
-    ...MOBILE_SECTIONS.map((s) => ({ label: s.label, href: href(s.hash), icon: "arrow-right" as const, hash: true })),
-    ...NAV_PAGES.map((p) => ({ label: p.label, href: p.href, icon: "arrow-up-right" as const })),
+    ...[{ hash: "#services", label: t.nav.services }, ...sections, { hash: "#faq", label: t.nav.faq }].map((s) => ({
+      label: s.label,
+      href: href(s.hash),
+      icon: "arrow-right" as const,
+      hash: true,
+    })),
+    ...pages.map((p) => ({ label: p.label, href: p.href, icon: "arrow-up-right" as const })),
   ];
 
   return (
@@ -133,17 +135,17 @@ export default function Header() {
 
       <header className="pointer-events-none fixed inset-x-0 top-3 z-[60] flex justify-center px-3">
         <nav
-          aria-label="Main navigation"
+          aria-label={t.nav.label}
           className={`pointer-events-auto flex w-full max-w-[1160px] items-center justify-between gap-2.5 rounded-full border py-1.5 pr-1.5 pl-[18px] backdrop-blur-[16px] backdrop-saturate-140 transition-[background-color,border-color] duration-300 ease-[ease] ${
             scrolled ? "border-haze/13 bg-panel/88" : "border-cream bg-transparent"
           }`}
         >
           {isHome ? (
-            <a href="#top" aria-label="Kodo, home" className="flex min-h-11 items-center pr-1.5">
+            <a href="#top" aria-label={t.homeLabel} className="flex min-h-11 items-center pr-1.5">
               <Logo />
             </a>
           ) : (
-            <Link href="/" aria-label="Kodo, home" className="flex min-h-11 items-center pr-1.5">
+            <Link href={home} aria-label={t.homeLabel} className="flex min-h-11 items-center pr-1.5">
               <Logo />
             </Link>
           )}
@@ -157,7 +159,7 @@ export default function Header() {
                 aria-controls="svc-menu"
                 className={`${navItem} cursor-pointer gap-1.5`}
               >
-                Services
+                {t.nav.services}
                 <Icon
                   name="chevron-down"
                   className={`size-3.5 transition-transform duration-[220ms] ease-[ease] ${svcOpen ? "rotate-180" : ""}`}
@@ -166,7 +168,7 @@ export default function Header() {
               {svcOpen && (
                 <div id="svc-menu" className="absolute top-full -left-2 pt-2.5">
                   <ul className="min-w-[290px] rounded-[26px] border border-haze/10 bg-panel/97 p-2 shadow-[0_30px_70px_-24px_rgba(0,0,0,.8)]">
-                    {SERVICE_PAGES.map((p) => (
+                    {servicePages.map((p) => (
                       <li key={p.href}>
                         <Link
                           href={p.href}
@@ -187,14 +189,14 @@ export default function Header() {
                 </div>
               )}
             </li>
-            {NAV_SECTIONS.map((s) => (
+            {sections.map((s) => (
               <li key={s.hash}>
                 <a href={href(s.hash)} onClick={onClick} className={navItem}>
                   {s.label}
                 </a>
               </li>
             ))}
-            {NAV_PAGES.map((p) => (
+            {pages.map((p) => (
               <li key={p.href}>
                 <Link href={p.href} className={navItem}>
                   {p.label}
@@ -204,20 +206,26 @@ export default function Header() {
           </ul>
 
           <div className="flex items-center gap-1.5">
+            <div className="hidden nav:block">
+              <LangSwitch />
+            </div>
+            <div className="nav:hidden">
+              <LangSwitch compact />
+            </div>
             <button
               type="button"
               data-magnetic
               onClick={() => startProject("header")}
               className="k-btn k-btn-sun k-btn-sun-nav hidden h-11 gap-2 px-5 text-[14px] whitespace-nowrap xs:flex"
             >
-              Start a project
+              {t.nav.start}
               <Icon name="arrow-right" className="size-3.5" />
             </button>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               className="grid size-11 cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/10 nav:hidden"
             >
               <Icon name={menuOpen ? "x" : "menu"} className="size-5" />
@@ -232,7 +240,7 @@ export default function Header() {
           data-lenis-prevent
           className="fixed inset-0 z-[55] flex flex-col overflow-auto bg-canvas px-6 pt-[92px] pb-7"
         >
-          <nav aria-label="Mobile navigation" className="flex-1">
+          <nav aria-label={t.nav.mobileLabel} className="flex-1">
             <ul>
               {mobileLinks.map((l) => (
                 <li key={l.label} data-mlink>
@@ -259,7 +267,7 @@ export default function Header() {
               ))}
             </ul>
             <ul data-mlink className="mt-5 flex flex-wrap gap-2">
-              {SERVICE_PAGES.map((p) => (
+              {servicePages.map((p) => (
                 <li key={p.href}>
                   <Link
                     href={p.href}
@@ -279,7 +287,7 @@ export default function Header() {
             onClick={() => startProject("mobile_menu")}
             className="k-btn k-btn-sun mt-7 h-14 w-full text-[16px]"
           >
-            Start a project
+            {t.nav.start}
             <Icon name="arrow-right" className="size-4" />
           </button>
           <div data-mlink className="mt-[22px] flex items-center justify-between gap-3 text-[13px] text-subtle">

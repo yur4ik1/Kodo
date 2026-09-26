@@ -1,11 +1,11 @@
-const CLIENTS = ["SimplyNode", "SOAX", "God of Prompt", "Prompt Copilot", "Ninjable", "TIA", "Revol"];
+const CLIENTS = ["SimplyNode", "SOAX", "Prompt Copilot", "Ninjable", "TIA"];
 
 /* "Shipped for" marquee — three copies loop at -33.333% (see .k-marquee) */
-export default function Clients() {
+export default function Clients({ title }: { title: string }) {
   return (
     <section aria-labelledby="clients-title" className="flex flex-col items-center gap-5 pt-[clamp(36px,5vw,56px)]">
       <h2 id="clients-title" className="px-4 text-center text-[13px] font-medium tracking-[.08em] text-subtle uppercase">
-        Shipped for
+        {title}
       </h2>
       <ul className="sr-only">
         {CLIENTS.map((c) => (

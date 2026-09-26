@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
+import { useLocale } from "./LocaleProvider";
 import { isScrollLocked } from "./SmoothScroll";
 import { useDialog } from "@/hooks/useDialog";
 import { trackEvent } from "@/lib/analytics";
@@ -10,6 +11,7 @@ import { openContactModal } from "@/lib/site";
 /* ─── Exit-Intent / Timed Lead Capture Popup ─── */
 
 export default function ExitIntentPopup() {
+  const x = useLocale().t.exit;
   const [show, setShow] = useState(false);
   const dismissed = useRef(false);
   const shown = useRef(false);
@@ -85,7 +87,7 @@ export default function ExitIntentPopup() {
         <button
           type="button"
           onClick={handleDismiss}
-          aria-label="Close"
+          aria-label={x.close}
           className="absolute top-4 right-4 grid size-11 cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/12"
         >
           <Icon name="x" className="size-[18px]" />
@@ -96,15 +98,15 @@ export default function ExitIntentPopup() {
         </span>
 
         <h2 id="exit-title" className="mt-6 text-[28px] leading-[1.1] font-semibold tracking-[-0.035em]">
-          Before you go…
+          {x.title}
         </h2>
         <p className="mx-auto mt-3 max-w-sm text-[15px] leading-[1.55] text-pretty text-muted">
-          Get a <strong className="font-semibold text-cream">free website audit</strong>: we&apos;ll review your
-          site&apos;s performance, SEO and conversion potential. No strings attached.
+          {x.textBefore} <strong className="font-semibold text-cream">{x.textStrong}</strong>
+          {x.textAfter}
         </p>
 
         <button type="button" onClick={handleCTA} className="k-btn k-btn-sun k-btn-sun-glow mt-7 flex h-[52px] w-full text-[15px]">
-          Get my free audit
+          {x.cta}
           <Icon name="arrow-right" className="size-4" />
         </button>
         <button
@@ -112,7 +114,7 @@ export default function ExitIntentPopup() {
           onClick={handleDismiss}
           className="mt-4 cursor-pointer text-[14px] text-muted transition-colors duration-[180ms] ease-[ease] hover:text-cream"
         >
-          No thanks, I&apos;m just browsing
+          {x.dismiss}
         </button>
       </div>
     </div>
