@@ -2,17 +2,21 @@ import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
 import Contact from "@/components/Contact";
+import { getDict } from "@/i18n";
 import { getPost } from "@/lib/blog";
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
+  const t = getDict("en");
 
   return (
-    <SiteShell>
+    <SiteShell locale="en" chrome={t.chrome}>
       <PageHero
         crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
+        crumbHome={{ label: t.chrome.breadcrumbs.home, href: "/" }}
+        crumbLabel={t.chrome.breadcrumbs.label}
         title={post.title}
         size="md"
         horizon={false}
@@ -41,6 +45,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </article>
 
       <Contact
+        t={t.home.contact}
         eyebrow="Get started"
         title="Have a project in mind?"
         lead="Tell us about your idea - we'll get back to you with a clear plan and timeline within 24 hours."

@@ -1,108 +1,75 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
 import { prefersReducedMotion, canHover } from "@/lib/motion";
 
+const TARGETS = "a, button, [data-magnetic], input, textarea, [role='button']";
+
+/* Ember dot + trailing ring. The ring swells over interactive elements
+   (CSS transitions keyed off data-hover); hidden until the first mouse move. */
 export default function CustomCursor() {
   const rootRef = useRef<HTMLDivElement>(null);
   const dotWrapRef = useRef<HTMLDivElement>(null);
   const ringWrapRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion() || !canHover()) return;
+    const root = rootRef.current;
     const dotWrap = dotWrapRef.current;
     const ringWrap = ringWrapRef.current;
-    const ring = ringRef.current;
-    const dot = dotRef.current;
-    if (!dotWrap || !ringWrap || !ring || !dot) return;
+    if (prefersReducedMotion() || !canHover() || !root || !dotWrap || !ringWrap) return;
 
-    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const ringPos = { ...mouse, shown: false };
-    let isHovering = false;
+    const mouse = { x: 0, y: 0 };
+    const ring = { x: 0, y: 0 };
+    let hovering = false;
+    let shown = false;
     let raf = 0;
 
-    /* Wrapper carries position; the visual child carries centering + hover scale,
-       so GSAP's translate never fights the -translate-1/2 centering. */
-    const dotX = gsap.quickSetter(dotWrap, "x", "px");
-    const dotY = gsap.quickSetter(dotWrap, "y", "px");
+    /* The ring eases toward the pointer and parks once it has caught up */
+    const render = () => {
+      const k = hovering ? 0.24 : 0.16;
+      ring.x += (mouse.x - ring.x) * k;
+      ring.y += (mouse.y - ring.y) * k;
+      ringWrap.style.transform = `translate3d(${ring.x}px,${ring.y}px,0)`;
+      raf = Math.abs(mouse.x - ring.x) + Math.abs(mouse.y - ring.y) > 0.1 ? requestAnimationFrame(render) : 0;
+    };
 
-    const onMove = (e: MouseEvent) => {
-      if (!ringPos.shown) {
-        /* Hidden until the first real mouse move (touch / reduced motion never get here) */
-        ringPos.shown = true;
-        ringPos.x = e.clientX;
-        ringPos.y = e.clientY;
-        if (rootRef.current) rootRef.current.style.opacity = "1";
-      }
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
-      dotX(mouse.x);
-      dotY(mouse.y);
+      if (!shown) {
+        shown = true;
+        ring.x = mouse.x;
+        ring.y = mouse.y;
+        root.style.opacity = "1";
+      }
+      dotWrap.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
+      if (!raf) raf = requestAnimationFrame(render);
     };
 
-    const render = () => {
-      ringPos.x += (mouse.x - ringPos.x) * (isHovering ? 0.24 : 0.16);
-      ringPos.y += (mouse.y - ringPos.y) * (isHovering ? 0.24 : 0.16);
-      ringWrap.style.transform = `translate(${ringPos.x}px, ${ringPos.y}px)`;
-      raf = requestAnimationFrame(render);
+    const onOver = (e: PointerEvent) => {
+      const hit = e.target instanceof Element && !!e.target.closest(TARGETS);
+      if (hit === hovering) return;
+      hovering = hit;
+      root.toggleAttribute("data-hover", hit);
     };
 
-    const hoverTargets = "a, button, [data-magnetic], input, textarea, [role='button']";
-
-    const onEnter = () => {
-      isHovering = true;
-      gsap.to(ring, { width: 56, height: 56, borderWidth: 0, backgroundColor: "rgba(255,122,61,0.14)", duration: 0.3, ease: "power2.out" });
-      gsap.to(dot, { width: 4, height: 4, duration: 0.3, ease: "power2.out" });
-    };
-    const onLeave = () => {
-      isHovering = false;
-      gsap.to(ring, { width: 34, height: 34, borderWidth: 1.5, backgroundColor: "rgba(255,122,61,0)", duration: 0.3, ease: "power2.out" });
-      gsap.to(dot, { width: 8, height: 8, duration: 0.3, ease: "power2.out" });
-    };
-
-    const bind = (el: Element) => {
-      el.addEventListener("mouseenter", onEnter);
-      el.addEventListener("mouseleave", onLeave);
-    };
-    const unbind = (el: Element) => {
-      el.removeEventListener("mouseenter", onEnter);
-      el.removeEventListener("mouseleave", onLeave);
-    };
-
-    window.addEventListener("mousemove", onMove);
-    raf = requestAnimationFrame(render);
-    document.querySelectorAll(hoverTargets).forEach(bind);
-
-    const observer = new MutationObserver(() => {
-      document.querySelectorAll(hoverTargets).forEach((el) => {
-        unbind(el);
-        bind(el);
-      });
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
-      observer.disconnect();
-      document.querySelectorAll(hoverTargets).forEach(unbind);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
     };
   }, []);
 
   return (
-    <div ref={rootRef} className="pointer-events-none fixed inset-0 z-[9999] hidden opacity-0 md:block">
+    <div ref={rootRef} className="group pointer-events-none fixed inset-0 z-[9999] hidden opacity-0 md:block">
       <div ref={ringWrapRef} className="fixed top-0 left-0 will-change-transform">
-        <div
-          ref={ringRef}
-          className="rounded-full border-ember -translate-x-1/2 -translate-y-1/2"
-          style={{ width: 34, height: 34, borderWidth: 1.5, borderStyle: "solid" }}
-        />
+        <div className="size-[34px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-solid border-ember bg-[rgba(255,122,61,0)] transition-[width,height,border-width,background-color] duration-300 ease-[cubic-bezier(.33,1,.68,1)] group-data-[hover]:size-14 group-data-[hover]:border-0 group-data-[hover]:bg-[rgba(255,122,61,.14)]" />
       </div>
       <div ref={dotWrapRef} className="fixed top-0 left-0 will-change-transform">
-        <div ref={dotRef} className="w-2 h-2 rounded-full bg-ember -translate-x-1/2 -translate-y-1/2" />
+        <div className="size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember transition-[width,height] duration-300 ease-[cubic-bezier(.33,1,.68,1)] group-data-[hover]:size-1" />
       </div>
     </div>
   );

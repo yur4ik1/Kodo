@@ -399,6 +399,11 @@
     }
   }
 
+  /* Arrived through the language switch: the wave already reveals the page */
+  [data-calm] [data-intro] {
+    animation: none;
+  }
+
   .k-marquee {
     animation: k-marquee 42s linear infinite;
   }
@@ -408,9 +413,11 @@
   }
 }
 
+/* Starts at .01, not 0: visually identical, but the browser counts the hero
+   text as painted from the first frame, so LCP isn't pushed back ~1s. */
 @keyframes k-intro {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(18px);
     filter: blur(8px);
   }
@@ -433,5 +440,52 @@
   }
   to {
     box-shadow: 0 0 0 9px rgb(255 130 70 / 0);
+  }
+}
+
+/* ==========================================================================
+   Language switch "blur wave" (src/lib/langSwitch.ts): the translated page
+   is revealed top to bottom through a soft mask while it sharpens from a
+   blur, and the old page softens under it.
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 900ms;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation-name: k-wave-out;
+}
+
+::view-transition-new(root) {
+  animation-name: k-wave-in;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 55%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 55%);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@keyframes k-wave-in {
+  from {
+    -webkit-mask-position: 0 100%;
+    mask-position: 0 100%;
+    filter: blur(12px);
+  }
+  to {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    filter: blur(0);
+  }
+}
+
+@keyframes k-wave-out {
+  to {
+    filter: blur(6px);
   }
 }

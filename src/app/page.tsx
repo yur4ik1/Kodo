@@ -1,26 +1,16 @@
-import SiteShell from "@/components/SiteShell";
-import Hero from "@/components/Hero";
-import Clients from "@/components/Clients";
-import Services from "@/components/Services";
-import Work from "@/components/Work";
-import Studio from "@/components/Studio";
-import Process from "@/components/Process";
-import Pricing from "@/components/Pricing";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
+import type { Metadata } from "next";
+import HomeView from "@/views/HomeView";
+import { getDict, pageMetadata } from "@/i18n";
 
-export default function Home() {
-  return (
-    <SiteShell preloader exitIntent>
-      <Hero />
-      <Clients />
-      <Services />
-      <Work />
-      <Studio />
-      <Process />
-      <Pricing />
-      <FAQ />
-      <Contact />
-    </SiteShell>
-  );
+const m = getDict("en").home.meta;
+
+export const metadata: Metadata = pageMetadata("en", "/", {
+  title: m.title,
+  description: m.description,
+  ogDescription: m.ogDescription,
+  absoluteTitle: true,
+});
+
+export default function Page() {
+  return <HomeView locale="en" />;
 }

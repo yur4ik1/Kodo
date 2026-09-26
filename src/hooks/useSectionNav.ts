@@ -2,16 +2,20 @@
 
 import { useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useLocale } from "@/components/LocaleProvider";
+import { localePath } from "@/i18n/config";
 
-/* Homepage section links (#work, #pricing…). On the homepage they stay plain
-   anchors; from subpages they navigate to "/#section" and Next.js scrolls to
-   the section once the homepage has rendered. */
+/* Homepage section links (#work, #faq…) in the current language. On the
+   homepage they stay plain anchors; from subpages they navigate to
+   "/#section" (or "/uk#section") and Next.js scrolls once it has rendered. */
 export function useSectionNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const isHome = pathname === "/";
+  const { locale } = useLocale();
+  const home = localePath(locale, "/");
+  const isHome = pathname === home;
 
-  const href = useCallback((hash: string) => (isHome ? hash : `/${hash}`), [isHome]);
+  const href = useCallback((hash: string) => (isHome ? hash : `${home}${hash}`), [isHome, home]);
 
   /** before: runs first (e.g. closing the mobile menu); the scroll waits for it. */
   const onClick = useCallback(
@@ -23,11 +27,11 @@ export function useSectionNav() {
       if (isHome) {
         requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" }));
       } else {
-        router.push(`/${hash}`);
+        router.push(`${home}${hash}`);
       }
     },
-    [isHome, router]
+    [isHome, home, router]
   );
 
-  return { isHome, href, onClick };
+  return { isHome, home, href, onClick };
 }

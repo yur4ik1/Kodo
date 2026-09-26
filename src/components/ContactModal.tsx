@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon, { type IconName } from "./Icon";
+import { useLocale } from "./LocaleProvider";
 import { useDialog } from "@/hooks/useDialog";
 import { trackEvent } from "@/lib/analytics";
 import type { ModalMode } from "@/lib/site";
 
+/* Option values stay English (they reach the Telegram notification as-is);
+   visible labels come from dict.chrome.modal in the same order. */
 const TYPES = [
   "Landing page",
   "Multi-page site",
@@ -20,10 +23,10 @@ const BUDGETS = ["< $1,000", "$1,000 - $3,000", "$3,000 - $8,000", "$8,000+"];
 const PROBLEMS = ["Slow loading", "Low conversions", "Outdated design", "Not mobile friendly", "Other"];
 
 type Method = "email" | "whatsapp" | "telegram";
-const METHODS: { id: Method; label: string; icon: IconName }[] = [
-  { id: "email", label: "Email", icon: "mail" },
-  { id: "whatsapp", label: "WhatsApp", icon: "message-circle" },
-  { id: "telegram", label: "Telegram", icon: "send" },
+const METHODS: { id: Method; icon: IconName }[] = [
+  { id: "email", icon: "mail" },
+  { id: "whatsapp", icon: "message-circle" },
+  { id: "telegram", icon: "send" },
 ];
 
 type OpenDetail = { mode?: ModalMode; projectType?: string; budget?: string };
@@ -49,6 +52,7 @@ function Chip({ on, onPick, children, className = "" }: { on: boolean; onPick: (
 }
 
 export default function ContactModal() {
+  const m = useLocale().t.modal;
   const [mode, setMode] = useState<ModalMode | null>(null);
   const [type, setType] = useState("");
   const [budget, setBudget] = useState("");
@@ -100,12 +104,12 @@ export default function ContactModal() {
     const fd = new FormData(e.currentTarget);
     const v = (k: string) => String(fd.get(k) ?? "").trim();
     const fail = (msg: string) => setErr(msg);
-    if (!v("name")) return fail("Please add your name.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("Please enter a valid email.");
-    if (isAudit && !/\S+\.\S+/.test(v("website"))) return fail("Please add your website address.");
-    if (!isAudit && !v("brief")) return fail("Please add a short brief.");
-    if (method === "whatsapp" && !v("whatsapp")) return fail("Please add your WhatsApp number.");
-    if (method === "telegram" && !v("telegram")) return fail("Please add your Telegram username.");
+    if (!v("name")) return fail(m.errors.name);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail(m.errors.email);
+    if (isAudit && !/\S+\.\S+/.test(v("website"))) return fail(m.errors.website);
+    if (!isAudit && !v("brief")) return fail(m.errors.brief);
+    if (method === "whatsapp" && !v("whatsapp")) return fail(m.errors.whatsapp);
+    if (method === "telegram" && !v("telegram")) return fail(m.errors.telegram);
 
     const id = session.current;
     setSending(true);
@@ -131,7 +135,7 @@ export default function ContactModal() {
       trackEvent("form_submit", { mode, section: "contact_modal" });
       if (id === session.current) setSent(true);
     } catch {
-      if (id === session.current) setErr("Something went wrong. Try emailing us directly.");
+      if (id === session.current) setErr(m.errors.server);
     } finally {
       if (id === session.current) setSending(false);
     }
@@ -162,17 +166,15 @@ export default function ContactModal() {
         <div className="flex items-start justify-between gap-4 px-6 pt-6">
           <div className="min-w-0">
             <h2 id="m-title" className="text-[26px] font-semibold tracking-[-0.035em]">
-              {isAudit ? "Get a free audit" : "Start a project"}
+              {isAudit ? m.titleAudit : m.titleProject}
             </h2>
             <p className="mt-1.5 text-[14px] leading-normal text-pretty text-muted">
-              {isAudit
-                ? "Share your site. We’ll reply with what’s slowing it down and what to fix first."
-                : "Tell us the goal. We’ll reply within 24 hours with a written scope and a fixed quote."}
+              {isAudit ? m.subAudit : m.subProject}
             </p>
           </div>
           <button
             type="button"
-            aria-label="Close"
+            aria-label={m.close}
             onClick={close}
             className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/12"
           >
@@ -180,12 +182,12 @@ export default function ContactModal() {
           </button>
         </div>
 
-        <div role="group" aria-label="Request type" className="mx-6 mt-[18px] flex rounded-full border border-haze/8 bg-haze/5 p-1">
+        <div role="group" aria-label={m.requestType} className="mx-6 mt-[18px] flex rounded-full border border-haze/8 bg-haze/5 p-1">
           <button type="button" aria-pressed={!isAudit} onClick={() => switchMode("project")} className={seg(!isAudit)}>
-            Start a project
+            {m.tabProject}
           </button>
           <button type="button" aria-pressed={isAudit} onClick={() => switchMode("audit")} className={seg(isAudit)}>
-            Free audit
+            {m.tabAudit}
           </button>
         </div>
 
@@ -194,26 +196,26 @@ export default function ContactModal() {
             <span className="k-tile size-16 rounded-[22px] border-[rgba(255,130,70,.35)] bg-[linear-gradient(160deg,rgba(255,130,70,.3),rgba(255,106,43,.1))]">
               <Icon name="check" className="size-7" />
             </span>
-            <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em]">Message sent</h3>
-            <p className="mt-2 text-[15px] leading-normal text-muted">We’ll get back to you within 24 hours.</p>
+            <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em]">{m.sentTitle}</h3>
+            <p className="mt-2 text-[15px] leading-normal text-muted">{m.sentText}</p>
             <button type="button" onClick={close} className="k-btn k-btn-cream mt-6 h-12 px-6 text-[15px]">
-              Close
+              {m.close}
             </button>
           </div>
         ) : (
           <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 px-6 pt-[22px] pb-6">
             <div className="flex flex-wrap gap-3">
               <label className={`${label} min-w-0 flex-[1_1_200px]`}>
-                Name
-                <input name="name" autoComplete="name" placeholder="John Doe" className={`${field} h-[50px]`} />
+                {m.name}
+                <input name="name" autoComplete="name" placeholder={m.namePh} className={`${field} h-[50px]`} />
               </label>
               <label className={`${label} min-w-0 flex-[1_1_200px]`}>
-                Work email
+                {m.email}
                 <input
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="john@company.com"
+                  placeholder={m.emailPh}
                   className={`${field} h-[50px]`}
                 />
               </label>
@@ -222,21 +224,21 @@ export default function ContactModal() {
             {isAudit ? (
               <>
                 <label className={label}>
-                  Website
+                  {m.website}
                   <input
                     name="website"
                     type="url"
                     inputMode="url"
-                    placeholder="https://yourwebsite.com"
+                    placeholder={m.websitePh}
                     className={`${field} h-[50px]`}
                   />
                 </label>
                 <fieldset className="min-w-0">
-                  <legend className={legend}>Main problem</legend>
+                  <legend className={legend}>{m.problem}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {PROBLEMS.map((p) => (
+                    {PROBLEMS.map((p, i) => (
                       <Chip key={p} on={problem === p} onPick={pick(setProblem, problem, p)}>
-                        {p}
+                        {m.problems[i]}
                       </Chip>
                     ))}
                   </div>
@@ -245,31 +247,31 @@ export default function ContactModal() {
             ) : (
               <>
                 <fieldset className="min-w-0">
-                  <legend className={legend}>Project type</legend>
+                  <legend className={legend}>{m.type}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {TYPES.map((t) => (
+                    {TYPES.map((t, i) => (
                       <Chip key={t} on={type === t} onPick={pick(setType, type, t)}>
-                        {t}
+                        {m.types[i]}
                       </Chip>
                     ))}
                   </div>
                 </fieldset>
                 <fieldset className="min-w-0">
-                  <legend className={legend}>Budget</legend>
+                  <legend className={legend}>{m.budget}</legend>
                   <div className="flex flex-wrap gap-2">
-                    {BUDGETS.map((b) => (
+                    {BUDGETS.map((b, i) => (
                       <Chip key={b} on={budget === b} onPick={pick(setBudget, budget, b)} className="tabular-nums">
-                        {b}
+                        {m.budgets[i]}
                       </Chip>
                     ))}
                   </div>
                 </fieldset>
                 <label className={label}>
-                  Brief
+                  {m.brief}
                   <textarea
                     name="brief"
                     rows={4}
-                    placeholder="Goals, audience, links, whether you have Figma or need UI/UX, timeline, must-have pages or integrations…"
+                    placeholder={m.briefPh}
                     className={`${field} min-h-[120px] resize-y py-3.5 leading-normal`}
                   />
                 </label>
@@ -277,22 +279,22 @@ export default function ContactModal() {
             )}
 
             <fieldset className="min-w-0">
-              <legend className={legend}>Preferred contact</legend>
+              <legend className={legend}>{m.contact}</legend>
               <div className="flex flex-wrap gap-2">
-                {METHODS.map((m) => {
-                  const on = method === m.id;
+                {METHODS.map((c, i) => {
+                  const on = method === c.id;
                   return (
                     <button
-                      key={m.id}
+                      key={c.id}
                       type="button"
                       aria-pressed={on}
-                      onClick={() => setMethod(m.id)}
+                      onClick={() => setMethod(c.id)}
                       className={`${chipBase} inline-flex items-center gap-2 ${
                         on ? "border-cream bg-cream text-ink" : "border-haze/12 bg-haze/4 text-soft"
                       }`}
                     >
-                      <Icon name={m.icon} className="size-[15px]" />
-                      {m.label}
+                      <Icon name={c.icon} className="size-[15px]" />
+                      {m.methods[i]}
                     </button>
                   );
                 })}
@@ -300,14 +302,14 @@ export default function ContactModal() {
             </fieldset>
             {method === "whatsapp" && (
               <label className={label}>
-                WhatsApp number
-                <input name="whatsapp" type="tel" autoComplete="tel" placeholder="+1 234 567 8900" className={`${field} h-[50px]`} />
+                {m.whatsapp}
+                <input name="whatsapp" type="tel" autoComplete="tel" placeholder={m.whatsappPh} className={`${field} h-[50px]`} />
               </label>
             )}
             {method === "telegram" && (
               <label className={label}>
-                Telegram username
-                <input name="telegram" placeholder="@username" className={`${field} h-[50px]`} />
+                {m.telegram}
+                <input name="telegram" placeholder={m.telegramPh} className={`${field} h-[50px]`} />
               </label>
             )}
 
@@ -317,11 +319,9 @@ export default function ContactModal() {
               </p>
             )}
             <button type="submit" disabled={sending} className="k-btn k-btn-sun flex h-[54px] text-[16px]">
-              {sending ? "Sending…" : isAudit ? "Send for audit" : "Send brief"}
+              {sending ? m.sending : isAudit ? m.sendAudit : m.sendProject}
             </button>
-            <p className="-mt-1.5 text-center text-[13px] text-subtle">
-              First reply within 24 hours on business days. No calls required.
-            </p>
+            <p className="-mt-1.5 text-center text-[13px] text-subtle">{m.note}</p>
           </form>
         )}
       </div>

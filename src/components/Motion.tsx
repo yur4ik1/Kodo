@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { isLangSwitching } from "@/lib/langSwitch";
 import { prefersReducedMotion } from "@/lib/motion";
 
 /* Page motion runtime, ported from the design file. Everything is driven by
@@ -172,6 +173,8 @@ export default function Motion() {
   useEffect(() => {
     const off: (() => void)[] = [];
     const reduce = prefersReducedMotion();
+    /* After a language switch the page is already on screen: no replays */
+    const calm = isLangSwitching();
     document.querySelectorAll<HTMLCanvasElement>("canvas[data-stars]").forEach((c) => off.push(starfield(c, !reduce)));
 
     if (!reduce) {
@@ -231,10 +234,12 @@ export default function Motion() {
           }),
         { threshold: 0.5 }
       );
-      counters.forEach((el) => {
-        setN(el, 0);
-        cio.observe(el);
-      });
+      if (!calm) {
+        counters.forEach((el) => {
+          setN(el, 0);
+          cio.observe(el);
+        });
+      }
 
       /* Screenshots drift against the scroll */
       const px = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
@@ -267,7 +272,7 @@ export default function Motion() {
         px.forEach((el) => (el.style.transform = ""));
       });
 
-      studioFigure(off);
+      if (!calm) studioFigure(off);
 
       if (window.matchMedia("(pointer: fine)").matches) {
         /* Cursor spotlight on cards */

@@ -6,13 +6,22 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export default function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+export default function Breadcrumbs({
+  items,
+  home,
+  label,
+}: {
+  items: BreadcrumbItem[];
+  /** first crumb: the homepage in the page's language */
+  home: BreadcrumbItem;
+  label: string;
+}) {
   return (
-    <nav aria-label="Breadcrumb">
+    <nav aria-label={label}>
       <ol className="flex flex-wrap items-center justify-center gap-1.5 text-[13px] text-subtle">
         <li>
-          <Link href="/" className="transition-colors duration-[180ms] ease-[ease] hover:text-cream">
-            Home
+          <Link href={home.href ?? "/"} className="transition-colors duration-[180ms] ease-[ease] hover:text-cream">
+            {home.label}
           </Link>
         </li>
         {items.map((item, i) => (

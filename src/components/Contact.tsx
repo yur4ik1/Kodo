@@ -2,25 +2,21 @@ import type { ReactNode } from "react";
 import Icon, { type IconName } from "./Icon";
 import ModalButton from "./ModalButton";
 import TrustChips from "./TrustChips";
+import type { Dict } from "@/i18n/en";
 import { CONTACT, SOCIALS } from "@/lib/site";
 
-const DIRECT: { label: string; href: string; icon: IconName; external: boolean }[] = [
-  ...SOCIALS.map((s) => ({ ...s, external: true })),
-  { label: "Email", href: `mailto:${CONTACT.email}`, icon: "mail", external: false },
-];
-
-const PROMISES = ["No hidden fees", "24h first reply", "50+ projects delivered"];
-
-/* Closing CTA panel with starfield and horizon. Homepage copy by default;
-   service pages and posts reuse it with their own heading. */
+/* Closing CTA panel with starfield and horizon. Labels from dict.home.contact;
+   service pages and posts pass their own eyebrow / title / lead. */
 export default function Contact({
+  t,
   id = "contact",
-  eyebrow = "Get in touch",
-  title = "Let’s build something that actually works",
-  lead = "From $500. Turnkey design and build, or dev-only from your handoff. First reply within 24 hours, no calls required.",
+  eyebrow = t.eyebrow,
+  title = t.title,
+  lead = t.lead,
   section = "contact",
   direct = true,
 }: {
+  t: Dict["home"]["contact"];
   id?: string;
   eyebrow?: string;
   title?: ReactNode;
@@ -30,6 +26,11 @@ export default function Contact({
   /** show the "Or reach out directly" channels */
   direct?: boolean;
 }) {
+  const channels: { label: string; href: string; icon: IconName; external: boolean }[] = [
+    ...SOCIALS.map((s) => ({ ...s, external: true })),
+    { label: t.email, href: `mailto:${CONTACT.email}`, icon: "mail", external: false },
+  ];
+
   return (
     <div className="px-[clamp(8px,1.4vw,18px)]">
       <section
@@ -64,23 +65,23 @@ export default function Contact({
               track={["click_get_audit", { section }]}
               className="k-btn k-btn-sun k-btn-sun-glow h-14 px-[30px] text-[16px]"
             >
-              Get a free audit
+              {t.audit}
               <Icon name="arrow-right" className="size-4" />
             </ModalButton>
             <ModalButton magnetic track={["click_start_project", { section }]} className="k-btn k-btn-cream h-14 px-7 text-[16px]">
-              Start your project
+              {t.start}
             </ModalButton>
           </div>
           <div data-reveal="4" className="mt-[26px]">
-            <TrustChips items={PROMISES} />
+            <TrustChips items={t.promises} />
           </div>
           {direct && (
             <>
               <p data-reveal="5" className="k-label mt-[34px] mb-3">
-                Or reach out directly
+                {t.direct}
               </p>
               <div data-reveal="5" className="flex flex-wrap justify-center gap-2.5">
-                {DIRECT.map((d) => (
+                {channels.map((d) => (
                   <a
                     key={d.label}
                     href={d.href}
