@@ -1,110 +1,63 @@
-"use client";
-
-import { useCallback } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
-import ContactModal from "@/components/ContactModal";
-import { useReveal } from "@/hooks/useReveal";
+import SiteShell from "@/components/SiteShell";
+import PageHero from "@/components/PageHero";
+import Icon from "@/components/Icon";
 import { getAllPosts } from "@/lib/blog";
-import Breadcrumbs from "@/components/Breadcrumbs";
 
 const posts = getAllPosts();
 
+const dateFmt = (d: string) => new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
 export default function BlogPage() {
-  const onRevealHero = useCallback((el: HTMLElement) => {
-    gsap.fromTo(
-      el.querySelectorAll(".blog-badge, .blog-heading"),
-      { y: 30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: "power3.out" }
-    );
-  }, []);
-
-  const onRevealGrid = useCallback((el: HTMLElement) => {
-    gsap.fromTo(
-      el.querySelectorAll(".blog-card"),
-      { y: 50, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power3.out",
-      }
-    );
-  }, []);
-
-  const heroRef = useReveal(onRevealHero, 0.08);
-  const gridRef = useReveal(onRevealGrid, 0.08);
-
   return (
-    <>
-      <CustomCursor />
-      <ContactModal />
-      <SmoothScroll>
-        <Header />
-        <main>
-          <Breadcrumbs items={[{ label: "Blog" }]} />
-          <section ref={heroRef} className="pt-6 pb-16 md:pt-8 md:pb-20">
-            <div className="mx-auto max-w-7xl px-6">
-              <p className="blog-badge inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-wider mb-3">
-                <span className="w-5 h-px bg-accent" />
-                Blog
-              </p>
-              <h1 className="blog-heading text-3xl md:text-[2.75rem] font-bold tracking-tight leading-[1.1] max-w-2xl text-balance">
-                Insights on web development, AI tools, and building for
-                startups.
-              </h1>
-            </div>
-          </section>
+    <SiteShell>
+      <PageHero
+        crumbs={[{ label: "Blog" }]}
+        eyebrow="Blog"
+        title="Insights on web development, AI tools, and building for startups."
+        size="md"
+      />
 
-          <section ref={gridRef} className="pb-24 md:pb-32">
-            <div className="mx-auto max-w-7xl px-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                {posts.map((post) => (
-                  <Link
-                    key={post.slug}
-                    href={`/blog/${post.slug}`}
-                    className="blog-card bg-card border border-border/40 rounded-2xl p-6 md:p-8 hover:shadow-[0_20px_50px_-12px_rgba(28,25,23,0.1)] transition-shadow flex flex-col"
-                  >
-                    <div className="flex flex-wrap gap-2 mb-4">
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                    <h3 className="text-xl font-bold tracking-tight mb-2 text-balance">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed mb-6 flex-1">
-                      {post.description}
-                    </p>
-                    <div className="flex items-center gap-3 text-xs text-muted">
-                      <time dateTime={post.date}>
-                        {new Date(post.date).toLocaleDateString("en-US", {
-                          month: "short",
-                          day: "numeric",
-                          year: "numeric",
-                        })}
-                      </time>
-                      <span className="w-1 h-1 rounded-full bg-border" />
-                      <span>{post.readingTime} read</span>
-                    </div>
-                  </Link>
+      <section
+        aria-label="Articles"
+        className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,40px)] pt-[clamp(72px,9vw,120px)] pb-[clamp(96px,12vw,160px)]"
+      >
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-4">
+          {posts.map((post, i) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              data-spot
+              data-reveal={i % 2}
+              className="k-card group flex flex-col p-[clamp(24px,3vw,36px)]"
+            >
+              <ul className="flex flex-wrap gap-1.5">
+                {post.tags.map((tag) => (
+                  <li key={tag} className="k-chip">
+                    <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-ember" />
+                    {tag}
+                  </li>
                 ))}
+              </ul>
+              <h2 className="mt-6 text-[clamp(22px,2.2vw,28px)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance">
+                {post.title}
+              </h2>
+              <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-pretty text-muted">{post.description}</p>
+              <div className="mt-7 flex items-center justify-between gap-4 border-t border-haze/8 pt-4 text-[13px] text-subtle">
+                <span className="flex items-center gap-2.5">
+                  <time dateTime={post.date}>{dateFmt(post.date)}</time>
+                  <span aria-hidden="true" className="size-1 rounded-full bg-haze/20" />
+                  <span>{post.readingTime} read</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-peach transition-colors duration-[180ms] ease-[ease] group-hover:text-white">
+                  Read
+                  <Icon name="arrow-right" className="size-[14px]" />
+                </span>
               </div>
-            </div>
-          </section>
-        </main>
-        <Footer />
-      </SmoothScroll>
-    </>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </SiteShell>
   );
 }

@@ -1,393 +1,306 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import Icon, { type IconName } from "./Icon";
 import Logo from "./Logo";
-import gsap from "gsap";
-import MagneticButton from "./MagneticButton";
-import { getLenis } from "./SmoothScroll";
+import { lockScroll } from "./SmoothScroll";
+import { useSectionNav } from "@/hooks/useSectionNav";
 import { trackEvent } from "@/lib/analytics";
+import { prefersReducedMotion } from "@/lib/motion";
+import { openContactModal, SERVICE_PAGES, SOCIALS } from "@/lib/site";
 
-const serviceLinks = [
-  { href: "/webflow-development", label: "Webflow Development" },
-  { href: "/react-development", label: "React Development" },
-  { href: "/hubspot-development", label: "HubSpot Development" },
+const NAV_SECTIONS = [
+  { hash: "#work", label: "Work" },
+  { hash: "#process", label: "Process" },
+  { hash: "#pricing", label: "Pricing" },
 ];
 
-const navLinks = [
-  { href: "#work", label: "Work" },
-  { href: "#process", label: "Process" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#contact", label: "Contact" },
+const NAV_PAGES = [
+  { href: "/blog", label: "Blog" },
+  { href: "/about", label: "About" },
 ];
+
+const MOBILE_SECTIONS = [
+  { hash: "#services", label: "Services" },
+  ...NAV_SECTIONS,
+  { hash: "#faq", label: "FAQ" },
+];
+
+const navItem =
+  "flex h-10 items-center rounded-full px-3.5 transition-colors duration-[180ms] ease-[ease] hover:bg-haze/7 hover:text-white";
 
 export default function Header() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const isHome = pathname === "/";
+  const { isHome, href, onClick } = useSectionNav();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const dropdownTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [svcOpen, setSvcOpen] = useState(false);
+  const barRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const isAnimating = useRef(false);
+  const svcTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
+  /* Scroll progress bar. At the very top the nav is a clear pill with a cream
+     outline; once the page moves it fills with dense glass (as in the design). */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const openMenu = useCallback(() => {
-    if (isAnimating.current) return;
-    isAnimating.current = true;
-    setMenuOpen(true);
-
-    const lenis = getLenis();
-    if (lenis) lenis.stop();
-    document.documentElement.style.overflow = "hidden";
-
-    const menu = menuRef.current;
-    if (!menu) { isAnimating.current = false; return; }
-
-    gsap.set(menu, { visibility: "visible", opacity: 1 });
-
-    const items = menu.querySelectorAll(".mob-link");
-    const btn = menu.querySelector(".mob-cta");
-    const footer = menu.querySelector(".mob-footer");
-
-    gsap.fromTo(
-      items,
-      { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: "power3.out", delay: 0.05 }
-    );
-    gsap.fromTo(
-      [btn, footer],
-      { y: 20, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.4,
-        stagger: 0.05,
-        ease: "power3.out",
-        delay: 0.25,
-        onComplete: () => { isAnimating.current = false; },
-      }
-    );
-  }, []);
-
-  const closeMenu = useCallback((onDone?: () => void) => {
-    if (isAnimating.current) return;
-    isAnimating.current = true;
-
-    const menu = menuRef.current;
-    if (!menu) {
-      setMenuOpen(false);
-      isAnimating.current = false;
-      return;
-    }
-
-    gsap.to(menu, {
-      opacity: 0,
-      duration: 0.25,
-      ease: "power2.in",
-      onComplete: () => {
-        gsap.set(menu, { visibility: "hidden" });
-        setMenuOpen(false);
-        document.documentElement.style.overflow = "";
-        const lenis = getLenis();
-        if (lenis) lenis.start();
-        isAnimating.current = false;
-        onDone?.();
-      },
-    });
-  }, []);
-
-  const toggleMenu = useCallback(() => {
-    if (menuOpen) closeMenu();
-    else openMenu();
-  }, [menuOpen, openMenu, closeMenu]);
-
-  useEffect(() => {
-    const onResize = () => {
-      if (window.innerWidth >= 768 && menuOpen) {
-        const menu = menuRef.current;
-        if (menu) gsap.set(menu, { visibility: "hidden", opacity: 0 });
-        setMenuOpen(false);
-        document.documentElement.style.overflow = "";
-        const lenis = getLenis();
-        if (lenis) lenis.start();
-        isAnimating.current = false;
-      }
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${(max > 0 ? window.scrollY / max : 0).toFixed(4)})`;
+      setScrolled(window.scrollY > 24);
     };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  /* Mobile menu: lock the page, stagger the rows in, close on desktop widths */
+  useEffect(() => {
+    if (!menuOpen) return;
+    const release = lockScroll();
+    if (!prefersReducedMotion()) {
+      menuRef.current?.querySelectorAll<HTMLElement>("[data-mlink]").forEach((el, i) =>
+        el.animate([{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }], {
+          duration: 420,
+          delay: 30 + i * 35,
+          easing: "cubic-bezier(.22,.61,.36,1)",
+          fill: "backwards",
+        })
+      );
+    }
+    const mq = window.matchMedia("(min-width: 980px)");
+    const onMq = () => mq.matches && setMenuOpen(false);
+    mq.addEventListener("change", onMq);
+    return () => {
+      release();
+      mq.removeEventListener("change", onMq);
+    };
   }, [menuOpen]);
 
   useEffect(() => {
-    return () => {
-      document.documentElement.style.overflow = "";
-      const lenis = getLenis();
-      if (lenis) lenis.start();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      setSvcOpen(false);
     };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  const scrollToHash = useCallback((hash: string) => {
-    const id = hash.replace(/^\/?#/, "");
-    const tryScroll = (attempts = 0) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      } else if (attempts < 20) {
-        setTimeout(() => tryScroll(attempts + 1), 100);
-      }
-    };
-    tryScroll();
-  }, []);
+  useEffect(() => () => clearTimeout(svcTimer.current), []);
 
-  const handleNavClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>) => {
-      e.preventDefault();
-      const href = e.currentTarget.getAttribute("href") || "";
-      const hash = href.includes("#") ? "#" + href.split("#")[1] : "";
+  const svcEnter = () => {
+    clearTimeout(svcTimer.current);
+    setSvcOpen(true);
+  };
+  const svcLeave = () => {
+    clearTimeout(svcTimer.current);
+    svcTimer.current = setTimeout(() => setSvcOpen(false), 160);
+  };
+  /* Mouse clicks only ever open (hover already did); keyboard toggles */
+  const svcToggle = (e: React.MouseEvent) => {
+    if (e.detail === 0 || !svcOpen) setSvcOpen((o) => !o);
+  };
 
-      const doScroll = () => {
-        if (hash) scrollToHash(hash);
-      };
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-      if (menuOpen) {
-        closeMenu(() => {
-          if (!isHome && hash) {
-            router.push("/");
-            setTimeout(doScroll, 300);
-          } else {
-            doScroll();
-          }
-        });
-      } else {
-        if (!isHome && hash) {
-          router.push("/");
-          setTimeout(doScroll, 300);
-        } else {
-          doScroll();
-        }
-      }
-    },
-    [closeMenu, menuOpen, isHome, router, scrollToHash]
-  );
+  const startProject = (section: string) => {
+    trackEvent("click_start_project", { section });
+    setMenuOpen(false);
+    openContactModal({ mode: "project" });
+  };
+
+  const mobileLinks: { label: string; href: string; icon: IconName; hash?: boolean }[] = [
+    ...MOBILE_SECTIONS.map((s) => ({ label: s.label, href: href(s.hash), icon: "arrow-right" as const, hash: true })),
+    ...NAV_PAGES.map((p) => ({ label: p.label, href: p.href, icon: "arrow-up-right" as const })),
+  ];
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 transition-all duration-500 ${
-          menuOpen ? "z-[60]" : "z-50"
-        }`}
-      >
-        <div
-          className={`mx-auto px-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            scrolled && !menuOpen ? "max-w-5xl md:mt-3" : "max-w-7xl mt-0"
+      <div
+        ref={barRef}
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left bg-[linear-gradient(90deg,#ff6a2b,#ffc94d)] [transform:scaleX(0)]"
+      />
+
+      <header className="pointer-events-none fixed inset-x-0 top-3 z-[60] flex justify-center px-3">
+        <nav
+          aria-label="Main navigation"
+          className={`pointer-events-auto flex w-full max-w-[1160px] items-center justify-between gap-2.5 rounded-full border py-1.5 pr-1.5 pl-[18px] backdrop-blur-[16px] backdrop-saturate-140 transition-[background-color,border-color] duration-300 ease-[ease] ${
+            scrolled ? "border-haze/13 bg-panel/88" : "border-cream bg-transparent"
           }`}
         >
-          <div
-            className={`flex items-center justify-between h-16 md:h-[68px] px-4 md:px-5 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              menuOpen
-                ? "bg-transparent rounded-[20px]"
-                : scrolled
-                  ? "rounded-[20px] bg-card/80 backdrop-blur-xl border border-border/60 shadow-[0_8px_30px_-12px_rgba(25,23,28,0.18)]"
-                  : "bg-transparent border border-transparent"
-            }`}
-          >
-          <Link href="/" className="select-none relative z-[60]" aria-label="Kodo - Home">
-            <Logo iconSize={34} priority />
-          </Link>
+          {isHome ? (
+            <a href="#top" aria-label="Kodo, home" className="flex min-h-11 items-center pr-1.5">
+              <Logo />
+            </a>
+          ) : (
+            <Link href="/" aria-label="Kodo, home" className="flex min-h-11 items-center pr-1.5">
+              <Logo />
+            </Link>
+          )}
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-            <div
-              className="relative"
-              onMouseEnter={() => { if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current); setServicesOpen(true); }}
-              onMouseLeave={() => { dropdownTimeout.current = setTimeout(() => setServicesOpen(false), 150); }}
-            >
-              <a
-                href={isHome ? "#services" : "/#services"}
-                onClick={handleNavClick}
-                className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group inline-flex items-center gap-1"
+          <ul className="hidden items-center gap-0.5 text-[14px] font-medium text-quiet nav:flex">
+            <li className="relative" onMouseEnter={svcEnter} onMouseLeave={svcLeave}>
+              <button
+                type="button"
+                onClick={svcToggle}
+                aria-expanded={svcOpen}
+                aria-controls="svc-menu"
+                className={`${navItem} cursor-pointer gap-1.5`}
               >
                 Services
-                <svg className={`w-3.5 h-3.5 transition-transform duration-200 ${servicesOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" /></svg>
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
-              </a>
-              <div className={`absolute top-full left-0 pt-2 transition-all duration-200 ${servicesOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-1 pointer-events-none"}`}>
-                <div className="bg-card rounded-[20px] border border-border/60 shadow-[var(--shadow-float-rest)] py-2 min-w-[220px]">
-                  {serviceLinks.map((s) => (
-                    <Link key={s.href} href={s.href} className="flex items-center px-4 py-2.5 text-sm text-foreground/70 hover:text-foreground hover:bg-foreground/5 transition-colors">
-                      {s.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={isHome ? link.href : `/${link.href}`}
-                onClick={handleNavClick}
-                className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
-              >
-                {link.label}
-                <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
-              </a>
-            ))}
-            <Link
-              href="/blog"
-              className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
-            >
-              Blog
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
-            </Link>
-            <Link
-              href="/about"
-              className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-foreground/5 transition-all duration-200 group"
-            >
-              About
-              <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 group-hover:w-4 h-0.5 bg-accent rounded-full transition-all duration-300" />
-            </Link>
-          </nav>
-
-          <div className="hidden md:flex items-center gap-2">
-            <MagneticButton strength={0.25}>
-              <button
-                onClick={() => { trackEvent("click_start_project", { section: "header" }); window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } })); }}
-                className="btn-ink inline-flex items-center gap-1.5 h-9 px-5 text-sm font-semibold active:scale-[0.97] cursor-pointer"
-              >
-                Start a project
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-                </svg>
+                <Icon
+                  name="chevron-down"
+                  className={`size-3.5 transition-transform duration-[220ms] ease-[ease] ${svcOpen ? "rotate-180" : ""}`}
+                />
               </button>
-            </MagneticButton>
-          </div>
+              {svcOpen && (
+                <div id="svc-menu" className="absolute top-full -left-2 pt-2.5">
+                  <ul className="min-w-[290px] rounded-[26px] border border-haze/10 bg-panel/97 p-2 shadow-[0_30px_70px_-24px_rgba(0,0,0,.8)]">
+                    {SERVICE_PAGES.map((p) => (
+                      <li key={p.href}>
+                        <Link
+                          href={p.href}
+                          onClick={() => setSvcOpen(false)}
+                          className="flex items-center gap-3.5 rounded-[18px] px-3 py-2.5 transition-colors duration-[160ms] ease-[ease] hover:bg-haze/6 hover:text-white"
+                        >
+                          <span className="k-tile size-10 rounded-[14px]">
+                            <Icon name={p.icon} className="size-[18px]" />
+                          </span>
+                          <span className="flex flex-col gap-0.5">
+                            <span className="text-[15px] font-semibold text-cream">{p.title}</span>
+                            <span className="text-[12px] text-muted">{p.sub}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+            {NAV_SECTIONS.map((s) => (
+              <li key={s.hash}>
+                <a href={href(s.hash)} onClick={onClick} className={navItem}>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+            {NAV_PAGES.map((p) => (
+              <li key={p.href}>
+                <Link href={p.href} className={navItem}>
+                  {p.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-          <button
-            onClick={toggleMenu}
-            className="relative z-[60] flex md:hidden items-center justify-center w-10 h-10 -mr-2"
-            aria-label="Toggle menu"
-          >
-            <div className="relative w-5 h-4 flex flex-col justify-between">
-              <span
-                className={`block h-[2px] bg-foreground rounded-full transition-all duration-300 origin-center ${
-                  menuOpen ? "rotate-45 translate-y-[7px]" : ""
-                }`}
-              />
-              <span
-                className={`block h-[2px] bg-foreground rounded-full transition-all duration-200 ${
-                  menuOpen ? "opacity-0 scale-x-0" : ""
-                }`}
-              />
-              <span
-                className={`block h-[2px] bg-foreground rounded-full transition-all duration-300 origin-center ${
-                  menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
-                }`}
-              />
-            </div>
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-magnetic
+              onClick={() => startProject("header")}
+              className="k-btn k-btn-sun k-btn-sun-nav hidden h-11 gap-2 px-5 text-[14px] whitespace-nowrap xs:flex"
+            >
+              Start a project
+              <Icon name="arrow-right" className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/10 nav:hidden"
+            >
+              <Icon name={menuOpen ? "x" : "menu"} className="size-5" />
+            </button>
           </div>
-        </div>
+        </nav>
       </header>
 
-      <div
-        ref={menuRef}
-        className="fixed inset-0 z-[55] bg-background md:hidden flex flex-col"
-        style={{ visibility: "hidden", opacity: 0, touchAction: "none", overscrollBehavior: "none" }}
-      >
-        <div className="h-16 flex-none" />
-
-        <div className="flex-1 flex flex-col justify-center px-8 gap-0 overflow-hidden">
-          <a
-            href={isHome ? "#services" : "/#services"}
-            onClick={handleNavClick}
-            className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
-          >
-            <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">Services</span>
-            <svg className="w-4 h-4 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
-          </a>
-          <div className="mob-link flex flex-col pl-4 gap-0">
-            {serviceLinks.map((s) => (
-              <Link key={s.href} href={s.href} onClick={() => closeMenu()} className="group flex items-center justify-between py-2 border-b border-border/30">
-                <span className="text-sm font-medium text-muted group-active:text-accent transition-colors">{s.label}</span>
-                <svg className="w-3.5 h-3.5 text-border group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
-              </Link>
-            ))}
-          </div>
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={isHome ? link.href : `/${link.href}`}
-              onClick={handleNavClick}
-              className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
-            >
-              <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">
-                {link.label}
-              </span>
-              <svg
-                className="w-4 h-4 text-muted group-active:text-accent transition-all"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-              </svg>
-            </a>
-          ))}
-          <Link
-            href="/blog"
-            onClick={() => closeMenu()}
-            className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
-          >
-            <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">Blog</span>
-            <svg className="w-4 h-4 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
-          </Link>
-          <Link
-            href="/about"
-            onClick={() => closeMenu()}
-            className="mob-link group flex items-center justify-between py-2.5 border-b border-border/50"
-          >
-            <span className="text-xl font-bold tracking-tight group-active:text-accent transition-colors">About</span>
-            <svg className="w-4 h-4 text-muted group-active:text-accent transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" /></svg>
-          </Link>
-
+      {menuOpen && (
+        <div
+          ref={menuRef}
+          data-lenis-prevent
+          className="fixed inset-0 z-[55] flex flex-col overflow-auto bg-canvas px-6 pt-[92px] pb-7"
+        >
+          <nav aria-label="Mobile navigation" className="flex-1">
+            <ul>
+              {mobileLinks.map((l) => (
+                <li key={l.label} data-mlink>
+                  {l.hash ? (
+                    <a
+                      href={l.href}
+                      onClick={(e) => onClick(e, closeMenu)}
+                      className="flex min-h-[62px] items-center justify-between gap-3 border-b border-haze/8 text-[28px] font-semibold tracking-[-0.03em]"
+                    >
+                      {l.label}
+                      <Icon name={l.icon} className="size-5 text-subtle" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={l.href}
+                      onClick={closeMenu}
+                      className="flex min-h-[62px] items-center justify-between gap-3 border-b border-haze/8 text-[28px] font-semibold tracking-[-0.03em]"
+                    >
+                      {l.label}
+                      <Icon name={l.icon} className="size-5 text-subtle" />
+                    </Link>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <ul data-mlink className="mt-5 flex flex-wrap gap-2">
+              {SERVICE_PAGES.map((p) => (
+                <li key={p.href}>
+                  <Link
+                    href={p.href}
+                    onClick={closeMenu}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-haze/10 bg-haze/5 px-4 text-[14px] font-medium text-soft"
+                  >
+                    <Icon name={p.icon} className="size-[15px] text-peach" />
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <button
-            onClick={() => {
-              closeMenu(() => {
-                trackEvent("click_start_project", { section: "mobile_menu" });
-                window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project" } }));
-              });
-            }}
-            className="mob-cta btn-ink mt-6 w-full h-12 text-sm font-semibold active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+            type="button"
+            data-mlink
+            onClick={() => startProject("mobile_menu")}
+            className="k-btn k-btn-sun mt-7 h-14 w-full text-[16px]"
           >
             Start a project
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m0 0l-7-7m7 7l-7 7" />
-            </svg>
+            <Icon name="arrow-right" className="size-4" />
           </button>
-        </div>
-
-        <div className="mob-footer px-8 pb-8 flex items-center justify-between flex-none gap-4">
-          <span className="text-xs text-muted">&copy; {new Date().getFullYear()} Kodo</span>
-          <div className="flex items-center gap-4">
-            <a href="https://t.me/yur4ik_69" target="_blank" rel="noopener noreferrer" className="text-muted active:text-foreground transition-colors" aria-label="Telegram">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-            </a>
-            <a href="https://wa.me/380675455731" target="_blank" rel="noopener noreferrer" className="text-muted active:text-foreground transition-colors" aria-label="WhatsApp">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/yurii-kachan-37919a224/" target="_blank" rel="noopener noreferrer" className="text-muted active:text-foreground transition-colors" aria-label="LinkedIn">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
+          <div data-mlink className="mt-[22px] flex items-center justify-between gap-3 text-[13px] text-subtle">
+            <span>© {new Date().getFullYear()} Kodo</span>
+            <span className="flex gap-2">
+              {SOCIALS.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="grid size-11 place-items-center rounded-full border border-haze/12 text-soft"
+                >
+                  <Icon name={s.icon} className="size-[18px]" />
+                </a>
+              ))}
+            </span>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

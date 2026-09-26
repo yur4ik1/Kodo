@@ -51,31 +51,6 @@ const jsonLd = {
       ],
     },
     {
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do you design the product UI or only build it?",
-          acceptedAnswer: { "@type": "Answer", text: "Both. We can lead UX/UI for dashboards and marketing surfaces, or build strictly from your components and design system. Roles and deliverables are defined in the proposal." },
-        },
-        {
-          "@type": "Question",
-          name: "What tech stack do you use?",
-          acceptedAnswer: { "@type": "Answer", text: "React, Next.js, TypeScript, Supabase, Stripe, OAuth. We pick the right tools for your specific project." },
-        },
-        {
-          "@type": "Question",
-          name: "Can you migrate my existing site to Next.js?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes. Migrations are a core strength. We migrated SOAX from HubSpot to Next.js with documented load time and Core Web Vitals improvements." },
-        },
-        {
-          "@type": "Question",
-          name: "Do you provide ongoing support after launch?",
-          acceptedAnswer: { "@type": "Answer", text: "Yes, we offer monthly retainer plans for updates, new features and improvements." },
-        },
-      ],
-    },
-    {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: "https://kodo.build" },

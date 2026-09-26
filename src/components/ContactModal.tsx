@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import Icon, { type IconName } from "./Icon";
+import { useDialog } from "@/hooks/useDialog";
 import { trackEvent } from "@/lib/analytics";
+import type { ModalMode } from "@/lib/site";
 
-const projectTypes = [
+const TYPES = [
   "Landing page",
   "Multi-page site",
   "React app",
@@ -14,120 +16,111 @@ const projectTypes = [
   "Custom project",
   "Not sure yet",
 ];
+const BUDGETS = ["< $1,000", "$1,000 - $3,000", "$3,000 - $8,000", "$8,000+"];
+const PROBLEMS = ["Slow loading", "Low conversions", "Outdated design", "Not mobile friendly", "Other"];
 
-const budgets = [
-  "< $1,000",
-  "$1,000 - $3,000",
-  "$3,000 - $8,000",
-  "$8,000+",
+type Method = "email" | "whatsapp" | "telegram";
+const METHODS: { id: Method; label: string; icon: IconName }[] = [
+  { id: "email", label: "Email", icon: "mail" },
+  { id: "whatsapp", label: "WhatsApp", icon: "message-circle" },
+  { id: "telegram", label: "Telegram", icon: "send" },
 ];
 
-const siteProblems = [
-  "Slow loading",
-  "Low conversions",
-  "Outdated design",
-  "Not mobile friendly",
-  "Other",
-];
+type OpenDetail = { mode?: ModalMode; projectType?: string; budget?: string };
 
-type ModalMode = "project" | "audit";
-type ContactMethod = "email" | "whatsapp" | "telegram";
+const label = "flex flex-col gap-2 text-[13px] font-medium text-muted";
+const field =
+  "w-full rounded-[18px] border border-haze/12 bg-canvas px-4 text-[16px] font-normal text-cream outline-none transition-[border-color] duration-[180ms] ease-[ease] focus:border-ember";
+const legend = "mb-2.5 p-0 text-[13px] font-medium text-muted";
+const chipBase =
+  "min-h-10 cursor-pointer rounded-full border px-3.5 text-[14px] font-medium transition-[background-color,color,border-color] duration-[180ms] ease-[ease]";
 
-const contactMethods: { id: ContactMethod; label: string; icon: React.ReactNode }[] = [
-  {
-    id: "email",
-    label: "Email",
-    icon: (
-      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-      </svg>
-    ),
-  },
-  {
-    id: "whatsapp",
-    label: "WhatsApp",
-    icon: (
-      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-      </svg>
-    ),
-  },
-  {
-    id: "telegram",
-    label: "Telegram",
-    icon: (
-      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-      </svg>
-    ),
-  },
-];
+function Chip({ on, onPick, children, className = "" }: { on: boolean; onPick: () => void; children: React.ReactNode; className?: string }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={onPick}
+      className={`${chipBase} ${on ? "border-ember bg-ember text-ember-ink" : "border-haze/12 bg-haze/4 text-soft"} ${className}`}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function ContactModal() {
-  const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<ModalMode>("project");
-  const [prefill, setPrefill] = useState<{ projectType?: string; budget?: string }>({});
-  const [contactMethod, setContactMethod] = useState<ContactMethod>("email");
+  const [mode, setMode] = useState<ModalMode | null>(null);
+  const [type, setType] = useState("");
+  const [budget, setBudget] = useState("");
+  const [problem, setProblem] = useState("");
+  const [method, setMethod] = useState<Method>("email");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [error, setError] = useState("");
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const [err, setErr] = useState("");
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  /* Bumped on every open, so a request still in flight can't touch a newer session */
+  const session = useRef(0);
 
   useEffect(() => {
-    const handler = (event: Event) => {
-      const detail = (event as CustomEvent<{ mode?: ModalMode; projectType?: string; budget?: string }>).detail;
-      setMode(detail?.mode === "audit" ? "audit" : "project");
-      setPrefill({ projectType: detail?.projectType, budget: detail?.budget });
-      setContactMethod("email");
-      setOpen(true);
+    const onOpen = (event: Event) => {
+      const d: OpenDetail = (event as CustomEvent<OpenDetail>).detail ?? {};
+      session.current++;
+      setMode(d.mode === "audit" ? "audit" : "project");
+      setType(d.projectType ?? "");
+      setBudget(d.budget ?? "");
+      setProblem("");
+      setMethod("email");
+      setSending(false);
+      setSent(false);
+      setErr("");
     };
-    window.addEventListener("openContactModal", handler as EventListener);
-    return () => window.removeEventListener("openContactModal", handler as EventListener);
+    window.addEventListener("openContactModal", onOpen);
+    return () => window.removeEventListener("openContactModal", onOpen);
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    setSent(false);
-    setError("");
+  const open = mode !== null;
+  const close = () => setMode(null);
+  useDialog(open, dialogRef, backdropRef, close);
 
-    const overlay = overlayRef.current;
-    const panel = panelRef.current;
-    if (!overlay || !panel) return;
+  if (!open) return null;
 
-    gsap.fromTo(overlay, { backdropFilter: "blur(0px)", background: "rgba(28,25,23,0)" }, { backdropFilter: "blur(12px)", background: "rgba(28,25,23,0.35)", duration: 0.35, ease: "power2.out" });
-    gsap.fromTo(
-      panel,
-      { scale: 0.85, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(1.4)" }
-    );
-  }, [open]);
-
-  const close = () => {
-    const overlay = overlayRef.current;
-    const panel = panelRef.current;
-    if (!overlay || !panel) return;
-
-    gsap.to(panel, { scale: 0.9, opacity: 0, duration: 0.25, ease: "power2.in" });
-    gsap.to(overlay, {
-      backdropFilter: "blur(0px)",
-      background: "rgba(28,25,23,0)",
-      duration: 0.25,
-      delay: 0.05,
-      ease: "power2.in",
-      onComplete: () => setOpen(false),
-    });
+  const isAudit = mode === "audit";
+  const switchMode = (m: ModalMode) => {
+    setMode(m);
+    setErr("");
+  };
+  const pick = (set: (v: string) => void, current: string, value: string) => () => {
+    set(current === value ? "" : value);
+    setErr("");
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSending(true);
-    setError("");
-
     const fd = new FormData(e.currentTarget);
-    const data: Record<string, string> = { mode, contactMethod };
-    fd.forEach((value, key) => { data[key] = value as string; });
+    const v = (k: string) => String(fd.get(k) ?? "").trim();
+    const fail = (msg: string) => setErr(msg);
+    if (!v("name")) return fail("Please add your name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return fail("Please enter a valid email.");
+    if (isAudit && !/\S+\.\S+/.test(v("website"))) return fail("Please add your website address.");
+    if (!isAudit && !v("brief")) return fail("Please add a short brief.");
+    if (method === "whatsapp" && !v("whatsapp")) return fail("Please add your WhatsApp number.");
+    if (method === "telegram" && !v("telegram")) return fail("Please add your Telegram username.");
 
+    const id = session.current;
+    setSending(true);
+    setErr("");
+    const data: Record<string, string> = {
+      mode,
+      contactMethod: method,
+      name: v("name"),
+      email: v("email"),
+      whatsapp: v("whatsapp"),
+      telegram: v("telegram"),
+      ...(isAudit
+        ? { website: v("website"), problem }
+        : { projectType: type, budget, brief: v("brief") }),
+    };
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -136,195 +129,199 @@ export default function ContactModal() {
       });
       if (!res.ok) throw new Error("Failed to send");
       trackEvent("form_submit", { mode, section: "contact_modal" });
-      setSent(true);
+      if (id === session.current) setSent(true);
     } catch {
-      setError("Something went wrong. Try emailing us directly.");
+      if (id === session.current) setErr("Something went wrong. Try emailing us directly.");
     } finally {
-      setSending(false);
+      if (id === session.current) setSending(false);
     }
   };
 
-  if (!open) return null;
-
-  const inputCls =
-    "w-full h-11 px-4 rounded-xl border border-border bg-surface text-sm text-foreground placeholder:text-muted/60 outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-all";
-  const labelCls = "block text-xs font-semibold text-foreground/70 mb-1.5";
+  const seg = (on: boolean) =>
+    `h-10 flex-1 cursor-pointer rounded-full text-[14px] font-semibold transition-[background-color,color] duration-[180ms] ease-[ease] ${
+      on ? "bg-cream text-ink" : "bg-transparent text-quiet"
+    }`;
 
   return (
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-[9998] flex items-center justify-center p-4"
-      onClick={(e) => e.target === overlayRef.current && close()}
-    >
+    <div className="fixed inset-0 z-[150] flex items-center justify-center p-3">
       <div
-        ref={panelRef}
-        className="relative w-full max-w-lg bg-card rounded-2xl shadow-2xl border border-border overflow-hidden max-h-[90vh] overflow-y-auto"
+        ref={backdropRef}
+        onClick={close}
+        aria-hidden="true"
+        className="absolute inset-0 bg-[rgba(10,7,6,.72)] backdrop-blur-[10px]"
+      />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="m-title"
+        tabIndex={-1}
+        data-lenis-prevent
+        className="relative max-h-[calc(100dvh-24px)] w-full max-w-[580px] overflow-auto overscroll-contain rounded-[32px] border border-haze/10 bg-panel text-cream shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)] outline-none"
       >
-        <div className="flex items-center justify-between px-6 pt-6 pb-0">
-          <div>
-            <h3 className="text-lg font-bold tracking-tight">
-              {mode === "audit" ? "Get a free audit" : "Start a project"}
-            </h3>
-            <p className="text-xs text-muted mt-0.5">
-              {mode === "audit"
-                ? "Share your website details - we\u2019ll send honest feedback within 24h"
-                : "Tell us if you need turnkey design + build or dev from Figma/handoff - we reply within 24h"}
+        <div className="flex items-start justify-between gap-4 px-6 pt-6">
+          <div className="min-w-0">
+            <h2 id="m-title" className="text-[26px] font-semibold tracking-[-0.035em]">
+              {isAudit ? "Get a free audit" : "Start a project"}
+            </h2>
+            <p className="mt-1.5 text-[14px] leading-normal text-pretty text-muted">
+              {isAudit
+                ? "Share your site. We’ll reply with what’s slowing it down and what to fix first."
+                : "Tell us the goal. We’ll reply within 24 hours with a written scope and a fixed quote."}
             </p>
           </div>
           <button
-            onClick={close}
-            className="shrink-0 w-9 h-9 rounded-full bg-foreground/5 hover:bg-foreground/10 flex items-center justify-center transition-colors cursor-pointer"
+            type="button"
             aria-label="Close"
+            onClick={close}
+            className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/12"
           >
-            <svg className="w-4 h-4 text-foreground/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <Icon name="x" className="size-[18px]" />
+          </button>
+        </div>
+
+        <div role="group" aria-label="Request type" className="mx-6 mt-[18px] flex rounded-full border border-haze/8 bg-haze/5 p-1">
+          <button type="button" aria-pressed={!isAudit} onClick={() => switchMode("project")} className={seg(!isAudit)}>
+            Start a project
+          </button>
+          <button type="button" aria-pressed={isAudit} onClick={() => switchMode("audit")} className={seg(isAudit)}>
+            Free audit
           </button>
         </div>
 
         {sent ? (
-          <div className="px-6 py-12 text-center">
-            <div className="w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
-              <svg className="w-7 h-7 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h4 className="text-lg font-bold mb-1">Message sent!</h4>
-            <p className="text-sm text-muted mb-6">We&apos;ll get back to you within 24 hours.</p>
-            <button
-              onClick={close}
-              className="h-10 px-6 rounded-full btn--gold text-sm font-semibold transition-all cursor-pointer"
-            >
+          <div role="status" className="flex flex-col items-center px-6 pt-11 pb-9 text-center">
+            <span className="k-tile size-16 rounded-[22px] border-[rgba(255,130,70,.35)] bg-[linear-gradient(160deg,rgba(255,130,70,.3),rgba(255,106,43,.1))]">
+              <Icon name="check" className="size-7" />
+            </span>
+            <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em]">Message sent</h3>
+            <p className="mt-2 text-[15px] leading-normal text-muted">We’ll get back to you within 24 hours.</p>
+            <button type="button" onClick={close} className="k-btn k-btn-cream mt-6 h-12 px-6 text-[15px]">
               Close
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="px-6 pt-5 pb-6 space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className={labelCls}>Name *</label>
-                <input name="name" required placeholder="John Doe" className={inputCls} />
-              </div>
-              <div>
-                <label className={labelCls}>Email *</label>
-                <input name="email" type="email" required placeholder="john@company.com" className={inputCls} />
-              </div>
+          <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5 px-6 pt-[22px] pb-6">
+            <div className="flex flex-wrap gap-3">
+              <label className={`${label} min-w-0 flex-[1_1_200px]`}>
+                Name
+                <input name="name" autoComplete="name" placeholder="John Doe" className={`${field} h-[50px]`} />
+              </label>
+              <label className={`${label} min-w-0 flex-[1_1_200px]`}>
+                Work email
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="john@company.com"
+                  className={`${field} h-[50px]`}
+                />
+              </label>
             </div>
 
-            {mode === "project" ? (
+            {isAudit ? (
               <>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className={labelCls}>Project type</label>
-                    <select key={prefill.projectType ?? "pt"} name="projectType" defaultValue={prefill.projectType || projectTypes[0]} className={inputCls + " appearance-none cursor-pointer"}>
-                      {projectTypes.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className={labelCls}>Budget</label>
-                    <select key={prefill.budget ?? "bg"} name="budget" defaultValue={prefill.budget || budgets[0]} className={inputCls + " appearance-none cursor-pointer"}>
-                      {budgets.map((b) => (
-                        <option key={b} value={b}>{b}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelCls}>Brief *</label>
-                  <textarea
-                    name="brief"
-                    required
-                    rows={3}
-                    placeholder="Goals, audience, links/references, whether you have Figma or need UI/UX, timeline, must-have pages or integrations..."
-                    className={inputCls + " h-auto py-3 resize-none"}
+                <label className={label}>
+                  Website
+                  <input
+                    name="website"
+                    type="url"
+                    inputMode="url"
+                    placeholder="https://yourwebsite.com"
+                    className={`${field} h-[50px]`}
                   />
-                </div>
+                </label>
+                <fieldset className="min-w-0">
+                  <legend className={legend}>Main problem</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {PROBLEMS.map((p) => (
+                      <Chip key={p} on={problem === p} onPick={pick(setProblem, problem, p)}>
+                        {p}
+                      </Chip>
+                    ))}
+                  </div>
+                </fieldset>
               </>
             ) : (
               <>
-                <div>
-                  <label className={labelCls}>Website URL *</label>
-                  <input name="website" type="url" required placeholder="https://yourwebsite.com" className={inputCls} />
-                </div>
-                <div>
-                  <label className={labelCls}>What&apos;s the main problem? *</label>
-                  <select name="problem" required className={inputCls + " appearance-none cursor-pointer"}>
-                    {siteProblems.map((p) => (
-                      <option key={p} value={p}>{p}</option>
+                <fieldset className="min-w-0">
+                  <legend className={legend}>Project type</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {TYPES.map((t) => (
+                      <Chip key={t} on={type === t} onPick={pick(setType, type, t)}>
+                        {t}
+                      </Chip>
                     ))}
-                  </select>
-                </div>
+                  </div>
+                </fieldset>
+                <fieldset className="min-w-0">
+                  <legend className={legend}>Budget</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {BUDGETS.map((b) => (
+                      <Chip key={b} on={budget === b} onPick={pick(setBudget, budget, b)} className="tabular-nums">
+                        {b}
+                      </Chip>
+                    ))}
+                  </div>
+                </fieldset>
+                <label className={label}>
+                  Brief
+                  <textarea
+                    name="brief"
+                    rows={4}
+                    placeholder="Goals, audience, links, whether you have Figma or need UI/UX, timeline, must-have pages or integrations…"
+                    className={`${field} min-h-[120px] resize-y py-3.5 leading-normal`}
+                  />
+                </label>
               </>
             )}
 
-            <div>
-              <label className={labelCls}>Preferred way to reach you</label>
-              <div className="flex gap-2">
-                {contactMethods.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setContactMethod(m.id)}
-                    className={`flex items-center gap-1.5 h-9 px-3.5 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
-                      contactMethod === m.id
-                        ? "bg-accent text-accent-foreground border-accent"
-                        : "bg-surface text-foreground/70 border-border hover:border-foreground/20"
-                    }`}
-                  >
-                    {m.icon}
-                    {m.label}
-                  </button>
-                ))}
+            <fieldset className="min-w-0">
+              <legend className={legend}>Preferred contact</legend>
+              <div className="flex flex-wrap gap-2">
+                {METHODS.map((m) => {
+                  const on = method === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setMethod(m.id)}
+                      className={`${chipBase} inline-flex items-center gap-2 ${
+                        on ? "border-cream bg-cream text-ink" : "border-haze/12 bg-haze/4 text-soft"
+                      }`}
+                    >
+                      <Icon name={m.icon} className="size-[15px]" />
+                      {m.label}
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-
-            {contactMethod === "whatsapp" && (
-              <div className="animate-[fadeIn_0.2s_ease-out]">
-                <label className={labelCls}>WhatsApp number *</label>
-                <input
-                  name="whatsapp"
-                  type="tel"
-                  required
-                  placeholder="+1 234 567 8900"
-                  className={inputCls}
-                />
-              </div>
+            </fieldset>
+            {method === "whatsapp" && (
+              <label className={label}>
+                WhatsApp number
+                <input name="whatsapp" type="tel" autoComplete="tel" placeholder="+1 234 567 8900" className={`${field} h-[50px]`} />
+              </label>
+            )}
+            {method === "telegram" && (
+              <label className={label}>
+                Telegram username
+                <input name="telegram" placeholder="@username" className={`${field} h-[50px]`} />
+              </label>
             )}
 
-            {contactMethod === "telegram" && (
-              <div className="animate-[fadeIn_0.2s_ease-out]">
-                <label className={labelCls}>Telegram username *</label>
-                <input
-                  name="telegram"
-                  required
-                  placeholder="@username"
-                  className={inputCls}
-                />
-              </div>
+            {err && (
+              <p role="alert" className="text-[14px] text-[#ffb49c]">
+                {err}
+              </p>
             )}
-
-            {error && <p className="text-xs text-red-500">{error}</p>}
-
-            <button
-              type="submit"
-              disabled={sending}
-              className="w-full h-11 rounded-full btn--gold text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2"
-            >
-              {sending ? (
-                <>
-                  <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                  </svg>
-                  Sending...
-                </>
-              ) : (
-                mode === "audit" ? "Send for audit" : "Send brief"
-              )}
+            <button type="submit" disabled={sending} className="k-btn k-btn-sun flex h-[54px] text-[16px]">
+              {sending ? "Sending…" : isAudit ? "Send for audit" : "Send brief"}
             </button>
+            <p className="-mt-1.5 text-center text-[13px] text-subtle">
+              First reply within 24 hours on business days. No calls required.
+            </p>
           </form>
         )}
       </div>

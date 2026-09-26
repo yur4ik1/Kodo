@@ -9,15 +9,20 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
   const fillRef = useRef<HTMLSpanElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
-  const [ready, setReady] = useState(false);
+  /* Reduced motion skips the count: ready from the start */
+  const [ready, setReady] = useState(prefersReducedMotion);
 
-  /* Count 0 → 100: the wordmark fills violet left→right, the dot lights up last. */
+  /* Count 0 → 100: the wordmark fills ember left→right, the dot lights up last. */
   useEffect(() => {
+    /* Desktop-only intro: below md it is hidden by CSS, so finish at once */
+    if (!window.matchMedia("(min-width: 768px)").matches) {
+      onComplete();
+      return;
+    }
     if (prefersReducedMotion()) {
       fillRef.current?.style.setProperty("--fill", "100%");
       if (dotRef.current) dotRef.current.style.opacity = "1";
       if (counterRef.current) counterRef.current.textContent = "100";
-      setReady(true);
       return;
     }
 
@@ -35,7 +40,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       },
     });
     return () => { tl.kill(); };
-  }, []);
+  }, [onComplete]);
 
   /* Exit: lift + fade the whole overlay away. */
   useEffect(() => {
@@ -50,14 +55,14 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
   }, [ready, onComplete]);
 
   return (
-    <div ref={rootRef} className="fixed inset-0 z-[100] bg-background flex items-center justify-center">
+    <div ref={rootRef} className="fixed inset-0 z-[100] hidden items-center justify-center bg-canvas md:flex">
       <div className="preloader-word inline-flex items-end">
         <span
           ref={fillRef}
-          className="font-display lowercase font-bold text-[clamp(3rem,11vw,5.5rem)] tracking-[-0.04em] leading-none"
+          className="text-[clamp(3rem,11vw,5.5rem)] leading-none font-bold tracking-[-0.04em] lowercase"
           style={{
             background:
-              "linear-gradient(90deg, var(--color-accent) var(--fill, 0%), rgba(25,23,28,0.12) var(--fill, 0%))",
+              "linear-gradient(90deg, var(--color-ember) var(--fill, 0%), rgb(255 236 220 / 0.12) var(--fill, 0%))",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",
@@ -68,14 +73,14 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
         <span
           ref={dotRef}
           aria-hidden
-          className="ml-[0.16em] mb-[0.16em] w-3.5 h-3.5 md:w-5 md:h-5 rounded-[3px] bg-accent"
+          className="mb-[0.16em] ml-[0.16em] size-3.5 rounded-[3px] bg-ember md:size-5"
           style={{ opacity: 0 }}
         />
       </div>
 
       <span
         ref={counterRef}
-        className="absolute bottom-8 right-8 text-sm font-mono tabular-nums text-muted"
+        className="absolute right-8 bottom-8 font-mono text-sm text-subtle tabular-nums"
       >
         0
       </span>

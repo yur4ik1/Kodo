@@ -1,35 +1,32 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ThemeScript from "@/components/ThemeScript";
 import "./globals.css";
 
-/* Display/headings: Switzer (Swiss grotesque — closest free match to Jitter's
-   TWK Lausanne), self-hosted variable font. Body/UI: Inter. */
+/* Switzer, self-hosted variable font — the only typeface in the design. */
 const switzer = localFont({
   src: "./fonts/Switzer-Variable.woff2",
   variable: "--font-switzer",
   display: "swap",
   weight: "100 900",
+  /* Glyphs Switzer lacks (→, ×) fall back to system-ui, as in the design */
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-  adjustFontFallback: true,
-});
+export const viewport: Viewport = {
+  themeColor: "#120d0b",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kodo.build"),
   title: {
-    default: "Kodo | Design-Led Webflow, HubSpot & React Studio",
+    default: "Kodo | Design-led Webflow, HubSpot and React studio",
     template: "%s | Kodo",
   },
   description:
-    "Senior-led studio for Webflow, HubSpot, and Next.js. Documented migration: SOAX 3× faster loads, +42% organic (3 mo.), strong Core Web Vitals. Turnkey UI/UX + build or dev from handoff.",
+    "Senior-led studio for Webflow, HubSpot and Next.js. SimplyNode: ~700 pages moved from Webflow to Next.js + Storyblok, PageSpeed 90+ on mobile, Core Web Vitals passed. SOAX: 3× faster loads. Turnkey UI/UX and build, or dev from your handoff.",
   keywords: [
     "UI UX design agency",
     "Webflow design and development",
@@ -101,14 +98,7 @@ export const metadata: Metadata = {
   verification: {
     google: "AjGCYrOzh2mRg1cvbMg5D119tQU4UoQhqRn6aRic6nU",
   },
-  icons: {
-    icon: [{ url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" }],
-    apple: [{ url: "/favicon.ico", sizes: "180x180", type: "image/x-icon" }],
-  },
   manifest: "/manifest.webmanifest",
-  other: {
-    "theme-color": "#f2f1f3",
-  },
 };
 
 const jsonLd = {
@@ -145,60 +135,6 @@ const jsonLd = {
       publisher: { "@id": "https://kodo.build/#organization" },
       description:
         "Kodo builds fast, conversion-focused sites and apps on Webflow, HubSpot, and Next.js. Read the SOAX migration case study for Core Web Vitals, load time, and organic traffic results.",
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://kodo.build/#faq",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Do I need a finished design file (e.g. Figma) to start?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "No. We offer full turnkey design and development - from goals and references through UI/UX and build - or implementation-only when your Figma or other handoff is already approved. Scope, timeline, and revision rounds are fixed in writing before work begins.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How much does a website cost?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "A landing page starts at $500, a multi-page site from $1,000, React apps from $3,000. We send a clear quote within 24 hours after you describe your project.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How long does it take?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Landing page: 7-10 days. Multi-page site: 2-3 weeks. React app: 3-5 weeks. We always agree on a deadline upfront.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do design and development work together?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "We scope UI/UX and engineering as one roadmap. You can hire us for a full turnkey engagement or for development only when your design is ready. Deliverables and revision rounds are agreed before kickoff - no surprise add-ons.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Do you offer ongoing support?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. We have monthly retainer plans for updates, improvements, and new features.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do we communicate during the project?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Via Notion and Loom updates. You always know what is happening without scheduling calls.",
-          },
-        },
-      ],
     },
     {
       "@type": "Service",
@@ -239,23 +175,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${switzer.variable} ${inter.variable} antialiased`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={switzer.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <ThemeScript />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="overflow-x-hidden" suppressHydrationWarning>
-        <ThemeProvider>
-          {children}
-        </ThemeProvider>
+      <body suppressHydrationWarning>
+        {children}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-MV9RPB7R6L"
           strategy="lazyOnload"
