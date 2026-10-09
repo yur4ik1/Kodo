@@ -59,7 +59,6 @@ const secondaryAction = "k-btn k-btn-outline h-[50px] px-5 text-[15px]";
 
 /* Language-neutral part of the project cards; text from dict.home.work.projects (same order) */
 const PROJECTS = [
-  { title: "Prompt Copilot", domain: "prompt-copilot.ai", url: "https://prompt-copilot.ai/", img: "/portfolio/pcp.webp" },
   { title: "Ninjable", domain: "ninjable.io", url: "https://ninjable.io/", img: "/portfolio/ninjable.webp" },
   { title: "TIA", domain: "tia.gr", url: "https://tia.gr/", img: "/portfolio/tia.webp" },
 ];
@@ -241,7 +240,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
         <div
           data-spot
           data-reveal="1"
-          className="flex min-h-[320px] flex-col items-start justify-center gap-4 rounded-[32px] border border-[rgba(255,190,150,.26)] p-[clamp(28px,3vw,44px)]"
+          className="col-span-full flex min-h-[320px] flex-col items-start justify-center gap-4 rounded-[32px] border border-[rgba(255,190,150,.26)] p-[clamp(28px,3vw,44px)]"
           style={{
             background:
               "radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgba(255,130,70,.16),transparent 42%),linear-gradient(180deg,rgba(255,106,43,.16) 0%,rgba(255,106,43,.03) 100%)",

@@ -122,7 +122,7 @@ export default function Hero({ t }: { t: Dict["home"]["hero"] }) {
             <div aria-hidden="true" className="absolute top-[15%] left-0 z-[1] w-[min(330px,58%)]">
               <div data-depth="0.5" className={depthLayer}>
                 <div className="origin-top-right rotate-[-8deg]">
-                  <ShotCard src="/portfolio/pcp.webp" domain="prompt-copilot.ai" title="Prompt Copilot" tag={t.shotTags[0]} />
+                  <ShotCard src="/portfolio/tia.webp" domain="tia.gr" title="TIA" tag={t.shotTags[0]} />
                 </div>
               </div>
             </div>

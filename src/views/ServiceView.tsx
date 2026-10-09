@@ -17,7 +17,7 @@ export const SERVICE_PATH: Record<ServiceId, string> = {
 };
 
 /* Links for dict.react.cases (same order) */
-const REACT_CASE_LINKS = ["https://www.simplynode.io/", "https://prompt-copilot.ai/"];
+const REACT_CASE_LINKS = ["https://www.simplynode.io/"];
 
 export default function ServiceView({ locale, id }: { locale: Locale; id: ServiceId }) {
   const t = getDict(locale);

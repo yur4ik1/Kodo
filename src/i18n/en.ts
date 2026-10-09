@@ -144,8 +144,8 @@ export const en = {
         "Zero lost URLs, SEO kept intact",
         "163 CMS blocks editors build pages with",
       ],
-      /* side screenshots: Prompt Copilot, Ninjable */
-      shotTags: ["AI Chrome extension", "HubSpot theme"],
+      /* side screenshots: TIA, Ninjable */
+      shotTags: ["HubSpot CMS", "HubSpot theme"],
     },
     clients: { title: "Shipped for" },
     services: {
@@ -216,13 +216,8 @@ export const en = {
         read: "Read the story",
         similar: "Plan a similar rebuild",
       },
-      /* Prompt Copilot, Ninjable, TIA */
+      /* Ninjable, TIA */
       projects: [
-        {
-          tags: "React · Chrome extension",
-          desc: "AI Chrome extension and React dashboard with authentication, billing flow and a modular architecture across multiple platforms.",
-          hl: ["Multi-platform logic", "Billing integration", "Maintainable code"],
-        },
         {
           tags: "HubSpot · Custom modules",
           desc: "HubSpot-powered marketing site for a gamified HR platform: custom theme, reusable modules and CMS-driven content.",
@@ -452,19 +447,13 @@ export const en = {
     ],
     casesEyebrow: "Case study",
     casesTitle: "Results that speak for themselves",
-    /* SimplyNode, Prompt Copilot */
+    /* SimplyNode */
     cases: [
       {
         title: "SimplyNode - Webflow to Next.js at scale",
         body: "A proxy provider’s site with ~700 pages moved from Webflow to Next.js and Storyblok, redesigned from scratch. PageSpeed on mobile went from 37 to 90+, with Core Web Vitals passed for real users.",
         tags: ["Next.js", "Storyblok", "Performance"],
         cta: "Visit simplynode.io",
-      },
-      {
-        title: "Prompt Copilot - AI extension and dashboard",
-        body: "An AI Chrome extension and React dashboard with authentication, a billing flow and a modular architecture shared across platforms.",
-        tags: ["React", "Chrome extension", "Billing"],
-        cta: "Visit prompt-copilot.ai",
       },
     ],
     processTitle: "Structured sprints. Real progress.",
