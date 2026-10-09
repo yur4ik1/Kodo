@@ -145,8 +145,8 @@ export const uk: Dict = {
         "Жодного втраченого URL, SEO збережено",
         "163 CMS-блоки, з яких редактори збирають сторінки",
       ],
-      /* side screenshots: Prompt Copilot, Ninjable */
-      shotTags: ["AI-розширення для Chrome", "Тема HubSpot"],
+      /* side screenshots: TIA, Ninjable */
+      shotTags: ["HubSpot CMS", "Тема HubSpot"],
     },
     clients: { title: "Працювали з" },
     services: {
@@ -217,13 +217,8 @@ export const uk: Dict = {
         read: "Читати історію",
         similar: "Спланувати схожий перезапуск",
       },
-      /* Prompt Copilot, Ninjable, TIA */
+      /* Ninjable, TIA */
       projects: [
-        {
-          tags: "React · Розширення для Chrome",
-          desc: "AI-розширення для Chrome і дашборд на React з автентифікацією, сценарієм оплати й модульною архітектурою для кількох платформ.",
-          hl: ["Мультиплатформна логіка", "Інтеграція оплат", "Код, зручний у підтримці"],
-        },
         {
           tags: "HubSpot · Індивідуальні модулі",
           desc: "Маркетинговий сайт на HubSpot для гейміфікованої HR-платформи: індивідуальна тема, багаторазові модулі та контент через CMS.",
@@ -453,19 +448,13 @@ export const uk: Dict = {
     ],
     casesEyebrow: "Кейс",
     casesTitle: "Результати, які говорять самі за себе",
-    /* SimplyNode, Prompt Copilot */
+    /* SimplyNode */
     cases: [
       {
         title: "SimplyNode: з Webflow на Next.js у великому масштабі",
         body: "Сайт проксі-провайдера на ~700 сторінок переїхав із Webflow на Next.js і Storyblok, дизайн створено з нуля. PageSpeed на мобільних зріс із 37 до 90+, а Core Web Vitals пройдено за даними реальних користувачів.",
         tags: ["Next.js", "Storyblok", "Швидкодія"],
         cta: "Відкрити simplynode.io",
-      },
-      {
-        title: "Prompt Copilot: AI-розширення й дашборд",
-        body: "AI-розширення для Chrome і дашборд на React з автентифікацією, сценарієм оплати й модульною архітектурою, спільною для всіх платформ.",
-        tags: ["React", "Розширення для Chrome", "Білінг"],
-        cta: "Відкрити prompt-copilot.ai",
       },
     ],
     processTitle: "Чіткі спринти. Реальний прогрес.",

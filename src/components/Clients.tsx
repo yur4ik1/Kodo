@@ -1,4 +1,4 @@
-const CLIENTS = ["SimplyNode", "SOAX", "Prompt Copilot", "Ninjable", "TIA"];
+const CLIENTS = ["SimplyNode", "SOAX", "Ninjable", "TIA"];
 
 /* "Shipped for" marquee — three copies loop at -33.333% (see .k-marquee) */
 export default function Clients({ title }: { title: string }) {

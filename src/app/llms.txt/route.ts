@@ -37,9 +37,8 @@ ${services}
 
 - **SimplyNode** (simplynode.io): ${h.work.simplynode.text} ~700 pages migrated with zero lost URLs, PageSpeed on mobile from 37 to 90+, Core Web Vitals passed for real users (LCP 2 s, INP 195 ms, CLS 0), 163 CMS blocks for editors.
 - **SOAX** (soax.com), a founder's project from before Kodo: ${h.work.soax.text}
-- **Prompt Copilot** (prompt-copilot.ai): ${h.work.projects[0].desc}
-- **Ninjable** (ninjable.io): ${h.work.projects[1].desc}
-- **TIA** (tia.gr): ${h.work.projects[2].desc}
+- **Ninjable** (ninjable.io): ${h.work.projects[0].desc}
+- **TIA** (tia.gr): ${h.work.projects[1].desc}
 
 ## FAQ
 
