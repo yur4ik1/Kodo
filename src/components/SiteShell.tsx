@@ -64,7 +64,7 @@ export default function SiteShell({ children, locale, chrome, preloader = false,
       <div lang={locale} className="contents">
         <a
           href="#main"
-          className="fixed top-3 -left-[9999px] z-[200] rounded-full bg-cream px-[18px] py-3 text-[15px] font-semibold text-ink focus:left-4"
+          className="fixed top-3 -left-[9999px] z-[200] rounded-full bg-ink px-[18px] py-3 text-[15px] font-semibold text-on-ink focus:left-4"
         >
           {chrome.skip}
         </a>

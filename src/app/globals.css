@@ -1,44 +1,41 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Design tokens — Kodo warm-dark system (source: "Kodo Home.dc.html")
-   Canvas #120d0b · panels #1a1310 · cream text #fbf7f3 · ember #ff7a3d · sun #ffd35a
-   Every hairline and glass fill is the warm "haze" rgb(255 236 220) at low alpha,
-   so borders read as bg-haze/5, border-haze/10 … straight from the design values.
+   Design tokens — Kodo light system (brand reference, 24.10): white page,
+   cool near-white panels with a blueprint grid, navy ink for text and
+   buttons, one electric-indigo accent. Hairlines and tints are the ink at
+   low alpha (border-line/10, bg-line/5). .k-dark (footer) re-points the same
+   tokens at a dark navy palette, so components keep one set of classes.
    ========================================================================== */
 
 @theme {
-  /* Semantic names shared with older utilities (bg-background, text-muted…) */
-  --color-background: #120d0b;
-  --color-foreground: #fbf7f3;
-  --color-surface: #1a1310;
-  --color-card: #1a1310;
-  --color-muted: #b4a8a0;
-  --color-border: rgb(255 236 220 / 0.08);
-  --color-accent: #ff7a3d;
-  --color-accent-foreground: #1d0f08;
-
   /* Surfaces */
-  --color-canvas: #120d0b;
-  --color-panel: #1a1310;
-  --color-cream: #fbf7f3;
-  --color-haze: #ffecdc;
+  --color-canvas: #ffffff; /* page: pure white */
+  --color-panel: #f2f4fa; /* rounded panels: hero, contact, page heroes */
+  --color-card: #ffffff; /* cards, menus, modals */
 
-  /* Text ramp, brightest → dimmest */
-  --color-soft: #efe5dd;
-  --color-dim: #e3d8d0;
-  --color-quiet: #cfc3bb;
-  --color-lead: #b9ada5;
-  --color-subtle: #8d817a;
+  /* Text ramp, strongest → faintest (all ≥ 4.5:1 on page and panels) */
+  --color-fg: #101428;
+  --color-soft: #1f2338;
+  --color-dim: #2e3247;
+  --color-quiet: #3d4157;
+  --color-lead: #4b4f66;
+  --color-muted: #575b72;
+  --color-subtle: #64687f;
 
-  /* Warm accents */
-  --color-flame: #ff6a2b;
-  --color-ember: #ff7a3d;
-  --color-apricot: #ff9a66;
-  --color-peach: #ffb07a;
-  --color-sun: #ffd35a;
-  --color-ink: #1d140f; /* text on cream / sun */
-  --color-ember-ink: #1d0f08; /* text on ember */
+  /* Hairlines and tints */
+  --color-line: #101428;
+
+  /* Electric-indigo accent */
+  --color-accent: #3a17f0; /* dots, rules, large accent type */
+  --color-accent-ink: #2f10cc; /* small accent text and icons */
+  --color-accent-soft: #ebe8fe; /* pale tint behind accent icons */
+  --color-lilac: #7d5cf8; /* blueprint nodes, light end of glows */
+  --color-on-accent: #ffffff;
+
+  /* Inverse: dark buttons, active pills */
+  --color-ink: #101428;
+  --color-on-ink: #ffffff;
 
   --breakpoint-xs: 26.25rem; /* 420px — header CTA appears */
   --breakpoint-nav: 61.25rem; /* 980px — desktop nav, hero chips, 4-up pricing */
@@ -59,13 +56,13 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background: var(--color-canvas);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     overflow-x: clip;
     background: var(--color-canvas);
-    color: var(--color-cream);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -73,12 +70,12 @@
   }
 
   ::selection {
-    background-color: var(--color-sun);
-    color: var(--color-ink);
+    background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
+    color: var(--color-fg);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-peach);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 10px;
   }
@@ -86,6 +83,27 @@
   input::placeholder,
   textarea::placeholder {
     color: var(--color-subtle);
+  }
+
+  /* Dark island (footer): same tokens, dark navy values */
+  .k-dark {
+    --color-panel: #11132a;
+    --color-card: #24274a; /* lighter than the panel: raised pills */
+    --color-fg: #f2f3fa;
+    --color-soft: #e6e8f3;
+    --color-dim: #d5d8e6;
+    --color-quiet: #c0c3d4;
+    --color-lead: #acafc2;
+    --color-muted: #9ea2b6;
+    --color-subtle: #8a8ea3;
+    --color-line: #f2f3fa;
+    --color-accent: #8b6bff;
+    --color-accent-ink: #b4a3ff;
+    --color-accent-soft: #262060;
+    --color-ink: #f2f3fa;
+    --color-on-ink: #101428;
+    color: var(--color-fg);
+    color-scheme: dark;
   }
 }
 
@@ -106,34 +124,34 @@
    ========================================================================== */
 
 @layer components {
-  /* Section pill above headings — "What we do", "Process"… */
+  /* Section label above headings — "— WHAT WE DO", "— PROCESS"… The negative
+     margin takes back the tracking after the last letter, so it centres true. */
   .k-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    height: 34px;
-    padding: 0 16px;
-    border-radius: 999px;
-    background: rgb(255 236 220 / 0.05);
-    border: 1px solid rgb(255 236 220 / 0.1);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-soft);
+    gap: 14px;
+    margin-right: -0.22em;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
   }
   .k-eyebrow::before {
     content: "";
-    width: 6px;
-    height: 6px;
+    flex: none;
+    width: 28px;
+    height: 2px;
     border-radius: 2px;
-    background: var(--color-ember);
+    background: var(--color-accent);
   }
 
   .k-title {
     margin: 0;
-    font-weight: 600;
+    font-weight: 700;
     font-size: clamp(34px, 5.4vw, 64px);
     line-height: 1.04;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.042em;
     text-wrap: balance;
   }
 
@@ -148,9 +166,9 @@
   .k-label {
     font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-apricot);
+    color: var(--color-accent-ink);
   }
 
   /* --- Buttons: pill shape; size comes from utilities (h-14 px-[30px]…) --- */
@@ -174,141 +192,265 @@
     opacity: 0.7;
   }
 
-  .k-btn-sun {
-    background: linear-gradient(180deg, #ffe16a 0%, #ffc21a 100%);
-    color: var(--color-ink);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.65);
-  }
-  .k-btn-sun-glow {
+  /* Main call to action: navy ink pill */
+  .k-btn-primary {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.65),
-      0 10px 30px -10px rgb(255 190 40 / 0.6);
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 1px 2px rgb(16 20 40 / 0.2);
+  }
+  .k-btn-glow {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 16px 32px -14px rgb(16 20 40 / 0.55);
   }
 
-  .k-btn-cream {
-    background: var(--color-cream);
-    color: var(--color-ink);
+  /* White pill — secondary actions */
+  .k-btn-light {
+    background: var(--color-card);
+    color: var(--color-fg);
+    border: 1px solid color-mix(in oklab, var(--color-line) 9%, transparent);
+    box-shadow: 0 2px 8px -2px rgb(16 20 40 / 0.08);
   }
 
+  /* Outlined pill ("See our work") */
   .k-btn-ghost {
-    background: rgb(255 236 220 / 0.06);
-    border: 1px solid rgb(255 236 220 / 0.16);
-    color: var(--color-cream);
+    background: transparent;
+    border: 1.5px solid color-mix(in oklab, var(--color-line) 82%, transparent);
+    color: var(--color-fg);
   }
 
   .k-btn-outline {
     background: transparent;
-    border: 1px solid rgb(255 255 255 / 0.4);
-    color: #fff;
+    border: 1px solid color-mix(in oklab, var(--color-line) 20%, transparent);
+    color: var(--color-fg);
   }
 
   @media (hover: hover) {
-    .k-btn-sun:hover {
-      filter: brightness(1.06);
+    .k-btn-primary:hover {
+      background: color-mix(in oklab, var(--color-ink) 80%, var(--color-accent));
     }
-    .k-btn-sun-glow:hover {
+    .k-btn-glow:hover,
+    .k-btn-nav:hover {
       box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.7),
-        0 14px 40px -10px rgb(255 190 40 / 0.8);
+        inset 0 1px 0 rgb(255 255 255 / 0.16),
+        0 18px 38px -14px rgb(52 28 164 / 0.6);
     }
-    .k-btn-sun-nav:hover {
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.7),
-        0 10px 30px -10px rgb(255 190 40 / 0.6);
-    }
-    .k-btn-cream:hover {
-      background: #fff;
-      color: var(--color-ink);
+    .k-btn-light:hover {
+      border-color: color-mix(in oklab, var(--color-line) 18%, transparent);
+      box-shadow: 0 12px 26px -12px rgb(16 20 40 / 0.25);
     }
     .k-btn-ghost:hover {
-      background: rgb(255 255 255 / 0.11);
-      border-color: rgb(255 236 220 / 0.28);
-      color: #fff;
+      background: color-mix(in oklab, var(--color-line) 5%, transparent);
     }
     .k-btn-outline:hover {
-      background: rgb(255 236 220 / 0.1);
+      background: color-mix(in oklab, var(--color-line) 5%, transparent);
+      border-color: color-mix(in oklab, var(--color-line) 32%, transparent);
     }
   }
 
   /* --- Cards. --mx/--my are set by the pointer spotlight in Motion.tsx --- */
   .k-card {
     --spot-size: 520px;
-    --spot: rgb(255 130 70 / 0.12);
+    --spot: rgb(58 23 240 / 0.06);
     border-radius: 32px;
-    border: 1px solid rgb(255 236 220 / 0.08);
+    border: 1px solid color-mix(in oklab, var(--color-line) 7%, transparent);
     background:
       radial-gradient(var(--spot-size) circle at var(--mx, -999px) var(--my, -999px), var(--spot), transparent 42%),
-      linear-gradient(180deg, #241a16 0%, #1a1310 100%);
+      var(--color-card);
+    box-shadow:
+      0 1px 2px rgb(16 20 40 / 0.04),
+      0 24px 48px -32px rgb(16 20 40 / 0.22);
   }
 
-  .k-card-ember {
+  /* Featured: white glass with an indigo glow (hero case, SimplyNode, CTAs) */
+  .k-card-feature {
     border-radius: 32px;
-    border: 1px solid rgb(255 190 150 / 0.3);
+    border: 1px solid rgb(58 23 240 / 0.16);
     background:
-      radial-gradient(640px circle at var(--mx, -999px) var(--my, -999px), rgb(255 236 220 / 0.12), transparent 42%),
-      linear-gradient(165deg, #d65f2e 0%, #a4421e 34%, #4c2616 72%, #231814 100%);
-    box-shadow: 0 40px 80px -40px rgb(255 106 43 / 0.6);
+      radial-gradient(640px circle at var(--mx, -999px) var(--my, -999px), rgb(255 255 255 / 0.8), transparent 42%),
+      radial-gradient(60% 55% at 22% 78%, rgb(125 92 248 / 0.14), transparent 70%),
+      radial-gradient(45% 45% at 100% 0%, rgb(152 124 245 / 0.16), transparent 70%),
+      linear-gradient(180deg, #ffffff 0%, #f3f1ff 100%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 2px rgb(16 20 40 / 0.05),
+      0 40px 80px -44px rgb(52 28 164 / 0.45);
   }
 
-  /* Rounded panel with the starfield — hero, contact, footer, page heroes */
+  /* Rounded panel — hero, contact, page heroes. Light falls from the top. */
   .k-panel {
     position: relative;
     overflow: hidden;
     isolation: isolate;
     border-radius: clamp(26px, 4vw, 44px);
-    background: var(--color-panel);
-    border: 1px solid rgb(255 236 220 / 0.06);
+    background:
+      radial-gradient(120% 70% at 50% 0%, #fff 0%, transparent 70%),
+      var(--color-panel);
+    border: 1px solid color-mix(in oklab, var(--color-line) 6%, transparent);
+    box-shadow: inset 0 1px 0 #fff;
   }
 
-  /* Ember icon tile — services, principles, menu items */
+  /* Blueprint backdrop (brand reference): a faint grid with indigo nodes on
+     its crossings, dot patches and thin arcs. Sits in a panel behind the
+     content; the mask keeps the middle clear for text. See Blueprint.tsx. */
+  .k-blueprint {
+    --cell: 160px;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(16 20 40 / 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(16 20 40 / 0.055) 1px, transparent 1px);
+    background-size: var(--cell) var(--cell);
+    -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, transparent 38%, #000 88%);
+    mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, transparent 38%, #000 88%);
+  }
+  /* Indigo square on a grid crossing; --x / --y count cells from the top left */
+  .k-node {
+    position: absolute;
+    left: calc(var(--cell) * var(--x));
+    top: calc(var(--cell) * var(--y));
+    width: 7px;
+    height: 7px;
+    translate: -50% -50%;
+    border-radius: 1.5px;
+    background: var(--color-lilac);
+    box-shadow: 0 0 0 4px rgb(125 92 248 / 0.1);
+  }
+  /* A patch of dots that fades out at its edges */
+  .k-dots {
+    position: absolute;
+    background-image: radial-gradient(rgb(16 20 40 / 0.2) 1.1px, transparent 1.5px);
+    background-size: 16px 16px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+    mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  }
+  .k-arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .k-arcs path {
+    fill: none;
+    stroke: var(--color-lilac);
+    stroke-opacity: 0.45;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Glossy indigo glass — the round "</>" badge from the brand reference.
+     .k-tile is the same material as a rounded square for icon tiles. */
+  .k-gloss,
+  .k-tile {
+    background: radial-gradient(circle at 32% 22%, #5b48e3 0%, #2b1f93 52%, #160f4c 100%);
+    border: 1px solid rgb(139 107 255 / 0.55);
+    color: #d4c8ff;
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.35),
+      inset 0 -8px 16px rgb(8 6 30 / 0.45),
+      0 16px 34px -14px rgb(58 23 240 / 0.6);
+  }
   .k-tile {
     display: grid;
     place-items: center;
     flex: 0 0 auto;
-    background: linear-gradient(160deg, rgb(255 130 70 / 0.26), rgb(255 106 43 / 0.08));
-    border: 1px solid rgb(255 130 70 / 0.28);
-    color: var(--color-peach);
+    box-shadow:
+      inset 0 1px 1px rgb(255 255 255 / 0.3),
+      inset 0 -6px 14px rgb(8 6 30 / 0.4),
+      0 10px 22px -12px rgb(58 23 240 / 0.55);
   }
 
+  /* Indigo bloom under a code window: set it a little larger than the window
+     (inset-[…_-8%…]) so the light spills past the edges, as on the reference */
+  .k-bloom {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(closest-side, rgb(58 23 240 / 0.85), rgb(125 92 248 / 0.6) 55%, transparent 100%),
+      radial-gradient(40% 40% at 18% 28%, rgb(139 107 255 / 0.5), transparent 100%);
+    filter: blur(34px);
+  }
+
+  /* White glass card floating over an illustration (hero case numbers) */
+  .k-glass {
+    border: 1px solid rgb(255 255 255 / 0.85);
+    background: rgb(255 255 255 / 0.8);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 24px 50px -22px rgb(16 20 40 / 0.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+
+  /* White tag with a soft shadow (as on the reference chips) */
   .k-chip {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     height: 30px;
-    padding: 0 12px;
-    border-radius: 999px;
-    background: rgb(255 236 220 / 0.04);
-    border: 1px solid rgb(255 236 220 / 0.1);
+    padding: 0 11px;
+    border-radius: 9px;
+    background: var(--color-card);
+    border: 1px solid color-mix(in oklab, var(--color-line) 8%, transparent);
+    box-shadow: 0 1px 2px rgb(16 20 40 / 0.05);
     font-size: 12.5px;
     font-weight: 500;
     color: var(--color-dim);
   }
 
-  /* Planet horizon — the glowing arc under the hero stage and the contact panel */
-  .k-horizon {
+  /* Indigo aurora — soft light that slowly drifts behind the hero stage and
+     at the foot of panels. Position and size come from utilities. */
+  .k-aurora {
     position: absolute;
     left: 50%;
-    width: 2600px;
-    height: 2600px;
-    margin-left: -1300px;
-    border-radius: 50%;
-    border: 1.5px solid transparent;
-    border-top-color: rgb(255 176 128 / 0.95);
-    background: #140e0c;
-    box-shadow:
-      0 -34px 120px -30px rgb(255 106 43 / 0.85),
-      inset 0 50px 110px -60px rgb(255 130 70 / 0.55);
+    z-index: -1;
+    width: min(1500px, 150%);
+    aspect-ratio: 2.4;
+    translate: -50% 0;
+    pointer-events: none;
+  }
+  .k-aurora::before,
+  .k-aurora::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .k-aurora::before {
+    background:
+      radial-gradient(28% 40% at 24% 50%, rgb(58 23 240 / 0.16), transparent 70%),
+      radial-gradient(26% 38% at 76% 46%, rgb(152 124 245 / 0.3), transparent 70%);
+    animation: k-aurora-a 18s ease-in-out infinite alternate;
+  }
+  .k-aurora::after {
+    background:
+      radial-gradient(24% 32% at 50% 34%, rgb(110 130 255 / 0.16), transparent 70%),
+      radial-gradient(20% 30% at 10% 32%, rgb(190 176 255 / 0.34), transparent 70%),
+      radial-gradient(20% 30% at 90% 62%, rgb(125 92 248 / 0.2), transparent 70%);
+    animation: k-aurora-b 24s ease-in-out infinite alternate;
   }
 
-  /* Hero headline fills */
-  .k-text-sheen {
-    background: linear-gradient(180deg, #fffaf6 25%, #cdb6a7 120%);
+  /* Headline fills */
+  .k-text-ink {
+    background: linear-gradient(180deg, var(--color-fg) 40%, #3a3f5c 150%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .k-text-fire {
-    background: linear-gradient(90deg, #ff6a2b 0%, #ff9a4d 45%, #ffd35a 100%);
+  .k-text-accent {
+    background: linear-gradient(100deg, #3412e6 0%, #4a2bff 55%, #3a17f0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Step numbers fading into the card */
+  .k-num {
+    background: linear-gradient(180deg, var(--color-accent) 0%, color-mix(in oklab, var(--color-accent) 12%, transparent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -324,10 +466,10 @@
   .k-prose h2 {
     margin: 2.4em 0 0.7em;
     font-size: clamp(24px, 2.4vw, 30px);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.025em;
-    color: var(--color-cream);
+    color: var(--color-fg);
     text-wrap: balance;
   }
   .k-prose h2:first-child {
@@ -356,19 +498,22 @@
     width: 6px;
     height: 6px;
     border-radius: 2px;
-    background: var(--color-ember);
+    background: var(--color-accent);
   }
   .k-prose strong {
     font-weight: 600;
-    color: var(--color-cream);
+    color: var(--color-fg);
   }
   .k-prose a {
-    color: var(--color-peach);
+    color: var(--color-accent-ink);
     font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
+    text-underline-offset: 3px;
     transition: color 180ms ease;
   }
   .k-prose a:hover {
-    color: #fff;
+    color: var(--color-fg);
   }
 
   /* --- Motion hooks (JS side lives in Motion.tsx) --- */
@@ -407,10 +552,6 @@
   .k-marquee {
     animation: k-marquee 42s linear infinite;
   }
-
-  .k-pulse {
-    animation: k-pulse 1900ms ease-out infinite;
-  }
 }
 
 /* Starts at .01, not 0: visually identical, but the browser counts the hero
@@ -434,12 +575,21 @@
   }
 }
 
-@keyframes k-pulse {
+@keyframes k-aurora-a {
   from {
-    box-shadow: 0 0 0 0 rgb(255 130 70 / 0.6);
+    transform: translate3d(-4%, 3%, 0) scale(1);
   }
   to {
-    box-shadow: 0 0 0 9px rgb(255 130 70 / 0);
+    transform: translate3d(5%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes k-aurora-b {
+  from {
+    transform: translate3d(5%, -2%, 0) scale(1.06);
+  }
+  to {
+    transform: translate3d(-5%, 3%, 0) scale(0.94);
   }
 }
 

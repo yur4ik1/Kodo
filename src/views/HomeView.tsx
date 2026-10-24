@@ -30,7 +30,7 @@ export default function HomeView({ locale }: { locale: Locale }) {
         lead={h.process.lead}
         note={
           <>
-            <strong className="font-semibold text-cream">{h.process.noteStrong}</strong> {h.process.noteText}
+            <strong className="font-semibold text-fg">{h.process.noteStrong}</strong> {h.process.noteText}
           </>
         }
         steps={h.process.steps.map((s, i) => ({ ...s, icon: STEP_ICONS[i] }))}

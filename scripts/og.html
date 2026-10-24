@@ -1,0 +1,178 @@
+<!doctype html>
+<!--
+  Social preview template for public/og/kodo-en.png and kodo-uk.png (1200x630).
+  Open scripts/og.html?lang=en (or ?lang=uk) straight from disk in Chrome, set
+  the viewport to 1200x630 and capture a screenshot (DevTools > Capture
+  screenshot); 2x then downscaled reads sharper. Texts below are the ones the
+  images have carried since the first version; change them only on purpose.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Switzer; src: url("../src/app/fonts/Switzer-Variable.woff2") format("woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; }
+body { position: relative; overflow: hidden; font-family: Switzer, system-ui, sans-serif; color: #101428; background: #fff; -webkit-font-smoothing: antialiased; }
+
+/* backdrop: cool panel, blueprint grid, nodes, dots, arcs */
+.bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 70% 0%, #fff 0%, transparent 60%), #eef1f8; }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(16,20,40,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,20,40,.06) 1px, transparent 1px); background-size: 120px 120px; -webkit-mask-image: radial-gradient(ellipse 72% 70% at 74% 48%, transparent 34%, #000 86%); }
+.node { position: absolute; width: 7px; height: 7px; border-radius: 1.5px; background: #7d5cf8; box-shadow: 0 0 0 4px rgba(125,92,248,.12); transform: translate(-50%, -50%); }
+.dots { position: absolute; background-image: radial-gradient(rgba(16,20,40,.22) 1.1px, transparent 1.5px); background-size: 14px 14px; -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent); }
+svg.arcs { position: absolute; inset: 0; }
+svg.arcs path { fill: none; stroke: #7d5cf8; stroke-opacity: .45; stroke-width: 1; }
+
+/* art: tilted code window on an indigo bloom */
+.art { position: absolute; left: 52px; top: 92px; width: 500px; }
+.bloom { position: absolute; inset: -8% -14% -20% -8%; background: radial-gradient(closest-side, rgba(58,23,240,.85), rgba(125,92,248,.6) 55%, transparent 100%), radial-gradient(40% 40% at 18% 28%, rgba(139,107,255,.5), transparent 100%); filter: blur(28px); }
+.tilt { position: relative; transform: perspective(1600px) rotateY(14deg) rotateX(5deg) rotateZ(-2deg); transform-origin: 60% 50%; }
+.win { border-radius: 16px; overflow: hidden; border: 1px solid #2a2f57; background: #14182c; color: #dfe3fb; box-shadow: 0 40px 80px -30px rgba(16,20,40,.55); }
+.titlebar { height: 36px; background: #1c2040; display: flex; align-items: flex-end; padding-left: 13px; }
+.lights { display: flex; gap: 6px; align-self: center; }
+.lights i { display: block; width: 10px; height: 10px; border-radius: 50%; }
+.tab { margin-left: 15px; height: 28px; display: flex; align-items: center; gap: 7px; padding: 0 11px; background: #14182c; border-radius: 8px 8px 0 0; font-size: 11.5px; color: #e3e6fb; }
+.ts { background: #3178c6; color: #fff; font-size: 7.5px; font-weight: 700; border-radius: 3px; padding: 2px 3px; line-height: 1; }
+.body { display: flex; }
+.act { width: 38px; flex: none; background: #171b33; border-right: 1px solid rgba(255,255,255,.06); padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 13px; color: #6f75a3; }
+.act svg { width: 15px; height: 15px; }
+.act svg:first-child { color: #c9cdf0; }
+.code { flex: 1; min-width: 0; padding: 10px 0; font-family: Menlo, ui-monospace, monospace; font-size: 11px; line-height: 1.85; white-space: pre; }
+.ln { display: flex; padding-right: 10px; }
+.ln b { width: 32px; flex: none; text-align: right; padding-right: 11px; color: #4f5579; font-weight: 400; }
+.ln.on { background: rgba(125,92,248,.16); box-shadow: inset 2px 0 0 #8b6bff; }
+.ln.on b { color: #c9cff0; }
+.kw { color: #b79dff; } .fn { color: #7fd3fa; } .str { color: #f0c98d; } .prop { color: #c9b8ff; }
+.status { height: 22px; background: #3a17f0; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 9.5px; font-weight: 500; color: rgba(255,255,255,.9); }
+.badge { position: absolute; right: -28px; top: 34%; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 32% 22%, #5b48e3 0%, #2b1f93 52%, #160f4c 100%); border: 1px solid rgba(139,107,255,.55); color: #d4c8ff; box-shadow: inset 0 1px 1px rgba(255,255,255,.35), inset 0 -8px 16px rgba(8,6,30,.45), 0 16px 34px -14px rgba(58,23,240,.6); }
+.badge svg { width: 28px; height: 28px; }
+
+/* glass case card */
+.case { position: absolute; left: -22px; bottom: -122px; width: 300px; padding: 15px 18px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,.85); background: rgba(255,255,255,.86); box-shadow: inset 0 1px 0 #fff, 0 24px 50px -22px rgba(16,20,40,.45); backdrop-filter: blur(16px) saturate(1.4); }
+.lbl { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #2f10cc; }
+.lbl i { width: 6px; height: 6px; border-radius: 1.5px; background: #3a17f0; }
+.name { margin-top: 6px; font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+.stats { margin-top: 10px; display: flex; gap: 22px; }
+.stats b { display: block; font-size: 25px; line-height: 1; font-weight: 700; letter-spacing: -.045em; }
+.stats s { text-decoration: none; color: #9aa0b8; }
+.stats em { font-style: normal; color: #15904f; }
+.stats span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.3; color: #575b72; }
+
+/* text */
+.text { position: absolute; left: 640px; right: 48px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.logo { display: inline-flex; align-items: flex-end; font-size: 32px; font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.logo i { width: .28em; height: .28em; margin: 0 0 .14em .16em; border-radius: 2px; background: #3a17f0; }
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-top: 30px; font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: #575b72; }
+.eyebrow::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: #3a17f0; }
+h1 { margin-top: 16px; font-size: var(--h, 60px); line-height: .98; font-weight: 700; letter-spacing: -.05em; }
+h1 .ink { display: block; background: linear-gradient(180deg, #101428 40%, #3a3f5c 150%); -webkit-background-clip: text; color: transparent; }
+h1 .acc { display: block; padding-bottom: .08em; background: linear-gradient(100deg, #3412e6 0%, #4a2bff 55%, #3a17f0 100%); -webkit-background-clip: text; color: transparent; }
+.stack { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 13px; font-size: 21px; font-weight: 500; letter-spacing: -.02em; color: #2e3247; }
+.stack i { width: 6px; height: 6px; border-radius: 50%; background: #3a17f0; }
+.chips { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-radius: 11px; background: #fff; border: 1px solid rgba(16,20,40,.07); box-shadow: 0 2px 8px -2px rgba(16,20,40,.1); font-size: 14px; font-weight: 500; color: #2e3247; }
+.chips span::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: #3a17f0; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid">
+  <span class="node" style="left:120px;top:120px"></span>
+  <span class="node" style="left:600px;top:0"></span>
+  <span class="node" style="left:1080px;top:120px"></span>
+  <span class="node" style="left:600px;top:600px"></span>
+  <span class="node" style="left:1080px;top:600px"></span>
+  <span class="dots" style="left:150px;top:24px;width:200px;height:90px"></span>
+  <span class="dots" style="right:24px;top:430px;width:170px;height:120px"></span>
+  <svg class="arcs" viewBox="0 0 1200 630" preserveAspectRatio="none">
+    <path d="M-20 560 C 160 420, 340 400, 560 640" />
+    <path d="M900 90 C 1010 70, 1110 40, 1220 -20" />
+    <path d="M700 660 C 880 560, 1040 520, 1220 505" />
+  </svg>
+</div>
+
+<div class="art">
+  <div class="bloom"></div>
+  <div class="tilt">
+    <div class="win">
+      <div class="titlebar">
+        <span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        <span class="tab"><span class="ts">TS</span>page.tsx<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#8b90b8" stroke-width="2" stroke-linecap="round" style="margin-left:6px"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>
+      </div>
+      <div class="body">
+        <div class="act">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        </div>
+        <div class="code" id="code"></div>
+      </div>
+      <div class="status"><span>main</span><span id="score"></span></div>
+    </div>
+  </div>
+  <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></div>
+  <div class="case">
+    <p class="lbl"><i></i><span id="featured"></span></p>
+    <p class="name">SimplyNode</p>
+    <div class="stats">
+      <div><b>~700</b><span id="pages"></span></div>
+      <div><b><s>37</s>→<em>90+</em></b><span id="speed"></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="text">
+  <div><span class="logo">kodo<i></i></span></div>
+  <p class="eyebrow" id="eyebrow"></p>
+  <h1 id="h1"><span class="ink" id="t1"></span><span class="acc" id="t2"></span></h1>
+  <p class="stack" id="stack"></p>
+  <div class="chips" id="chips"></div>
+</div>
+
+<script>
+/* Texts are the ones on the previous OG images, unchanged */
+const T = {
+  en: {
+    eyebrow: "Senior-led studio", t1: "Measured speed,", t2: "not slide decks.", h: "60px",
+    stack: ["Webflow", "HubSpot", "React & Next.js"],
+    chips: ["Fixed quote in 24h", "Core Web Vitals passed", "Founded by Yurii Kachan"],
+    featured: "Featured case", pages: "pages migrated", speed: "PageSpeed on mobile", score: "PageSpeed 90+",
+  },
+  uk: {
+    eyebrow: "Студія senior-рівня", t1: "Швидкість у цифрах,", t2: "а не в слайдах.", h: "52px",
+    stack: ["Webflow", "HubSpot", "React і Next.js"],
+    chips: ["Фіксована ціна за 24 год", "Core Web Vitals пройдено", "Засновник: Юрій Качан"],
+    featured: "Головний кейс", pages: "сторінок перенесено", speed: "PageSpeed на мобільних", score: "PageSpeed 90+",
+  },
+};
+const CODE = [
+  ['<span class="kw">import</span> { StoryblokStory } <span class="kw">from</span> <span class="str">"@storyblok/react/rsc"</span>;'],
+  ['<span class="kw">import</span> { getStoryblokApi } <span class="kw">from</span> <span class="str">"@/lib/storyblok"</span>;'],
+  [''],
+  ['<span class="kw">export default async function</span> <span class="fn">Page</span>({ params }) {'],
+  ['  <span class="kw">const</span> { slug } = <span class="kw">await</span> params;'],
+  ['  <span class="kw">const</span> { data } = <span class="kw">await</span> <span class="fn">getStoryblokApi</span>().<span class="fn">get</span>('],
+  ['    <span class="str">`cdn/stories/${slug.join("/")}`</span>,'],
+  ['    { version: <span class="str">"published"</span> },'],
+  ['  );'],
+  ['  <span class="kw">return</span> &lt;<span class="fn">StoryblokStory</span> <span class="prop">story</span>={data.story} /&gt;;', true],
+  ['}'],
+];
+const lang = new URLSearchParams(location.search).get("lang") || "en";
+const t = T[lang];
+document.documentElement.lang = lang;
+document.getElementById("eyebrow").textContent = t.eyebrow;
+document.getElementById("t1").textContent = t.t1;
+document.getElementById("t2").textContent = t.t2;
+document.getElementById("h1").style.setProperty("--h", t.h);
+document.getElementById("stack").innerHTML = t.stack.map((s, i) => (i ? "<i></i>" : "") + "<span>" + s.replace(/&/g, "&amp;") + "</span>").join("");
+document.getElementById("chips").innerHTML = t.chips.map((c) => "<span>" + c + "</span>").join("");
+document.getElementById("featured").textContent = t.featured;
+document.getElementById("pages").textContent = t.pages;
+document.getElementById("speed").textContent = t.speed;
+document.getElementById("score").textContent = "✓ " + t.score;
+document.getElementById("code").innerHTML = CODE.map(([l, on], i) => '<div class="ln' + (on ? " on" : "") + '"><b>' + (i + 1) + "</b><code>" + l + "</code></div>").join("");
+</script>
+</body>
+</html>

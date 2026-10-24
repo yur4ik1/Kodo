@@ -62,7 +62,7 @@ export default function AboutView({ locale }: { locale: Locale }) {
             <ul data-reveal="3" aria-label={a.stackLabel} className="mt-6 flex flex-wrap gap-1.5">
               {STACK.map((s) => (
                 <li key={s} className="k-chip">
-                  <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-ember" />
+                  <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
                   {s}
                 </li>
               ))}
@@ -72,7 +72,7 @@ export default function AboutView({ locale }: { locale: Locale }) {
               href={CONTACT.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-peach transition-colors duration-[180ms] ease-[ease] hover:text-white"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-accent-ink transition-colors duration-[180ms] ease-[ease] hover:text-fg"
             >
               {a.linkedin}
               <Icon name="arrow-up-right" className="size-[15px]" />

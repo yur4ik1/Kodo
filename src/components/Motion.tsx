@@ -6,93 +6,12 @@ import { prefersReducedMotion } from "@/lib/motion";
 
 /* Page motion runtime, ported from the design file. Everything is driven by
    data attributes on server-rendered markup:
-   canvas[data-stars] starfield · [data-reveal="i"] blur-up on scroll ·
-   [data-count] count-up · [data-parallax] scroll drift · [data-spot] pointer
-   spotlight · [data-depth] hero tilt · [data-magnetic] buttons · [data-ab…]
-   studio photo entrance. The hero entrance ([data-intro]) is pure CSS. */
+   [data-reveal="i"] blur-up on scroll · [data-count] count-up ·
+   [data-parallax] scroll drift · [data-spot] pointer spotlight ·
+   [data-depth] hero tilt · [data-magnetic] buttons · [data-ab…] studio
+   photo entrance. The hero entrance ([data-intro]) is pure CSS. */
 
 const EASE = "cubic-bezier(.22,.61,.36,1)";
-
-type Star = { x: number; y: number; r: number; a: number; s: number; p: number; tint: boolean; spark: boolean };
-
-function starfield(canvas: HTMLCanvasElement, animate: boolean) {
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return () => {};
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  let w = 0;
-  let h = 0;
-  let list: Star[] = [];
-  let raf = 0;
-  let visible = true;
-
-  const build = () => {
-    const r = canvas.getBoundingClientRect();
-    w = r.width;
-    h = r.height;
-    if (!w || !h) return;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(200, Math.round((w * h) / 7500));
-    list = [];
-    for (let i = 0; i < n; i++) {
-      list.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 0.9 + 0.3,
-        a: Math.random() * 0.5 + 0.25,
-        s: Math.random() * 1.4 + 0.4,
-        p: Math.random() * 6.283,
-        tint: Math.random() < 0.45,
-        spark: Math.random() < 0.05,
-      });
-    }
-  };
-
-  const draw = (t: number) => {
-    ctx.clearRect(0, 0, w, h);
-    for (const s of list) {
-      const al = s.a * (animate ? 0.55 + 0.45 * Math.sin(t * 0.001 * s.s + s.p) : 0.85);
-      const c = s.tint ? "255,178,120" : "255,244,236";
-      ctx.fillStyle = `rgba(${c},${al.toFixed(3)})`;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, 6.283);
-      ctx.fill();
-      if (s.spark) {
-        const L = s.r * 6;
-        ctx.fillRect(s.x - L, s.y - 0.35, L * 2, 0.7);
-        ctx.fillRect(s.x - 0.35, s.y - L, 0.7, L * 2);
-        ctx.fillStyle = `rgba(${c},${(al * 0.22).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * 4, 0, 6.283);
-        ctx.fill();
-      }
-    }
-  };
-
-  const loop = (t: number) => {
-    draw(t);
-    raf = animate && visible ? requestAnimationFrame(loop) : 0;
-  };
-
-  build();
-  draw(0);
-  const io = new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible && animate && !raf) raf = requestAnimationFrame(loop);
-  });
-  io.observe(canvas);
-  const ro = new ResizeObserver(() => {
-    build();
-    draw(performance.now());
-  });
-  ro.observe(canvas);
-  return () => {
-    cancelAnimationFrame(raf);
-    io.disconnect();
-    ro.disconnect();
-  };
-}
 
 /* Studio portrait: cards settle into their tilt, badges pop in, then drift. */
 function studioFigure(off: (() => void)[]) {
@@ -175,7 +94,6 @@ export default function Motion() {
     const reduce = prefersReducedMotion();
     /* After a language switch the page is already on screen: no replays */
     const calm = isLangSwitching();
-    document.querySelectorAll<HTMLCanvasElement>("canvas[data-stars]").forEach((c) => off.push(starfield(c, !reduce)));
 
     if (!reduce) {
       const vh = window.innerHeight;

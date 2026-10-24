@@ -19,13 +19,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         crumbLabel={t.chrome.breadcrumbs.label}
         title={post.title}
         size="md"
-        horizon={false}
       >
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
           <ul className="flex flex-wrap justify-center gap-1.5">
             {post.tags.map((tag) => (
               <li key={tag} className="k-chip">
-                <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-ember" />
+                <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
                 {tag}
               </li>
             ))}
@@ -34,7 +33,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <time dateTime={post.date}>
               {new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
             </time>
-            <span aria-hidden="true" className="size-1 rounded-full bg-haze/20" />
+            <span aria-hidden="true" className="size-1 rounded-full bg-line/20" />
             <span>{post.readingTime} read</span>
           </span>
         </div>

@@ -9,7 +9,7 @@ import { useSectionNav } from "@/hooks/useSectionNav";
 import { localePath } from "@/i18n/config";
 import { SOCIALS } from "@/lib/site";
 
-const link = "inline-flex min-h-9 items-center transition-colors duration-[180ms] ease-[ease] hover:text-white";
+const link = "inline-flex min-h-9 items-center transition-colors duration-[180ms] ease-[ease] hover:text-fg";
 
 export default function Footer() {
   const { locale, t } = useLocale();
@@ -34,7 +34,7 @@ export default function Footer() {
 
   return (
     <footer className="p-[clamp(8px,1.4vw,18px)]">
-      <div className="mx-auto max-w-[1240px] rounded-[clamp(26px,4vw,40px)] border border-haze/6 bg-panel p-[clamp(28px,4vw,56px)]">
+      <div className="k-dark mx-auto max-w-[1240px] rounded-[clamp(26px,4vw,40px)] border border-line/6 bg-panel bg-[radial-gradient(70%_60%_at_50%_0%,rgba(139,107,255,.14),transparent_70%)] p-[clamp(28px,4vw,56px)]">
         <div className="flex flex-wrap gap-x-[clamp(40px,6vw,96px)] gap-y-10">
           <div className="min-w-0 flex-[1.4_1_280px]">
             {isHome ? (
@@ -55,7 +55,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid size-11 place-items-center rounded-full border border-haze/12 text-dim transition-colors duration-[180ms] ease-[ease] hover:border-ember hover:bg-ember hover:text-ember-ink"
+                  className="grid size-11 place-items-center rounded-full border border-line/12 text-dim transition-colors duration-[180ms] ease-[ease] hover:border-accent hover:bg-accent hover:text-on-accent"
                 >
                   <Icon name={s.icon} className="size-[18px]" />
                 </a>
@@ -90,7 +90,7 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-11 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-t border-haze/8 pt-6 text-[13px] text-subtle">
+        <div className="mt-11 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-t border-line/8 pt-6 text-[13px] text-subtle">
           <span>
             © {new Date().getFullYear()} Kodo. {f.rights}
           </span>

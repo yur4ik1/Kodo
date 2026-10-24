@@ -33,7 +33,7 @@ type OpenDetail = { mode?: ModalMode; projectType?: string; budget?: string };
 
 const label = "flex flex-col gap-2 text-[13px] font-medium text-muted";
 const field =
-  "w-full rounded-[18px] border border-haze/12 bg-canvas px-4 text-[16px] font-normal text-cream outline-none transition-[border-color] duration-[180ms] ease-[ease] focus:border-ember";
+  "w-full rounded-[18px] border border-line/12 bg-panel px-4 text-[16px] font-normal text-fg outline-none transition-[border-color] duration-[180ms] ease-[ease] focus:border-accent";
 const legend = "mb-2.5 p-0 text-[13px] font-medium text-muted";
 const chipBase =
   "min-h-10 cursor-pointer rounded-full border px-3.5 text-[14px] font-medium transition-[background-color,color,border-color] duration-[180ms] ease-[ease]";
@@ -44,7 +44,7 @@ function Chip({ on, onPick, children, className = "" }: { on: boolean; onPick: (
       type="button"
       aria-pressed={on}
       onClick={onPick}
-      className={`${chipBase} ${on ? "border-ember bg-ember text-ember-ink" : "border-haze/12 bg-haze/4 text-soft"} ${className}`}
+      className={`${chipBase} ${on ? "border-accent bg-accent text-on-accent" : "border-line/12 bg-line/4 text-soft"} ${className}`}
     >
       {children}
     </button>
@@ -143,7 +143,7 @@ export default function ContactModal() {
 
   const seg = (on: boolean) =>
     `h-10 flex-1 cursor-pointer rounded-full text-[14px] font-semibold transition-[background-color,color] duration-[180ms] ease-[ease] ${
-      on ? "bg-cream text-ink" : "bg-transparent text-quiet"
+      on ? "bg-card text-fg shadow-[0_1px_3px_rgba(16,20,40,.12)]" : "bg-transparent text-quiet"
     }`;
 
   return (
@@ -152,7 +152,7 @@ export default function ContactModal() {
         ref={backdropRef}
         onClick={close}
         aria-hidden="true"
-        className="absolute inset-0 bg-[rgba(10,7,6,.72)] backdrop-blur-[10px]"
+        className="absolute inset-0 bg-[rgba(16,20,40,.34)] backdrop-blur-[10px]"
       />
       <div
         ref={dialogRef}
@@ -161,7 +161,7 @@ export default function ContactModal() {
         aria-labelledby="m-title"
         tabIndex={-1}
         data-lenis-prevent
-        className="relative max-h-[calc(100dvh-24px)] w-full max-w-[580px] overflow-auto overscroll-contain rounded-[32px] border border-haze/10 bg-panel text-cream shadow-[0_40px_120px_-30px_rgba(0,0,0,.9)] outline-none"
+        className="relative max-h-[calc(100dvh-24px)] w-full max-w-[580px] overflow-auto overscroll-contain rounded-[32px] border border-line/8 bg-card text-fg shadow-[0_40px_120px_-30px_rgba(16,20,40,.35)] outline-none"
       >
         <div className="flex items-start justify-between gap-4 px-6 pt-6">
           <div className="min-w-0">
@@ -176,13 +176,13 @@ export default function ContactModal() {
             type="button"
             aria-label={m.close}
             onClick={close}
-            className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/12"
+            className="grid size-11 flex-none cursor-pointer place-items-center rounded-full border border-line/12 bg-line/5 text-fg transition-colors duration-[180ms] ease-[ease] hover:bg-line/12"
           >
             <Icon name="x" className="size-[18px]" />
           </button>
         </div>
 
-        <div role="group" aria-label={m.requestType} className="mx-6 mt-[18px] flex rounded-full border border-haze/8 bg-haze/5 p-1">
+        <div role="group" aria-label={m.requestType} className="mx-6 mt-[18px] flex rounded-full border border-line/8 bg-line/5 p-1">
           <button type="button" aria-pressed={!isAudit} onClick={() => switchMode("project")} className={seg(!isAudit)}>
             {m.tabProject}
           </button>
@@ -193,12 +193,12 @@ export default function ContactModal() {
 
         {sent ? (
           <div role="status" className="flex flex-col items-center px-6 pt-11 pb-9 text-center">
-            <span className="k-tile size-16 rounded-[22px] border-[rgba(255,130,70,.35)] bg-[linear-gradient(160deg,rgba(255,130,70,.3),rgba(255,106,43,.1))]">
+            <span className="k-tile size-16 rounded-[22px]">
               <Icon name="check" className="size-7" />
             </span>
             <h3 className="mt-5 text-[22px] font-semibold tracking-[-0.02em]">{m.sentTitle}</h3>
             <p className="mt-2 text-[15px] leading-normal text-muted">{m.sentText}</p>
-            <button type="button" onClick={close} className="k-btn k-btn-cream mt-6 h-12 px-6 text-[15px]">
+            <button type="button" onClick={close} className="k-btn k-btn-light mt-6 h-12 px-6 text-[15px]">
               {m.close}
             </button>
           </div>
@@ -290,7 +290,7 @@ export default function ContactModal() {
                       aria-pressed={on}
                       onClick={() => setMethod(c.id)}
                       className={`${chipBase} inline-flex items-center gap-2 ${
-                        on ? "border-cream bg-cream text-ink" : "border-haze/12 bg-haze/4 text-soft"
+                        on ? "border-ink bg-ink text-on-ink" : "border-line/12 bg-line/4 text-soft"
                       }`}
                     >
                       <Icon name={c.icon} className="size-[15px]" />
@@ -314,11 +314,11 @@ export default function ContactModal() {
             )}
 
             {err && (
-              <p role="alert" className="text-[14px] text-[#ffb49c]">
+              <p role="alert" className="text-[14px] text-[#b42318]">
                 {err}
               </p>
             )}
-            <button type="submit" disabled={sending} className="k-btn k-btn-sun flex h-[54px] text-[16px]">
+            <button type="submit" disabled={sending} className="k-btn k-btn-primary flex h-[54px] text-[16px]">
               {sending ? m.sending : isAudit ? m.sendAudit : m.sendProject}
             </button>
             <p className="-mt-1.5 text-center text-[13px] text-subtle">{m.note}</p>

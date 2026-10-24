@@ -52,7 +52,7 @@ export default function FAQ({
           <ModalButton
             data-reveal="3"
             track={["click_start_project", { section }]}
-            className="k-btn k-btn-cream mt-6 h-[50px] px-[22px] text-[15px]"
+            className="k-btn k-btn-light mt-6 h-[50px] px-[22px] text-[15px]"
           >
             {ui.cta}
           </ModalButton>
@@ -65,8 +65,8 @@ export default function FAQ({
               <div
                 key={item.q}
                 data-reveal={i}
-                className={`rounded-3xl border bg-panel transition-[border-color] duration-[240ms] ease-[ease] ${
-                  o ? "border-[rgba(255,130,70,.4)]" : "border-haze/8"
+                className={`rounded-3xl border bg-card transition-[border-color,box-shadow] duration-[240ms] ease-[ease] ${
+                  o ? "border-accent/35 shadow-[0_18px_40px_-28px_rgba(52,28,164,.4)]" : "border-line/8"
                 }`}
               >
                 <h3>
@@ -76,13 +76,13 @@ export default function FAQ({
                     aria-expanded={o}
                     aria-controls={`${id}-p-${i}`}
                     onClick={() => setOpen(o ? -1 : i)}
-                    className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-[22px] py-[18px] text-left text-[clamp(16px,1.5vw,18px)] font-semibold tracking-[-0.015em] text-cream"
+                    className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 rounded-3xl px-[22px] py-[18px] text-left text-[clamp(16px,1.5vw,18px)] font-semibold tracking-[-0.015em] text-fg"
                   >
                     <span>{item.q}</span>
                     <span
                       aria-hidden="true"
                       className={`grid size-[34px] flex-none place-items-center rounded-full transition-[transform,background-color] duration-[320ms,240ms] ease-[cubic-bezier(.22,.61,.36,1),ease] ${
-                        o ? "bg-ember text-ember-ink [transform:rotate(45deg)]" : "bg-haze/7 text-cream"
+                        o ? "bg-accent text-on-accent [transform:rotate(45deg)]" : "bg-line/7 text-fg"
                       }`}
                     >
                       <Icon name="plus" className="size-4" />

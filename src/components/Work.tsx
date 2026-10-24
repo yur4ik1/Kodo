@@ -9,7 +9,7 @@ import type { Dict } from "@/i18n/en";
 
 type Stat = { value: ReactNode; label: string };
 
-const statValue = "text-[clamp(38px,4.4vw,56px)] leading-none font-semibold tracking-[-0.05em] text-white tabular-nums";
+const statValue = "text-[clamp(38px,4.4vw,56px)] leading-none font-semibold tracking-[-0.05em] text-fg tabular-nums";
 
 function Stats({ items }: { items: Stat[] }) {
   return (
@@ -17,25 +17,26 @@ function Stats({ items }: { items: Stat[] }) {
       {items.map((s) => (
         <div key={s.label}>
           <p className={statValue}>{s.value}</p>
-          <p className="mt-2 text-[13px] text-[rgba(255,236,226,.84)]">{s.label}</p>
+          <p className="mt-2 text-[13px] text-muted">{s.label}</p>
         </div>
       ))}
     </div>
   );
 }
 
-/* Large screenshot beside a case study; drifts with scroll (data-parallax) */
+/* Large screenshot in a dark window beside a case study; drifts with scroll (data-parallax) */
 function CaseShot({ href, domain, src }: { href: string; domain: string; src: string }) {
   return (
     <div className="min-w-0 flex-[1.25_1_380px]">
-      <div data-parallax className="will-change-transform">
+      <div data-parallax className="relative will-change-transform">
+        <div aria-hidden="true" className="k-bloom inset-[10%_-5%_-10%_-5%] opacity-70" />
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
-          className="block overflow-hidden rounded-[22px] border border-haze/12 bg-canvas shadow-[0_40px_80px_-40px_rgba(0,0,0,.85)]"
+          className="block overflow-hidden rounded-[22px] border border-[#2a2f57] bg-[#14182c] shadow-[0_40px_80px_-36px_rgba(52,28,164,.5)]"
         >
           <BrowserBar label={domain} size="lg" external />
           <div className="relative aspect-[16/11] overflow-hidden">
@@ -54,7 +55,7 @@ function CaseShot({ href, domain, src }: { href: string; domain: string; src: st
 }
 
 const badge = "inline-flex min-h-[30px] items-center rounded-full px-3 py-1 text-[13px]";
-const primaryAction = "k-btn k-btn-cream h-[50px] px-[22px] text-[15px]";
+const primaryAction = "k-btn k-btn-primary h-[50px] px-[22px] text-[15px]";
 const secondaryAction = "k-btn k-btn-outline h-[50px] px-5 text-[15px]";
 
 /* Language-neutral part of the project cards; text from dict.home.work.projects (same order) */
@@ -79,21 +80,21 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
         aria-labelledby="sn-title"
         data-spot
         data-reveal="0"
-        className="k-card-ember relative scroll-mt-[84px] overflow-hidden rounded-[clamp(26px,3vw,36px)] border-[rgba(255,190,150,.28)] p-[clamp(20px,3.4vw,48px)] shadow-[0_40px_80px_-44px_rgba(255,106,43,.6)]"
+        className="k-card-feature relative isolate scroll-mt-[84px] overflow-hidden rounded-[clamp(26px,3vw,36px)] p-[clamp(20px,3.4vw,48px)]"
       >
         <div className="flex flex-wrap items-center gap-[clamp(28px,4vw,56px)]">
           <div className="min-w-0 flex-[1_1_320px]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className={`${badge} bg-[rgba(20,10,6,.3)] font-medium text-[#ffe9dc]`}>{sn.badge}</span>
-              <span className={`${badge} bg-sun font-semibold text-ink`}>{sn.stack}</span>
+              <span className={`${badge} border border-line/8 bg-card/80 font-medium text-soft`}>{sn.badge}</span>
+              <span className={`${badge} bg-accent font-semibold text-on-accent`}>{sn.stack}</span>
             </div>
-            <h3 id="sn-title" className="mt-[22px] text-[clamp(34px,4.6vw,58px)] leading-none font-semibold tracking-[-0.042em] text-white">
+            <h3 id="sn-title" className="mt-[22px] text-[clamp(34px,4.6vw,58px)] leading-none font-semibold tracking-[-0.042em] text-fg">
               SimplyNode
             </h3>
-            <p className="mt-3 text-[clamp(19px,1.9vw,24px)] leading-[1.3] font-medium tracking-[-0.02em] text-balance text-white">
+            <p className="mt-3 text-[clamp(19px,1.9vw,24px)] leading-[1.3] font-medium tracking-[-0.02em] text-balance text-fg">
               {sn.subtitle}
             </p>
-            <p className="mt-3.5 max-w-[34rem] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-pretty text-[rgba(255,241,232,.88)]">
+            <p className="mt-3.5 max-w-[34rem] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-pretty text-lead">
               {sn.text}
             </p>
             <Stats
@@ -103,19 +104,19 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
                 { value: <span data-count="163">163</span>, label: sn.stats[2] },
               ]}
             />
-            <div className="mt-[26px] flex flex-wrap items-center gap-x-[22px] gap-y-2.5 rounded-[20px] border border-haze/16 bg-[rgba(20,10,6,.32)] px-[18px] py-3.5 text-[13.5px] text-[rgba(255,241,232,.9)] tabular-nums">
-              <span className="inline-flex items-center gap-2 font-semibold text-white">
-                <span aria-hidden="true" className="size-2 rounded-full bg-[#4ade80] shadow-[0_0_0_3px_rgba(74,222,128,.2)]" />
+            <div className="mt-[26px] flex flex-wrap items-center gap-x-[22px] gap-y-2.5 rounded-[20px] border border-line/8 bg-card/75 px-[18px] py-3.5 text-[13.5px] text-quiet tabular-nums">
+              <span className="inline-flex items-center gap-2 font-semibold text-fg">
+                <span aria-hidden="true" className="size-2 rounded-full bg-[#1f9d55] shadow-[0_0_0_3px_rgba(31,157,85,.18)]" />
                 {sn.vitals}
               </span>
               <span>
-                LCP <strong className="font-semibold text-white">2 s</strong>
+                LCP <strong className="font-semibold text-fg">2 s</strong>
               </span>
               <span>
-                INP <strong className="font-semibold text-white">195 ms</strong>
+                INP <strong className="font-semibold text-fg">195 ms</strong>
               </span>
               <span>
-                CLS <strong className="font-semibold text-white">0</strong>
+                CLS <strong className="font-semibold text-fg">0</strong>
               </span>
             </div>
             <div className="mt-6 flex flex-wrap gap-2.5">
@@ -141,21 +142,21 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
         aria-labelledby="soax-title"
         data-spot
         data-reveal="0"
-        className="k-card relative mt-4 scroll-mt-[84px] overflow-hidden rounded-[clamp(26px,3vw,36px)] p-[clamp(20px,3.4vw,48px)] [--spot-size:640px] [--spot:rgba(255,130,70,.11)]"
+        className="k-card relative isolate mt-4 scroll-mt-[84px] overflow-hidden rounded-[clamp(26px,3vw,36px)] p-[clamp(20px,3.4vw,48px)] [--spot-size:640px] [--spot:rgba(58,23,240,.08)]"
       >
         <div className="flex flex-wrap items-center gap-[clamp(28px,4vw,56px)]">
           <div className="min-w-0 flex-[1_1_320px]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className={`${badge} bg-haze/6 font-medium text-[#ffe9dc]`}>{sx.badge}</span>
-              <span className={`${badge} bg-sun font-semibold text-ink`}>{sx.stack}</span>
+              <span className={`${badge} bg-line/5 font-medium text-soft`}>{sx.badge}</span>
+              <span className={`${badge} bg-accent font-semibold text-on-accent`}>{sx.stack}</span>
             </div>
-            <h3 id="soax-title" className="mt-[22px] text-[clamp(34px,4.6vw,58px)] leading-none font-semibold tracking-[-0.042em] text-white">
+            <h3 id="soax-title" className="mt-[22px] text-[clamp(34px,4.6vw,58px)] leading-none font-semibold tracking-[-0.042em] text-fg">
               SOAX
             </h3>
-            <p className="mt-3 text-[clamp(19px,1.9vw,24px)] leading-[1.3] font-medium tracking-[-0.02em] text-balance text-white">
+            <p className="mt-3 text-[clamp(19px,1.9vw,24px)] leading-[1.3] font-medium tracking-[-0.02em] text-balance text-fg">
               {sx.subtitle}
             </p>
-            <p className="mt-3.5 max-w-[34rem] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-pretty text-[rgba(255,241,232,.88)]">
+            <p className="mt-3.5 max-w-[34rem] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-pretty text-lead">
               {sx.text}
             </p>
             <div className="mt-[30px] flex flex-wrap gap-2.5">
@@ -187,7 +188,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
                 rel="noopener noreferrer"
                 tabIndex={-1}
                 aria-hidden="true"
-                className="block overflow-hidden rounded-[22px] border border-haze/6 bg-canvas"
+                className="block overflow-hidden rounded-[22px] border border-[#2a2f57] bg-[#14182c]"
               >
                 <BrowserBar label={p.domain} />
                 <div className="relative aspect-[16/10] overflow-hidden">
@@ -204,7 +205,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="grid size-[42px] flex-none place-items-center rounded-[14px] bg-cream text-[17px] font-bold tracking-[-0.03em] text-ink"
+                    className="grid size-[42px] flex-none place-items-center rounded-[14px] bg-ink text-[17px] font-bold tracking-[-0.03em] text-on-ink"
                   >
                     {p.title.charAt(0)}
                   </span>
@@ -219,7 +220,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${t.visit} ${p.title} ${t.newTab}`}
-                    className="grid size-11 flex-none place-items-center rounded-full border border-haze/14 text-cream transition-colors duration-[180ms] ease-[ease] hover:border-ember hover:bg-ember hover:text-ember-ink"
+                    className="grid size-11 flex-none place-items-center rounded-full border border-line/14 text-fg transition-colors duration-[180ms] ease-[ease] hover:border-accent hover:bg-accent hover:text-on-accent"
                   >
                     <Icon name="arrow-up-right" className="size-4" />
                   </a>
@@ -228,7 +229,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
                 <ul className="mt-auto flex flex-wrap gap-1.5">
                   {c.hl.map((h) => (
                     <li key={h} className="k-chip">
-                      <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-ember" />
+                      <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
                       {h}
                     </li>
                   ))}
@@ -240,10 +241,10 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
         <div
           data-spot
           data-reveal="1"
-          className="col-span-full flex min-h-[320px] flex-col items-start justify-center gap-4 rounded-[32px] border border-[rgba(255,190,150,.26)] p-[clamp(28px,3vw,44px)]"
+          className="col-span-full flex min-h-[320px] flex-col items-start justify-center gap-4 rounded-[32px] border border-[rgba(58,23,240,.22)] p-[clamp(28px,3vw,44px)]"
           style={{
             background:
-              "radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgba(255,130,70,.16),transparent 42%),linear-gradient(180deg,rgba(255,106,43,.16) 0%,rgba(255,106,43,.03) 100%)",
+              "radial-gradient(520px circle at var(--mx,-999px) var(--my,-999px),rgba(58,23,240,.12),transparent 42%),radial-gradient(60% 80% at 100% 0%,rgba(152,124,245,.18),transparent 70%),linear-gradient(180deg,rgba(58,23,240,.1) 0%,rgba(58,23,240,.02) 100%),linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.4) 100%)",
           }}
         >
           <span className="k-label">{t.cta.label}</span>
@@ -252,7 +253,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
           <ModalButton
             magnetic
             track={["click_start_project", { section: "after_projects" }]}
-            className="k-btn k-btn-sun mt-1.5 h-[50px] px-[22px] text-[15px]"
+            className="k-btn k-btn-primary mt-1.5 h-[50px] px-[22px] text-[15px]"
           >
             {t.cta.button}
             <Icon name="arrow-right" className="size-[15px]" />

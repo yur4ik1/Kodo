@@ -5,7 +5,7 @@ import type { IconName } from "@/components/Icon";
 export const CONTACT = {
   telegram: "https://t.me/yuriikachan",
   whatsapp: "https://wa.me/380675455731",
-  linkedin: "https://www.linkedin.com/in/yurii-kachan-37919a224/",
+  linkedin: "https://www.linkedin.com/in/yuriikachan",
   github: "https://github.com/yur4ik1",
   email: "yuriiklevets@gmail.com",
 };

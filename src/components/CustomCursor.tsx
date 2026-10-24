@@ -5,7 +5,7 @@ import { prefersReducedMotion, canHover } from "@/lib/motion";
 
 const TARGETS = "a, button, [data-magnetic], input, textarea, [role='button']";
 
-/* Ember dot + trailing ring. The ring swells over interactive elements
+/* Violet dot + trailing ring. The ring swells over interactive elements
    (CSS transitions keyed off data-hover); hidden until the first mouse move. */
 export default function CustomCursor() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -66,10 +66,10 @@ export default function CustomCursor() {
   return (
     <div ref={rootRef} className="group pointer-events-none fixed inset-0 z-[9999] hidden opacity-0 md:block">
       <div ref={ringWrapRef} className="fixed top-0 left-0 will-change-transform">
-        <div className="size-[34px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-solid border-ember bg-[rgba(255,122,61,0)] transition-[width,height,border-width,background-color] duration-300 ease-[cubic-bezier(.33,1,.68,1)] group-data-[hover]:size-14 group-data-[hover]:border-0 group-data-[hover]:bg-[rgba(255,122,61,.14)]" />
+        <div className="size-[34px] -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-solid border-accent bg-[rgba(58,23,240,0)] transition-[width,height,border-width,background-color] duration-300 ease-[cubic-bezier(.33,1,.68,1)] group-data-[hover]:size-14 group-data-[hover]:border-0 group-data-[hover]:bg-[rgba(58,23,240,.14)]" />
       </div>
       <div ref={dotWrapRef} className="fixed top-0 left-0 will-change-transform">
-        <div className="size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember transition-[width,height] duration-300 ease-[cubic-bezier(.33,1,.68,1)] group-data-[hover]:size-1" />
+        <div className="size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent transition-[width,height] duration-300 ease-[cubic-bezier(.33,1,.68,1)] group-data-[hover]:size-1" />
       </div>
     </div>
   );

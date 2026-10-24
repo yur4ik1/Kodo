@@ -16,8 +16,8 @@ const switzer = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#120d0b",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -103,7 +103,7 @@ const jsonLd = {
       description:
         "Senior full-stack and frontend developer from Ukraine, founder of Kodo. Web applications, system architecture and fast marketing sites on Webflow, HubSpot and Next.js.",
       url: "https://kodo.build/about",
-      image: "https://kodo.build/team/yurii-kachan.jpg",
+      image: "https://kodo.build/team/yurii-kachan-studio.jpg",
       worksFor: { "@id": "https://kodo.build/#organization" },
       nationality: { "@type": "Country", name: "Ukraine" },
       knowsLanguage: ["en", "uk"],

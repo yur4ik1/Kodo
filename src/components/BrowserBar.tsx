@@ -1,12 +1,14 @@
 import Icon from "./Icon";
 
 const SIZES = {
-  sm: { bar: "h-[26px] gap-[5px] px-2.5 border-haze/6", dot: "size-[7px] bg-haze/18", label: "text-[10px] text-subtle" },
-  md: { bar: "h-8 gap-1.5 px-3 border-haze/6", dot: "size-2 bg-haze/16", label: "text-[11px] text-subtle" },
-  lg: { bar: "h-9 gap-1.5 px-3.5 border-haze/7", dot: "size-[9px] bg-haze/16", label: "gap-1.5 text-[12px] text-muted" },
+  md: { bar: "h-8 gap-1.5 px-3", dot: "size-2.5", label: "text-[11px]" },
+  lg: { bar: "h-9 gap-[7px] px-3.5", dot: "size-[11px]", label: "gap-1.5 text-[12px]" },
 };
 
-/* Window chrome above a site screenshot: three dots + the domain. */
+const LIGHTS = ["bg-[#ff5f57]", "bg-[#febc2e]", "bg-[#28c840]"];
+
+/* Dark window chrome above a site screenshot, matching the code windows:
+   traffic lights + the domain. */
 export default function BrowserBar({
   label,
   size = "md",
@@ -18,11 +20,11 @@ export default function BrowserBar({
 }) {
   const s = SIZES[size];
   return (
-    <div className={`flex items-center border-b ${s.bar}`}>
-      <span className={`rounded-full ${s.dot}`} />
-      <span className={`rounded-full ${s.dot}`} />
-      <span className={`rounded-full ${s.dot}`} />
-      <span className={`ml-auto inline-flex items-center ${s.label}`}>
+    <div className={`flex items-center border-b border-white/[.06] bg-[#1c2040] ${s.bar}`}>
+      {LIGHTS.map((c) => (
+        <span key={c} className={`rounded-full ${s.dot} ${c}`} />
+      ))}
+      <span className={`ml-auto inline-flex items-center text-[#a3a8cf] ${s.label}`}>
         {label}
         {external && <Icon name="arrow-up-right" className="size-3" />}
       </span>

@@ -1,5 +1,6 @@
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
+import ServiceArt from "@/components/ServiceArt";
 import TrustChips from "@/components/TrustChips";
 import { CaseFeature, CaseGrid, Checklist, FeatureGrid, ServiceActions } from "@/components/ServiceSections";
 import Process from "@/components/Process";
@@ -56,13 +57,14 @@ export default function ServiceView({ locale, id }: { locale: Locale; id: Servic
         eyebrow={s.eyebrow}
         title={
           <>
-            {s.title} <span className="k-text-fire">{s.accent}</span>
+            {s.title} <span className="k-text-accent">{s.accent}</span>
           </>
         }
         lead={s.lead}
+        art={<ServiceArt id={id} />}
       >
-        <ServiceActions track={`${id}_hero`} t={t.service} />
-        <TrustChips items={s.trust} />
+        <ServiceActions track={`${id}_hero`} t={t.service} className="justify-start" />
+        <TrustChips items={s.trust} className="justify-start" />
       </PageHero>
       <FeatureGrid eyebrow={t.service.featuresEyebrow} title={s.featuresTitle} items={s.features} />
       <Checklist id="audience" eyebrow={t.service.audienceEyebrow} title={s.audienceTitle} items={s.audience} />

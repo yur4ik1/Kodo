@@ -38,7 +38,7 @@ export default function BlogPage() {
               <ul className="flex flex-wrap gap-1.5">
                 {post.tags.map((tag) => (
                   <li key={tag} className="k-chip">
-                    <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-ember" />
+                    <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
                     {tag}
                   </li>
                 ))}
@@ -47,13 +47,13 @@ export default function BlogPage() {
                 {post.title}
               </h2>
               <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-pretty text-muted">{post.description}</p>
-              <div className="mt-7 flex items-center justify-between gap-4 border-t border-haze/8 pt-4 text-[13px] text-subtle">
+              <div className="mt-7 flex items-center justify-between gap-4 border-t border-line/8 pt-4 text-[13px] text-subtle">
                 <span className="flex items-center gap-2.5">
                   <time dateTime={post.date}>{dateFmt(post.date)}</time>
-                  <span aria-hidden="true" className="size-1 rounded-full bg-haze/20" />
+                  <span aria-hidden="true" className="size-1 rounded-full bg-line/20" />
                   <span>{post.readingTime} read</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-peach transition-colors duration-[180ms] ease-[ease] group-hover:text-white">
+                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent-ink transition-colors duration-[180ms] ease-[ease] group-hover:text-fg">
                   Read
                   <Icon name="arrow-right" className="size-[14px]" />
                 </span>

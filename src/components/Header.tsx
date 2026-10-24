@@ -14,7 +14,7 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { openContactModal, SERVICE_PAGES, SOCIALS } from "@/lib/site";
 
 const navItem =
-  "flex h-10 items-center rounded-full px-3.5 transition-colors duration-[180ms] ease-[ease] hover:bg-haze/7 hover:text-white";
+  "flex h-10 items-center rounded-full px-3.5 transition-colors duration-[180ms] ease-[ease] hover:bg-line/7 hover:text-fg";
 
 export default function Header() {
   const { locale, t } = useLocale();
@@ -36,8 +36,8 @@ export default function Header() {
   ];
   const servicePages = SERVICE_PAGES.map((p, i) => ({ ...p, href: localePath(locale, p.path), ...t.services[i] }));
 
-  /* Scroll progress bar. At the very top the nav is a clear pill with a cream
-     outline; once the page moves it fills with dense glass (as in the design). */
+  /* Scroll progress bar. At the very top the nav is a clear pill with a fine
+     outline; once the page moves it fills with white glass. */
   useEffect(() => {
     let raf = 0;
     const update = () => {
@@ -130,14 +130,14 @@ export default function Header() {
       <div
         ref={barRef}
         aria-hidden="true"
-        className="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left bg-[linear-gradient(90deg,#ff6a2b,#ffc94d)] [transform:scaleX(0)]"
+        className="fixed inset-x-0 top-0 z-[70] h-0.5 origin-left bg-[linear-gradient(90deg,var(--color-accent),var(--color-lilac))] [transform:scaleX(0)]"
       />
 
       <header className="pointer-events-none fixed inset-x-0 top-3 z-[60] flex justify-center px-3">
         <nav
           aria-label={t.nav.label}
           className={`pointer-events-auto flex w-full max-w-[1160px] items-center justify-between gap-2.5 rounded-full border py-1.5 pr-1.5 pl-[18px] backdrop-blur-[16px] backdrop-saturate-140 transition-[background-color,border-color] duration-300 ease-[ease] ${
-            scrolled ? "border-haze/13 bg-panel/88" : "border-cream bg-transparent"
+            scrolled ? "border-line/8 bg-card/80 shadow-[0_10px_30px_-18px_rgba(16,20,40,.25)]" : "border-line/14 bg-transparent"
           }`}
         >
           {isHome ? (
@@ -167,19 +167,19 @@ export default function Header() {
               </button>
               {svcOpen && (
                 <div id="svc-menu" className="absolute top-full -left-2 pt-2.5">
-                  <ul className="min-w-[290px] rounded-[26px] border border-haze/10 bg-panel/97 p-2 shadow-[0_30px_70px_-24px_rgba(0,0,0,.8)]">
+                  <ul className="min-w-[290px] rounded-[26px] border border-line/8 bg-card/97 p-2 shadow-[0_30px_70px_-24px_rgba(16,20,40,.26)]">
                     {servicePages.map((p) => (
                       <li key={p.href}>
                         <Link
                           href={p.href}
                           onClick={() => setSvcOpen(false)}
-                          className="flex items-center gap-3.5 rounded-[18px] px-3 py-2.5 transition-colors duration-[160ms] ease-[ease] hover:bg-haze/6 hover:text-white"
+                          className="flex items-center gap-3.5 rounded-[18px] px-3 py-2.5 transition-colors duration-[160ms] ease-[ease] hover:bg-line/6 hover:text-fg"
                         >
                           <span className="k-tile size-10 rounded-[14px]">
                             <Icon name={p.icon} className="size-[18px]" />
                           </span>
                           <span className="flex flex-col gap-0.5">
-                            <span className="text-[15px] font-semibold text-cream">{p.title}</span>
+                            <span className="text-[15px] font-semibold text-fg">{p.title}</span>
                             <span className="text-[12px] text-muted">{p.sub}</span>
                           </span>
                         </Link>
@@ -216,7 +216,7 @@ export default function Header() {
               type="button"
               data-magnetic
               onClick={() => startProject("header")}
-              className="k-btn k-btn-sun k-btn-sun-nav hidden h-11 gap-2 px-5 text-[14px] whitespace-nowrap xs:flex"
+              className="k-btn k-btn-primary k-btn-nav hidden h-11 gap-2 px-5 text-[14px] whitespace-nowrap xs:flex"
             >
               {t.nav.start}
               <Icon name="arrow-right" className="size-3.5" />
@@ -226,7 +226,7 @@ export default function Header() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="grid size-11 cursor-pointer place-items-center rounded-full border border-haze/12 bg-haze/5 text-cream transition-colors duration-[180ms] ease-[ease] hover:bg-haze/10 nav:hidden"
+              className="grid size-11 cursor-pointer place-items-center rounded-full border border-line/12 bg-line/5 text-fg transition-colors duration-[180ms] ease-[ease] hover:bg-line/10 nav:hidden"
             >
               <Icon name={menuOpen ? "x" : "menu"} className="size-5" />
             </button>
@@ -248,7 +248,7 @@ export default function Header() {
                     <a
                       href={l.href}
                       onClick={(e) => onClick(e, closeMenu)}
-                      className="flex min-h-[62px] items-center justify-between gap-3 border-b border-haze/8 text-[28px] font-semibold tracking-[-0.03em]"
+                      className="flex min-h-[62px] items-center justify-between gap-3 border-b border-line/8 text-[28px] font-semibold tracking-[-0.03em]"
                     >
                       {l.label}
                       <Icon name={l.icon} className="size-5 text-subtle" />
@@ -257,7 +257,7 @@ export default function Header() {
                     <Link
                       href={l.href}
                       onClick={closeMenu}
-                      className="flex min-h-[62px] items-center justify-between gap-3 border-b border-haze/8 text-[28px] font-semibold tracking-[-0.03em]"
+                      className="flex min-h-[62px] items-center justify-between gap-3 border-b border-line/8 text-[28px] font-semibold tracking-[-0.03em]"
                     >
                       {l.label}
                       <Icon name={l.icon} className="size-5 text-subtle" />
@@ -272,9 +272,9 @@ export default function Header() {
                   <Link
                     href={p.href}
                     onClick={closeMenu}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-haze/10 bg-haze/5 px-4 text-[14px] font-medium text-soft"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line/8 bg-card/70 px-4 text-[14px] font-medium text-soft"
                   >
-                    <Icon name={p.icon} className="size-[15px] text-peach" />
+                    <Icon name={p.icon} className="size-[15px] text-accent-ink" />
                     {p.title}
                   </Link>
                 </li>
@@ -285,7 +285,7 @@ export default function Header() {
             type="button"
             data-mlink
             onClick={() => startProject("mobile_menu")}
-            className="k-btn k-btn-sun mt-7 h-14 w-full text-[16px]"
+            className="k-btn k-btn-primary mt-7 h-14 w-full text-[16px]"
           >
             {t.nav.start}
             <Icon name="arrow-right" className="size-4" />
@@ -300,7 +300,7 @@ export default function Header() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="grid size-11 place-items-center rounded-full border border-haze/12 text-soft"
+                  className="grid size-11 place-items-center rounded-full border border-line/12 text-soft"
                 >
                   <Icon name={s.icon} className="size-[18px]" />
                 </a>

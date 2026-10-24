@@ -23,7 +23,7 @@ export default function Clients({ title }: { title: string }) {
               className="flex items-center gap-[clamp(24px,3.4vw,48px)] pr-[clamp(24px,3.4vw,48px)] text-[clamp(22px,2.8vw,34px)] font-semibold tracking-[-0.035em] whitespace-nowrap text-subtle"
             >
               {c}
-              <span className="size-[.22em] rounded-[2px] bg-flame" />
+              <span className="size-[.22em] rounded-[2px] bg-accent" />
             </span>
           ))}
         </div>

@@ -17,7 +17,6 @@ export default function PrivacyView({ locale }: { locale: Locale }) {
         title={p.title}
         lead={p.updated}
         size="md"
-        horizon={false}
       />
 
       <article

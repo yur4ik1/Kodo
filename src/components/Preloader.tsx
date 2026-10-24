@@ -17,7 +17,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
   /* Reduced motion skips the count: ready from the start */
   const [ready, setReady] = useState(prefersReducedMotion);
 
-  /* Count 0 → 100 in 1.4s: the wordmark fills ember left→right, the dot lights up last. */
+  /* Count 0 → 100 in 1.4s: the wordmark fills with ink left→right, the dot lights up last. */
   useEffect(() => {
     /* Desktop-only intro: below md it is hidden by CSS, so finish at once */
     if (!window.matchMedia("(min-width: 768px)").matches) {
@@ -76,7 +76,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
           className="text-[clamp(3rem,11vw,5.5rem)] leading-none font-bold tracking-[-0.04em] lowercase"
           style={{
             background:
-              "linear-gradient(90deg, var(--color-ember) var(--fill, 0%), rgb(255 236 220 / 0.12) var(--fill, 0%))",
+              "linear-gradient(90deg, var(--color-fg) var(--fill, 0%), rgb(27 26 23 / 0.1) var(--fill, 0%))",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",
@@ -87,7 +87,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
         <span
           ref={dotRef}
           aria-hidden
-          className="mb-[0.16em] ml-[0.16em] size-3.5 rounded-[3px] bg-ember md:size-5"
+          className="mb-[0.16em] ml-[0.16em] size-3.5 rounded-[3px] bg-accent md:size-5"
           style={{ opacity: 0 }}
         />
       </div>
