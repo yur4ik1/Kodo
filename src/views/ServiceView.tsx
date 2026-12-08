@@ -11,6 +11,15 @@ import { localePath, type Locale } from "@/i18n/config";
 
 export type ServiceId = "ai" | "mobile" | "react" | "webflow" | "hubspot";
 
+/* Project type preselected in the form (option values from ContactModal) */
+const FORM_TYPE: Record<ServiceId, string> = {
+  ai: "AI agent or automation",
+  mobile: "Mobile app",
+  react: "React app",
+  webflow: "Webflow site",
+  hubspot: "HubSpot",
+};
+
 export const SERVICE_PATH: Record<ServiceId, string> = {
   ai: "/ai-development",
   mobile: "/mobile-app-development",
@@ -68,7 +77,7 @@ export default function ServiceView({ locale, id }: { locale: Locale; id: Servic
         }
         lead={s.lead}
       >
-        <ContactButtons t={cta} telegramLabel={s.button} />
+        <ContactButtons t={cta} label={s.button} projectType={FORM_TYPE[id]} />
       </PageHero>
       <FeatureGrid title={s.featuresTitle} items={s.features} />
       <Checklist id="audience" title={s.audienceTitle} items={s.audience} />

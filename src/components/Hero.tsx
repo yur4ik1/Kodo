@@ -1,5 +1,5 @@
 import type { ChromeDict, Dict } from "@/i18n/en";
-import { CONTACT } from "@/lib/site";
+import ModalButton from "./ModalButton";
 
 /* Home hero: one large statement, a short lead, Telegram and work buttons */
 export default function Hero({ t, cta }: { t: Dict["home"]["hero"]; cta: ChromeDict["cta"] }) {
@@ -20,9 +20,9 @@ export default function Hero({ t, cta }: { t: Dict["home"]["hero"]; cta: ChromeD
         {t.lead}
       </p>
       <div data-intro="3" className="mt-[clamp(36px,4vw,56px)] flex flex-wrap gap-3">
-        <a href={CONTACT.telegram} target="_blank" rel="noopener noreferrer" data-magnetic className="k-btn k-btn-primary h-[54px] px-[30px] text-[16px]">
-          {cta.telegram}
-        </a>
+        <ModalButton magnetic track={["click_cta", { section: "hero" }]} className="k-btn k-btn-primary h-[54px] px-[30px] text-[16px]">
+          {cta.project}
+        </ModalButton>
         <a href="#work" data-magnetic className="k-btn k-btn-ghost h-[54px] px-[30px] text-[16px]">
           {t.work}
         </a>

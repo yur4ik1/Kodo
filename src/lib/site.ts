@@ -24,3 +24,8 @@ export const SERVICE_PAGES: { path: string; icon: IconName }[] = [
   { path: "/webflow-development", icon: "webflow" },
   { path: "/hubspot-development", icon: "hubspot" },
 ];
+
+/** Opens the contact modal (ContactModal listens for this event). */
+export function openContactModal(detail: { projectType?: string } = {}) {
+  window.dispatchEvent(new CustomEvent("openContactModal", { detail }));
+}

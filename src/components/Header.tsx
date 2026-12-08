@@ -11,7 +11,7 @@ import { useSectionNav } from "@/hooks/useSectionNav";
 import { localePath } from "@/i18n/config";
 import { trackEvent } from "@/lib/analytics";
 import { prefersReducedMotion } from "@/lib/motion";
-import { CONTACT, SERVICE_PAGES, SOCIALS } from "@/lib/site";
+import { SERVICE_PAGES, SOCIALS, openContactModal } from "@/lib/site";
 
 const navItem = "k-link flex h-10 items-center hover:text-fg";
 
@@ -107,9 +107,10 @@ export default function Header() {
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  const toTelegram = (section: string) => {
-    trackEvent("click_telegram", { section });
+  const toForm = (section: string) => {
+    trackEvent("click_cta", { section });
     setMenuOpen(false);
+    openContactModal();
   };
 
   const mobileLinks: { label: string; href: string; icon: IconName; hash?: boolean }[] = [
@@ -207,16 +208,14 @@ export default function Header() {
             <div className="nav:hidden">
               <LangSwitch compact />
             </div>
-            <a
-              href={CONTACT.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
               data-magnetic
-              onClick={() => toTelegram("header")}
+              onClick={() => toForm("header")}
               className="k-btn k-btn-primary hidden h-11 px-5 text-[14px] whitespace-nowrap xs:flex"
             >
-              {t.cta.telegram}
-            </a>
+              {t.cta.project}
+            </button>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
@@ -277,16 +276,14 @@ export default function Header() {
               ))}
             </ul>
           </nav>
-          <a
-            href={CONTACT.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
             data-mlink
-            onClick={() => toTelegram("mobile_menu")}
+            onClick={() => toForm("mobile_menu")}
             className="k-btn k-btn-primary mt-7 h-14 w-full text-[16px]"
           >
-            {t.cta.telegram}
-          </a>
+            {t.cta.project}
+          </button>
           <div data-mlink className="mt-[22px] flex items-center justify-between gap-3 text-[13px] text-subtle">
             <span>© {new Date().getFullYear()} Kodo</span>
             <span className="flex gap-2">

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import ContactModal from "./ContactModal";
 import Header from "./Header";
 import Footer from "./Footer";
 import { LocaleProvider } from "./LocaleProvider";
@@ -73,6 +74,7 @@ export default function SiteShell({ children, locale, chrome, preloader = false 
           </main>
           <Footer />
         </SmoothScroll>
+        <ContactModal />
         {/* Starts after the preloader so the hero counters run in view */}
         {!loading && <Motion />}
       </div>

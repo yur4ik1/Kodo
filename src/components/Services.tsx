@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { localePath, type Locale } from "@/i18n/config";
 import type { ChromeDict, Dict } from "@/i18n/en";
-import { CONTACT } from "@/lib/site";
+import ModalButton from "./ModalButton";
 
 /* Where each item of dict.home.services.items leads (same order); null = Telegram */
 const LINKS: (string | null)[] = ["/ai-development", "/ai-development", "/react-development", "/mobile-app-development", "/webflow-development", null];
@@ -27,10 +27,10 @@ export default function Services({ t, cta, locale }: { t: Dict["home"]["services
                   <Icon name="arrow-right" className="size-4" />
                 </Link>
               ) : (
-                <a href={CONTACT.telegram} target="_blank" rel="noopener noreferrer" className="k-link mt-6 inline-flex items-center gap-1.5 self-start text-[15px] font-medium">
-                  {cta.telegram}
-                  <Icon name="arrow-up-right" className="size-[14px]" />
-                </a>
+                <ModalButton className="k-link mt-6 inline-flex cursor-pointer items-center gap-1.5 self-start text-[15px] font-medium">
+                  {cta.project}
+                  <Icon name="arrow-right" className="size-[14px]" />
+                </ModalButton>
               )}
             </li>
           );
