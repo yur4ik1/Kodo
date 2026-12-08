@@ -5,10 +5,10 @@ import type { Dict } from "@/i18n/en";
 /* Images (with their own aspect ratio, so nothing is cropped) and links for
    dict.home.work.cases (same order); a case without an image shows the empty figure */
 const CASES: { img?: string; ratio?: string; href?: string; story?: boolean }[] = [
-  { img: "/portfolio/nject.webp", ratio: "1280/800" },
+  { img: "/portfolio/nject.webp", ratio: "1280/800", href: "https://nject.ai/" },
   { img: "/portfolio/simplynode-v2.webp", ratio: "1280/697", href: "https://www.simplynode.io/" },
-  { img: "/portfolio/naturallinks-v1.jpg", ratio: "2880/1640" },
-  { img: "/portfolio/soax-v3.webp", ratio: "1280/698", story: true },
+  { img: "/portfolio/naturallinks-v1.jpg", ratio: "2880/1640", href: "https://naturallinks.net/" },
+  { img: "/portfolio/soax-v3.webp", ratio: "1280/698", href: "https://soax.com/", story: true },
   { img: "/portfolio/ninjable.webp", ratio: "1920/1440", href: "https://ninjable.io/" },
 ];
 
@@ -37,7 +37,7 @@ export default function Work({ t }: { t: Dict["home"]["work"] }) {
                   {c.text}
                 </p>
                 {m.story && (
-                  <Link href="/blog/soax-case-study" className="k-link mt-8 inline-block text-[16px] font-medium">
+                  <Link href="/blog/soax-case-study" className="k-link mt-8 mr-8 inline-block text-[16px] font-medium">
                     {t.readStory} ↗
                   </Link>
                 )}
