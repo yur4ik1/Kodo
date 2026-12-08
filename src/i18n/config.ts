@@ -9,6 +9,8 @@ export const OG_LOCALE: Record<Locale, string> = { en: "en_US", uk: "uk_UA" };
 /* Pages that exist in both languages, by their English path */
 export const LOCALIZED_PATHS = [
   "/",
+  "/ai-development",
+  "/mobile-app-development",
   "/webflow-development",
   "/react-development",
   "/hubspot-development",

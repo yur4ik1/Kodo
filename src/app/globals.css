@@ -1,57 +1,54 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Design tokens — Kodo light system (brand reference, 24.10): white page,
-   cool near-white panels with a blueprint grid, navy ink for text and
-   buttons, one electric-indigo accent. Hairlines and tints are the ink at
-   low alpha (border-line/10, bg-line/5). .k-dark (footer) re-points the same
-   tokens at a dark navy palette, so components keep one set of classes.
+   Design tokens — Kodo minimal system (from "Portfolio.dc.html"): one warm
+   off-white surface, ink text, hairlines instead of cards, one terracotta
+   accent for numbers and hover. Hairlines and tints are the ink at low
+   alpha (border-line/12, bg-line/5). .k-dark re-points the tokens.
    ========================================================================== */
 
 @theme {
-  /* Surfaces */
-  --color-canvas: #ffffff; /* page: pure white */
-  --color-panel: #f2f4fa; /* rounded panels: hero, contact, page heroes */
-  --color-card: #ffffff; /* cards, menus, modals */
+  /* Surfaces: one paper colour everywhere; shape comes from hairlines */
+  --color-canvas: #fbfaf7;
+  --color-panel: #fbfaf7;
+  --color-card: #fbfaf7;
+  --color-figure: #f2f0ec; /* image and screenshot placeholders */
 
-  /* Text ramp, strongest → faintest (all ≥ 4.5:1 on page and panels) */
-  --color-fg: #101428;
-  --color-soft: #1f2338;
-  --color-dim: #2e3247;
-  --color-quiet: #3d4157;
-  --color-lead: #4b4f66;
-  --color-muted: #575b72;
-  --color-subtle: #64687f;
+  /* Text ramp, strongest → faintest */
+  --color-fg: #131922;
+  --color-soft: #1f2530;
+  --color-dim: #393d45;
+  --color-quiet: #3f444c;
+  --color-lead: #484d55;
+  --color-muted: #484d55;
+  --color-subtle: #5b6068;
 
-  /* Hairlines and tints */
-  --color-line: #101428;
+  --color-line: #131922;
 
-  /* Electric-indigo accent */
-  --color-accent: #3a17f0; /* dots, rules, large accent type */
-  --color-accent-ink: #2f10cc; /* small accent text and icons */
-  --color-accent-soft: #ebe8fe; /* pale tint behind accent icons */
-  --color-lilac: #7d5cf8; /* blueprint nodes, light end of glows */
-  --color-on-accent: #ffffff;
+  /* Terracotta accent: numbers, hover, links */
+  --color-accent: #a94524;
+  --color-accent-ink: #a94524;
+  --color-accent-soft: #f1e4dd;
+  --color-lilac: #a94524;
+  --color-on-accent: #fbfaf7;
 
-  /* Inverse: dark buttons, active pills */
-  --color-ink: #101428;
-  --color-on-ink: #ffffff;
+  --color-ink: #131922;
+  --color-on-ink: #fbfaf7;
 
   --breakpoint-xs: 26.25rem; /* 420px — header CTA appears */
-  --breakpoint-nav: 61.25rem; /* 980px — desktop nav, hero chips, 4-up pricing */
+  --breakpoint-nav: 61.25rem; /* 980px — desktop nav */
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-switzer), system-ui, sans-serif;
-  --font-display: var(--font-switzer), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-display: var(--font-onest), system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    /* the design relies on the browser default, not preflight's 1.5 */
     line-height: normal;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
@@ -64,20 +61,21 @@
     background: var(--color-canvas);
     color: var(--color-fg);
     font-family: var(--font-sans);
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
-    color: var(--color-fg);
+    background-color: var(--color-accent);
+    color: var(--color-canvas);
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-    border-radius: 10px;
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   input::placeholder,
@@ -85,25 +83,9 @@
     color: var(--color-subtle);
   }
 
-  /* Dark island (footer): same tokens, dark navy values */
+  /* Inverse island (kept for the footer language switch) */
   .k-dark {
-    --color-panel: #11132a;
-    --color-card: #24274a; /* lighter than the panel: raised pills */
-    --color-fg: #f2f3fa;
-    --color-soft: #e6e8f3;
-    --color-dim: #d5d8e6;
-    --color-quiet: #c0c3d4;
-    --color-lead: #acafc2;
-    --color-muted: #9ea2b6;
-    --color-subtle: #8a8ea3;
-    --color-line: #f2f3fa;
-    --color-accent: #8b6bff;
-    --color-accent-ink: #b4a3ff;
-    --color-accent-soft: #262060;
-    --color-ink: #f2f3fa;
-    --color-on-ink: #101428;
     color: var(--color-fg);
-    color-scheme: dark;
   }
 }
 
@@ -119,356 +101,166 @@
   }
 }
 
-/* ==========================================================================
-   Components
-   ========================================================================== */
-
 @layer components {
-  /* Section label above headings — "— WHAT WE DO", "— PROCESS"… The negative
-     margin takes back the tracking after the last letter, so it centres true. */
+  /* Page column shared by every section */
+  .k-wrap {
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 6vw, 96px);
+  }
+
+  /* Small label above a heading: plain muted text */
   .k-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    margin-right: -0.22em;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--color-muted);
   }
-  .k-eyebrow::before {
-    content: "";
-    flex: none;
-    width: 28px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--color-accent);
-  }
 
+  /* Section heading */
   .k-title {
     margin: 0;
-    font-weight: 700;
-    font-size: clamp(34px, 5.4vw, 64px);
-    line-height: 1.04;
-    letter-spacing: -0.042em;
+    font-weight: 500;
+    font-size: clamp(36px, 6vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.045em;
     text-wrap: balance;
   }
 
   .k-lead {
-    font-size: clamp(16px, 1.4vw, 18px);
+    font-size: clamp(17px, 1.4vw, 19px);
     line-height: 1.6;
     color: var(--color-muted);
     text-wrap: pretty;
   }
 
-  /* Small uppercase label — card corners, footer columns */
-  .k-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-accent-ink);
+  /* Numbers and small markers in the accent */
+  .k-label,
+  .k-num {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* --- Buttons: pill shape; size comes from utilities (h-14 px-[30px]…) --- */
+  /* Text link with an underline that grows on hover */
+  .k-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 3px;
+    transition:
+      background-size 320ms var(--ease-out-soft),
+      color 180ms ease;
+  }
+  .k-link:hover {
+    background-size: 100% 1px;
+    color: var(--color-fg);
+  }
+
+  /* --- Buttons: pills --- */
   .k-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     transition:
       background-color 180ms ease,
       border-color 180ms ease,
-      box-shadow 180ms ease,
       color 180ms ease,
       transform 200ms var(--ease-out-soft);
   }
   .k-btn:disabled {
     cursor: default;
-    opacity: 0.7;
+    opacity: 0.6;
   }
-
-  /* Main call to action: navy ink pill */
   .k-btn-primary {
     background: var(--color-ink);
     color: var(--color-on-ink);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      0 1px 2px rgb(16 20 40 / 0.2);
   }
-  .k-btn-glow {
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.14),
-      0 16px 32px -14px rgb(16 20 40 / 0.55);
-  }
-
-  /* White pill — secondary actions */
-  .k-btn-light {
-    background: var(--color-card);
-    color: var(--color-fg);
-    border: 1px solid color-mix(in oklab, var(--color-line) 9%, transparent);
-    box-shadow: 0 2px 8px -2px rgb(16 20 40 / 0.08);
-  }
-
-  /* Outlined pill ("See our work") */
-  .k-btn-ghost {
-    background: transparent;
-    border: 1.5px solid color-mix(in oklab, var(--color-line) 82%, transparent);
-    color: var(--color-fg);
-  }
-
+  .k-btn-light,
+  .k-btn-ghost,
   .k-btn-outline {
     background: transparent;
-    border: 1px solid color-mix(in oklab, var(--color-line) 20%, transparent);
     color: var(--color-fg);
+    border: 1px solid color-mix(in oklab, var(--color-line) 22%, transparent);
   }
-
   @media (hover: hover) {
     .k-btn-primary:hover {
-      background: color-mix(in oklab, var(--color-ink) 80%, var(--color-accent));
+      background: var(--color-accent);
+      color: var(--color-on-accent);
     }
-    .k-btn-glow:hover,
-    .k-btn-nav:hover {
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.16),
-        0 18px 38px -14px rgb(52 28 164 / 0.6);
-    }
-    .k-btn-light:hover {
-      border-color: color-mix(in oklab, var(--color-line) 18%, transparent);
-      box-shadow: 0 12px 26px -12px rgb(16 20 40 / 0.25);
-    }
-    .k-btn-ghost:hover {
-      background: color-mix(in oklab, var(--color-line) 5%, transparent);
-    }
+    .k-btn-light:hover,
+    .k-btn-ghost:hover,
     .k-btn-outline:hover {
-      background: color-mix(in oklab, var(--color-line) 5%, transparent);
-      border-color: color-mix(in oklab, var(--color-line) 32%, transparent);
+      border-color: var(--color-line);
     }
   }
 
-  /* --- Cards. --mx/--my are set by the pointer spotlight in Motion.tsx --- */
+  /* Former cards: flat blocks divided by a hairline on top */
   .k-card {
-    --spot-size: 520px;
-    --spot: rgb(58 23 240 / 0.06);
-    border-radius: 32px;
-    border: 1px solid color-mix(in oklab, var(--color-line) 7%, transparent);
-    background:
-      radial-gradient(var(--spot-size) circle at var(--mx, -999px) var(--my, -999px), var(--spot), transparent 42%),
-      var(--color-card);
-    box-shadow:
-      0 1px 2px rgb(16 20 40 / 0.04),
-      0 24px 48px -32px rgb(16 20 40 / 0.22);
+    border-top: 1px solid color-mix(in oklab, var(--color-line) 12%, transparent);
   }
 
-  /* Featured: white glass with an indigo glow (hero case, SimplyNode, CTAs) */
-  .k-card-feature {
-    border-radius: 32px;
-    border: 1px solid rgb(58 23 240 / 0.16);
-    background:
-      radial-gradient(640px circle at var(--mx, -999px) var(--my, -999px), rgb(255 255 255 / 0.8), transparent 42%),
-      radial-gradient(60% 55% at 22% 78%, rgb(125 92 248 / 0.14), transparent 70%),
-      radial-gradient(45% 45% at 100% 0%, rgb(152 124 245 / 0.16), transparent 70%),
-      linear-gradient(180deg, #ffffff 0%, #f3f1ff 100%);
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 1px 2px rgb(16 20 40 / 0.05),
-      0 40px 80px -44px rgb(52 28 164 / 0.45);
-  }
-
-  /* Rounded panel — hero, contact, page heroes. Light falls from the top. */
+  /* Former panels (hero, contact): no box, just space */
   .k-panel {
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    border-radius: clamp(26px, 4vw, 44px);
-    background:
-      radial-gradient(120% 70% at 50% 0%, #fff 0%, transparent 70%),
-      var(--color-panel);
-    border: 1px solid color-mix(in oklab, var(--color-line) 6%, transparent);
-    box-shadow: inset 0 1px 0 #fff;
   }
 
-  /* Blueprint backdrop (brand reference): a faint grid with indigo nodes on
-     its crossings, dot patches and thin arcs. Sits in a panel behind the
-     content; the mask keeps the middle clear for text. See Blueprint.tsx. */
-  .k-blueprint {
-    --cell: 160px;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(to right, rgb(16 20 40 / 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(16 20 40 / 0.055) 1px, transparent 1px);
-    background-size: var(--cell) var(--cell);
-    -webkit-mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, transparent 38%, #000 88%);
-    mask-image: radial-gradient(ellipse 68% 60% at 50% 40%, transparent 38%, #000 88%);
-  }
-  /* Indigo square on a grid crossing; --x / --y count cells from the top left */
-  .k-node {
-    position: absolute;
-    left: calc(var(--cell) * var(--x));
-    top: calc(var(--cell) * var(--y));
-    width: 7px;
-    height: 7px;
-    translate: -50% -50%;
-    border-radius: 1.5px;
-    background: var(--color-lilac);
-    box-shadow: 0 0 0 4px rgb(125 92 248 / 0.1);
-  }
-  /* A patch of dots that fades out at its edges */
-  .k-dots {
-    position: absolute;
-    background-image: radial-gradient(rgb(16 20 40 / 0.2) 1.1px, transparent 1.5px);
-    background-size: 16px 16px;
-    -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
-    mask-image: radial-gradient(closest-side, #000 40%, transparent);
-  }
-  .k-arcs {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-  .k-arcs path {
-    fill: none;
-    stroke: var(--color-lilac);
-    stroke-opacity: 0.45;
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-  }
-
-  /* Glossy indigo glass — the round "</>" badge from the brand reference.
-     .k-tile is the same material as a rounded square for icon tiles. */
-  .k-gloss,
+  /* Icon marks: no tile, the icon in muted ink */
   .k-tile {
-    background: radial-gradient(circle at 32% 22%, #5b48e3 0%, #2b1f93 52%, #160f4c 100%);
-    border: 1px solid rgb(139 107 255 / 0.55);
-    color: #d4c8ff;
-    box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.35),
-      inset 0 -8px 16px rgb(8 6 30 / 0.45),
-      0 16px 34px -14px rgb(58 23 240 / 0.6);
-  }
-  .k-tile {
-    display: grid;
+    display: inline-grid;
     place-items: center;
     flex: 0 0 auto;
-    box-shadow:
-      inset 0 1px 1px rgb(255 255 255 / 0.3),
-      inset 0 -6px 14px rgb(8 6 30 / 0.4),
-      0 10px 22px -12px rgb(58 23 240 / 0.55);
+    color: var(--color-muted);
   }
 
-  /* Indigo bloom under a code window: set it a little larger than the window
-     (inset-[…_-8%…]) so the light spills past the edges, as on the reference */
-  .k-bloom {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(closest-side, rgb(58 23 240 / 0.85), rgb(125 92 248 / 0.6) 55%, transparent 100%),
-      radial-gradient(40% 40% at 18% 28%, rgb(139 107 255 / 0.5), transparent 100%);
-    filter: blur(34px);
-  }
-
-  /* White glass card floating over an illustration (hero case numbers) */
-  .k-glass {
-    border: 1px solid rgb(255 255 255 / 0.85);
-    background: rgb(255 255 255 / 0.8);
-    box-shadow:
-      inset 0 1px 0 #fff,
-      0 24px 50px -22px rgb(16 20 40 / 0.4);
-    -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    backdrop-filter: blur(16px) saturate(1.4);
-  }
-
-  /* White tag with a soft shadow (as on the reference chips) */
+  /* Tag: plain small text with a hairline pill */
   .k-chip {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     height: 30px;
-    padding: 0 11px;
-    border-radius: 9px;
-    background: var(--color-card);
-    border: 1px solid color-mix(in oklab, var(--color-line) 8%, transparent);
-    box-shadow: 0 1px 2px rgb(16 20 40 / 0.05);
-    font-size: 12.5px;
-    font-weight: 500;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--color-line) 12%, transparent);
+    font-size: 13px;
     color: var(--color-dim);
   }
 
-  /* Indigo aurora — soft light that slowly drifts behind the hero stage and
-     at the foot of panels. Position and size come from utilities. */
-  .k-aurora {
-    position: absolute;
-    left: 50%;
-    z-index: -1;
-    width: min(1500px, 150%);
-    aspect-ratio: 2.4;
-    translate: -50% 0;
-    pointer-events: none;
-  }
-  .k-aurora::before,
-  .k-aurora::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .k-aurora::before {
-    background:
-      radial-gradient(28% 40% at 24% 50%, rgb(58 23 240 / 0.16), transparent 70%),
-      radial-gradient(26% 38% at 76% 46%, rgb(152 124 245 / 0.3), transparent 70%);
-    animation: k-aurora-a 18s ease-in-out infinite alternate;
-  }
-  .k-aurora::after {
-    background:
-      radial-gradient(24% 32% at 50% 34%, rgb(110 130 255 / 0.16), transparent 70%),
-      radial-gradient(20% 30% at 10% 32%, rgb(190 176 255 / 0.34), transparent 70%),
-      radial-gradient(20% 30% at 90% 62%, rgb(125 92 248 / 0.2), transparent 70%);
-    animation: k-aurora-b 24s ease-in-out infinite alternate;
+  /* Screenshot frame and empty figure */
+  .k-figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-figure);
   }
 
-  /* Headline fills */
   .k-text-ink {
-    background: linear-gradient(180deg, var(--color-fg) 40%, #3a3f5c 150%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-fg);
   }
+  /* Second phrase of a title, set back in grey */
   .k-text-accent {
-    background: linear-gradient(100deg, #3412e6 0%, #4a2bff 55%, #3a17f0 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  /* Step numbers fading into the card */
-  .k-num {
-    background: linear-gradient(180deg, var(--color-accent) 0%, color-mix(in oklab, var(--color-accent) 12%, transparent) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--color-muted);
   }
 
   /* Long-form copy (blog posts, privacy) */
   .k-prose {
-    font-size: 17px;
+    font-size: 18px;
     line-height: 1.7;
-    color: var(--color-muted);
+    color: var(--color-dim);
     text-wrap: pretty;
   }
   .k-prose h2 {
-    margin: 2.4em 0 0.7em;
-    font-size: clamp(24px, 2.4vw, 30px);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    margin: 2.2em 0 0.6em;
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
     color: var(--color-fg);
     text-wrap: balance;
   }
@@ -482,69 +274,46 @@
     margin: 0 0 1.2em;
     padding: 0;
     list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-line) 12%, transparent);
   }
   .k-prose li {
-    position: relative;
-    padding-left: 20px;
-  }
-  .k-prose li::before {
-    content: "";
-    position: absolute;
-    left: 2px;
-    top: 0.72em;
-    width: 6px;
-    height: 6px;
-    border-radius: 2px;
-    background: var(--color-accent);
+    padding: 14px 0;
+    border-top: 1px solid color-mix(in oklab, var(--color-line) 12%, transparent);
   }
   .k-prose strong {
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-fg);
   }
   .k-prose a {
-    color: var(--color-accent-ink);
-    font-weight: 500;
+    color: var(--color-accent);
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--color-accent) 40%, transparent);
     text-underline-offset: 3px;
-    transition: color 180ms ease;
-  }
-  .k-prose a:hover {
-    color: var(--color-fg);
   }
 
   /* --- Motion hooks (JS side lives in Motion.tsx) --- */
-
-  /* Hero entrance: CSS so it runs on first paint, before hydration */
   [data-intro] {
-    animation: k-intro 800ms var(--ease-out-soft) backwards;
+    animation: k-intro 700ms var(--ease-out-soft) backwards;
   }
   [data-intro="0"] {
-    animation-delay: 100ms;
+    animation-delay: 80ms;
   }
   [data-intro="1"] {
-    animation-delay: 210ms;
+    animation-delay: 160ms;
   }
   [data-intro="2"] {
-    animation-delay: 320ms;
+    animation-delay: 240ms;
   }
   [data-intro="3"] {
-    animation-delay: 430ms;
+    animation-delay: 320ms;
   }
   [data-intro="4"] {
-    animation-delay: 540ms;
+    animation-delay: 400ms;
   }
-  /* Held at frame 0 while the (desktop-only) preloader covers the page */
   @media (min-width: 768px) {
     [data-preloading] [data-intro] {
       animation-play-state: paused;
     }
   }
-
-  /* Arrived through the language switch: the wave already reveals the page */
   [data-calm] [data-intro] {
     animation: none;
   }
@@ -554,18 +323,15 @@
   }
 }
 
-/* Starts at .01, not 0: visually identical, but the browser counts the hero
-   text as painted from the first frame, so LCP isn't pushed back ~1s. */
+/* Starts at .01 so the hero counts as painted for LCP */
 @keyframes k-intro {
   from {
     opacity: 0.01;
-    transform: translateY(18px);
-    filter: blur(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
@@ -575,30 +341,7 @@
   }
 }
 
-@keyframes k-aurora-a {
-  from {
-    transform: translate3d(-4%, 3%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(5%, -3%, 0) scale(1.08);
-  }
-}
-
-@keyframes k-aurora-b {
-  from {
-    transform: translate3d(5%, -2%, 0) scale(1.06);
-  }
-  to {
-    transform: translate3d(-5%, 3%, 0) scale(0.94);
-  }
-}
-
-/* ==========================================================================
-   Language switch "blur wave" (src/lib/langSwitch.ts): the translated page
-   is revealed top to bottom through a soft mask while it sharpens from a
-   blur, and the old page softens under it.
-   ========================================================================== */
-
+/* Language switch "blur wave" (src/lib/langSwitch.ts) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 900ms;
@@ -606,11 +349,9 @@
   animation-fill-mode: both;
   mix-blend-mode: normal;
 }
-
 ::view-transition-old(root) {
   animation-name: k-wave-out;
 }
-
 ::view-transition-new(root) {
   animation-name: k-wave-in;
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 55%);
@@ -620,7 +361,6 @@
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
-
 @keyframes k-wave-in {
   from {
     -webkit-mask-position: 0 100%;
@@ -633,7 +373,6 @@
     filter: blur(0);
   }
 }
-
 @keyframes k-wave-out {
   to {
     filter: blur(6px);

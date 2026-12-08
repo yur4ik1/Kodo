@@ -1,10 +1,10 @@
-const CLIENTS = ["SimplyNode", "SOAX", "Ninjable", "TIA"];
+const CLIENTS = ["Nject", "SimplyNode", "SOAX", "Natural Links", "Ninjable", "TIA"];
 
-/* "Shipped for" marquee — three copies loop at -33.333% (see .k-marquee) */
+/* "Worked with" — client names as text, three copies loop at -33.333% (see .k-marquee) */
 export default function Clients({ title }: { title: string }) {
   return (
-    <section aria-labelledby="clients-title" className="flex flex-col items-center gap-5 pt-[clamp(36px,5vw,56px)]">
-      <h2 id="clients-title" className="px-4 text-center text-[13px] font-medium tracking-[.08em] text-subtle uppercase">
+    <section aria-labelledby="clients-title" className="pb-[clamp(120px,16vw,220px)]">
+      <h2 id="clients-title" className="k-wrap k-eyebrow block">
         {title}
       </h2>
       <ul className="sr-only">
@@ -12,18 +12,11 @@ export default function Clients({ title }: { title: string }) {
           <li key={c}>{c}</li>
         ))}
       </ul>
-      <div
-        aria-hidden="true"
-        className="w-full overflow-hidden mask-[linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]"
-      >
+      <div aria-hidden="true" className="mt-5 w-full overflow-hidden border-y border-line/12 py-6 mask-[linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
         <div className="k-marquee flex w-max">
           {[...CLIENTS, ...CLIENTS, ...CLIENTS].map((c, i) => (
-            <span
-              key={i}
-              className="flex items-center gap-[clamp(24px,3.4vw,48px)] pr-[clamp(24px,3.4vw,48px)] text-[clamp(22px,2.8vw,34px)] font-semibold tracking-[-0.035em] whitespace-nowrap text-subtle"
-            >
+            <span key={i} className="pr-[clamp(40px,6vw,96px)] text-[clamp(24px,3vw,40px)] font-medium tracking-[-0.035em] whitespace-nowrap text-muted">
               {c}
-              <span className="size-[.22em] rounded-[2px] bg-accent" />
             </span>
           ))}
         </div>

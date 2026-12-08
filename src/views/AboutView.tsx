@@ -1,23 +1,16 @@
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
-import SectionHead from "@/components/SectionHead";
 import { StudioFigure } from "@/components/Studio";
-import { CaseFeature } from "@/components/ServiceSections";
 import Contact from "@/components/Contact";
-import Icon, { type IconName } from "@/components/Icon";
 import { getDict } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
-import { CONTACT } from "@/lib/site";
 
-/* Icons for dict.about.principles (same order) */
-const PRINCIPLE_ICONS: IconName[] = ["shield-check", "gauge", "message-square-text", "life-buoy"];
-
-const STACK = ["TypeScript", "React", "Next.js", "Node.js", "NestJS", "Angular", "Webflow", "HubSpot"];
+const section = "k-wrap pb-[clamp(120px,18vw,240px)]";
+const h2 = "k-title mb-[clamp(36px,5vw,64px)] text-[clamp(34px,4.8vw,64px)]";
 
 export default function AboutView({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   const a = t.about;
-  const home = localePath(locale, "/");
   const url = `https://kodo.build${localePath(locale, "/about")}`;
   /* The founder entity itself lives in the root layout graph (#founder) */
   const jsonLd = {
@@ -35,78 +28,84 @@ export default function AboutView({ locale }: { locale: Locale }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
         crumbs={[{ label: a.crumb }]}
-        crumbHome={{ label: t.chrome.breadcrumbs.home, href: home }}
+        crumbHome={{ label: t.chrome.breadcrumbs.home, href: localePath(locale, "/") }}
         crumbLabel={t.chrome.breadcrumbs.label}
-        eyebrow={a.eyebrow}
         title={a.title}
         lead={a.lead}
       />
 
-      <section
-        id="studio"
-        aria-labelledby="studio-title"
-        className="mx-auto max-w-[1200px] scroll-mt-[84px] px-[clamp(16px,4vw,40px)] pt-[clamp(96px,12vw,160px)]"
-      >
-        <div className="flex flex-wrap items-center gap-[clamp(48px,7vw,104px)]">
-          <StudioFigure t={t.home.studio.figure} />
-          <div className="min-w-0 flex-[1_1_400px]">
-            <span data-reveal="0" className="k-eyebrow">
-              {a.studioEyebrow}
-            </span>
-            <h2 id="studio-title" data-reveal="1" className="k-title mt-5 text-[clamp(32px,4.6vw,56px)]">
-              {a.studioTitle}
+      <section aria-labelledby="story-title" className={section}>
+        <div className="flex flex-wrap items-start gap-[clamp(48px,7vw,112px)]">
+          <StudioFigure alt={t.home.about.photoAlt} />
+          <div className="min-w-0 flex-[1_1_420px]">
+            <h2 id="story-title" data-reveal="0" className={h2}>
+              {a.storyTitle}
             </h2>
-            <p data-reveal="2" className="k-lead mt-5 max-w-[36rem] text-lead">
-              {a.studioText}
-            </p>
-            <ul data-reveal="3" aria-label={a.stackLabel} className="mt-6 flex flex-wrap gap-1.5">
-              {STACK.map((s) => (
-                <li key={s} className="k-chip">
-                  <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <a
-              data-reveal="3"
-              href={CONTACT.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold text-accent-ink transition-colors duration-[180ms] ease-[ease] hover:text-fg"
-            >
-              {a.linkedin}
-              <Icon name="arrow-up-right" className="size-[15px]" />
-            </a>
+            {a.story.map((p, i) => (
+              <p key={i} data-reveal={i + 1} className="mt-6 max-w-[38rem] text-[clamp(19px,1.8vw,24px)] leading-[1.45] tracking-[-0.01em] text-pretty first-of-type:mt-0">
+                {p}
+              </p>
+            ))}
           </div>
         </div>
       </section>
 
-      <section
-        id="principles"
-        aria-labelledby="principles-title"
-        className="mx-auto max-w-[1200px] scroll-mt-[84px] px-[clamp(16px,4vw,40px)] pt-[clamp(96px,12vw,160px)]"
-      >
-        <SectionHead id="principles-title" eyebrow={a.principlesEyebrow} title={a.principlesTitle} />
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] gap-4">
-          {a.principles.map((p, i) => (
-            <div key={p.title} data-spot data-reveal={i % 2} className="k-card flex gap-[18px] p-7">
-              <span aria-hidden="true" className="k-tile size-[46px] rounded-2xl">
-                <Icon name={PRINCIPLE_ICONS[i]} className="size-[22px]" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-[clamp(18px,1.6vw,21px)] leading-[1.25] font-semibold tracking-[-0.02em]">{p.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-[1.55] text-pretty text-muted">{p.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <section aria-labelledby="exp-title" className={section}>
+        <h2 id="exp-title" data-reveal="0" className={h2}>
+          {a.expTitle}
+        </h2>
+        <table className="w-full border-collapse text-left text-[16px]">
+          <thead>
+            <tr className="border-b border-line text-[14px] text-muted">
+              {a.expHead.map((h) => (
+                <th key={h} scope="col" className="py-3 pr-6 font-normal">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {a.exp.map(([years, where, what], i) => (
+              <tr key={where} data-reveal={i} className="border-b border-line/12 align-top">
+                <td className="py-5 pr-6 whitespace-nowrap text-accent tabular-nums">{years}</td>
+                <td className="py-5 pr-6 text-[clamp(18px,1.6vw,22px)] font-medium tracking-[-0.02em]">{where}</td>
+                <td className="py-5 text-muted">{what}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
-      <CaseFeature id="proof" badge={a.proof.badge} title={a.proof.title} href={`${home}#case-simplynode`} cta={a.proof.cta} />
+      <section aria-labelledby="stack-title" className={section}>
+        <h2 id="stack-title" data-reveal="0" className={h2}>
+          {a.stackTitle}
+        </h2>
+        <dl className="border-b border-line/12">
+          {a.stack.map(([label, items], i) => (
+            <div key={label} data-reveal={i} className="flex flex-wrap gap-x-8 gap-y-2 border-t border-line/12 py-[22px]">
+              <dt className="flex-[0_0_200px] pt-1.5 text-[14px] text-muted">{label}</dt>
+              <dd className="m-0 flex-[1_1_320px] text-[clamp(19px,2vw,26px)] leading-[1.35] font-medium tracking-[-0.025em]">{items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-      <div className="pt-[clamp(96px,12vw,160px)]">
-        <Contact t={t.home.contact} section="about_cta" />
-      </div>
+      <section aria-labelledby="how-title" className={section}>
+        <h2 id="how-title" data-reveal="0" className={h2}>
+          {a.howTitle}
+        </h2>
+        <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-[clamp(40px,5vw,72px)]">
+          {a.how.map(([title, text], i) => (
+            <li key={title} data-reveal={i} className="border-t border-line pt-6">
+              <span className="k-num">0{i + 1}</span>
+              <h3 className="mt-[18px] text-[clamp(22px,2vw,26px)] leading-[1.2] font-medium tracking-[-0.025em]">{title}</h3>
+              <p className="mt-3.5 text-[16px] leading-[1.6] text-pretty text-muted">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Contact cta={t.chrome.cta} title={a.ctaTitle} linkedin />
     </SiteShell>
   );
 }

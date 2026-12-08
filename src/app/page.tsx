@@ -7,7 +7,6 @@ const m = getDict("en").home.meta;
 export const metadata: Metadata = pageMetadata("en", "/", {
   title: m.title,
   description: m.description,
-  ogDescription: m.ogDescription,
   absoluteTitle: true,
 });
 

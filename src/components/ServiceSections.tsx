@@ -1,214 +1,74 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
-import Icon from "./Icon";
-import ModalButton from "./ModalButton";
-import SectionHead from "./SectionHead";
-import SectionLink from "./SectionLink";
-import type { Dict } from "@/i18n/en";
 
 /* Building blocks for the Webflow / React / HubSpot pages, in the homepage
-   design language. Shared sections (Process, Pricing, FAQ, Contact) come
-   from the homepage components. */
+   design language. Shared sections (Process, FAQ, Contact) come from the
+   homepage components. */
 
-const section = "mx-auto max-w-[1200px] scroll-mt-[84px] px-[clamp(16px,4vw,40px)]";
 
-export function ServiceActions({ track, t, className = "justify-center" }: { track: string; t: Dict["service"]; className?: string }) {
-  return (
-    <div className={`flex flex-wrap gap-3 ${className}`}>
-      <ModalButton
-        magnetic
-        track={["click_start_project", { section: track }]}
-        className="k-btn k-btn-primary k-btn-glow h-14 px-[30px] text-[16px]"
-      >
-        {t.start}
-        <Icon name="arrow-right" className="size-4" />
-      </ModalButton>
-      <SectionLink hash="#work" data-magnetic className="k-btn k-btn-ghost h-14 px-7 text-[16px]">
-        {t.work}
-      </SectionLink>
-      <ModalButton
-        mode="audit"
-        magnetic
-        track={["click_free_audit", { section: track }]}
-        className="k-btn k-btn-light h-14 px-7 text-[16px]"
-      >
-        {t.audit}
-      </ModalButton>
-    </div>
-  );
-}
+const section = "k-wrap scroll-mt-[84px] pb-[clamp(120px,18vw,240px)]";
+const heading = "text-[clamp(22px,2vw,28px)] leading-[1.2] font-medium tracking-[-0.03em]";
 
+/* Numbered features under a hairline */
 export function FeatureGrid({
   id = "features",
-  eyebrow,
   title,
   items,
 }: {
   id?: string;
-  eyebrow: string;
   title: ReactNode;
-  items: { title: string; description: string }[];
+  items: { title: string; text: string }[];
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${section} pt-[clamp(88px,11vw,150px)]`}>
-      <SectionHead id={`${id}-title`} eyebrow={eyebrow} title={title} />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-4">
+    <section id={id} aria-labelledby={`${id}-title`} className={section}>
+      <h2 id={`${id}-title`} data-reveal="0" className="k-title mb-[clamp(40px,6vw,80px)] text-[clamp(34px,4.8vw,64px)]">
+        {title}
+      </h2>
+      <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-[clamp(40px,5vw,72px)]">
         {items.map((f, i) => (
-          <div key={f.title} data-spot data-reveal={i % 3} className="k-card flex flex-col p-7">
-            <span className="k-num self-start pb-[.04em] text-[44px] leading-[.9] font-semibold tracking-[-0.05em] tabular-nums">
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <h3 className="mt-6 text-[23px] leading-[1.2] font-semibold tracking-[-0.025em]">{f.title}</h3>
-            <p className="mt-2.5 text-[15px] leading-[1.55] text-pretty text-muted">{f.description}</p>
-          </div>
+          <li key={f.title} data-reveal={i % 3} className="border-t border-line pt-6">
+            <span className="k-num">0{i + 1}</span>
+            <h3 className={`mt-[18px] ${heading}`}>{f.title}</h3>
+            <p className="mt-3.5 text-[16px] leading-[1.6] text-pretty text-muted">{f.text}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
 
-/* Split list: title on the left, checked rows on the right */
+/* Title on the left, a hairline list on the right */
 export function Checklist({
   id,
-  eyebrow,
   title,
   items,
   columns = 1,
 }: {
   id: string;
-  eyebrow: string;
   title: ReactNode;
   items: string[];
   columns?: 1 | 2;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${section} pt-[clamp(96px,12vw,160px)]`}>
+    <section id={id} aria-labelledby={`${id}-title`} className={section}>
       <div className="flex flex-wrap items-start gap-[clamp(28px,5vw,72px)]">
-        <div className="max-w-[420px] min-w-0 flex-[1_1_280px]">
-          <span data-reveal="0" className="k-eyebrow">
-            {eyebrow}
-          </span>
-          <h2 id={`${id}-title`} data-reveal="1" className="k-title mt-5 text-[clamp(34px,4.6vw,56px)]">
+        <div className="max-w-[460px] min-w-0 flex-[1_1_280px]">
+          <h2 id={`${id}-title`} data-reveal="0" className="k-title text-[clamp(34px,4.6vw,64px)]">
             {title}
           </h2>
         </div>
-        <ul className={`grid min-w-0 flex-[2_1_460px] gap-x-8 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
+        <ul className={`grid min-w-0 flex-[2_1_460px] gap-x-10 border-b border-line/12 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
           {items.map((t, i) => (
             <li
               key={t}
               data-reveal={i % 4}
-              className="flex items-start gap-3.5 border-t border-line/8 py-[18px] text-[17px] leading-[1.45] text-dim"
+              className="grid grid-cols-[40px_minmax(0,1fr)] border-t border-line/12 py-5 text-[clamp(18px,1.6vw,21px)] leading-[1.4] tracking-[-0.01em]"
             >
-              <span
-                aria-hidden="true"
-                className="grid size-6 flex-none place-items-center rounded-full bg-accent-soft text-accent-ink"
-              >
-                <Icon name="check" className="size-3.5" />
-              </span>
+              <span className="k-num pt-1">{String(i + 1).padStart(2, "0")}</span>
               {t}
             </li>
           ))}
         </ul>
       </div>
-    </section>
-  );
-}
-
-/* Case study cards linking to live sites */
-export function CaseGrid({
-  id = "cases",
-  eyebrow,
-  title,
-  items,
-}: {
-  id?: string;
-  eyebrow: string;
-  title: ReactNode;
-  items: readonly { title: string; body: string; tags: readonly string[]; href: string; cta: string }[];
-}) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${section} pt-[clamp(96px,12vw,160px)]`}>
-      <SectionHead id={`${id}-title`} eyebrow={eyebrow} title={title} />
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-4">
-        {items.map((s, i) => (
-          <article key={s.title} data-spot data-reveal={i % 2} className="k-card flex flex-col p-[clamp(24px,3vw,40px)]">
-            <h3 className="text-[clamp(24px,2.6vw,32px)] leading-[1.1] font-semibold tracking-[-0.035em] text-balance">{s.title}</h3>
-            <p className="mt-4 flex-1 text-[15px] leading-[1.6] text-pretty text-muted">{s.body}</p>
-            <ul className="mt-6 flex flex-wrap gap-1.5">
-              {s.tags.map((t) => (
-                <li key={t} className="k-chip">
-                  <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <a
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-accent-ink transition-colors duration-[180ms] ease-[ease] hover:text-fg"
-            >
-              {s.cta}
-              <Icon name="arrow-up-right" className="size-[15px]" />
-            </a>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* One featured case on the feature card */
-export function CaseFeature({
-  id = "case",
-  badge,
-  title,
-  body,
-  tags = [],
-  href,
-  cta,
-}: {
-  id?: string;
-  badge: string;
-  title: ReactNode;
-  body?: ReactNode;
-  tags?: string[];
-  href: string;
-  cta: string;
-}) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`${section} pt-[clamp(96px,12vw,160px)]`}>
-      <article
-        data-spot
-        data-reveal="0"
-        className="k-card-feature rounded-[clamp(26px,3vw,36px)] p-[clamp(24px,3.4vw,48px)]"
-      >
-        <span className="inline-flex min-h-[30px] items-center rounded-full border border-line/8 bg-card/80 px-3 py-1 text-[13px] font-medium text-soft">
-          {badge}
-        </span>
-        <h2
-          id={`${id}-title`}
-          className="mt-[22px] max-w-[44rem] text-[clamp(30px,4vw,48px)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-fg"
-        >
-          {title}
-        </h2>
-        {body && (
-          <p className="mt-3.5 max-w-[40rem] text-[clamp(15px,1.3vw,17px)] leading-[1.6] text-pretty text-lead">{body}</p>
-        )}
-        {tags.length > 0 && (
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {tags.map((t) => (
-              <li key={t} className="inline-flex min-h-[30px] items-center rounded-full bg-accent px-3 py-1 text-[13px] font-semibold text-on-accent">
-                {t}
-              </li>
-            ))}
-          </ul>
-        )}
-        <Link href={href} data-magnetic className="k-btn k-btn-primary mt-7 h-[50px] px-[22px] text-[15px]">
-          {cta}
-          <Icon name="arrow-right" className="size-[15px]" />
-        </Link>
-      </article>
     </section>
   );
 }

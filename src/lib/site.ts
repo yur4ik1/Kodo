@@ -16,16 +16,11 @@ export const SOCIALS: { label: string; href: string; icon: IconName }[] = [
   { label: "LinkedIn", href: CONTACT.linkedin, icon: "linkedin" },
 ];
 
-/* Webflow, React, HubSpot — titles come from dict.chrome.services (same order) */
+/* AI, Mobile, React, Webflow, HubSpot — titles come from dict.chrome.services (same order) */
 export const SERVICE_PAGES: { path: string; icon: IconName }[] = [
-  { path: "/webflow-development", icon: "webflow" },
+  { path: "/ai-development", icon: "sparkles" },
+  { path: "/mobile-app-development", icon: "send" },
   { path: "/react-development", icon: "atom" },
+  { path: "/webflow-development", icon: "webflow" },
   { path: "/hubspot-development", icon: "hubspot" },
 ];
-
-export type ModalMode = "project" | "audit";
-
-/** Opens the contact modal (ContactModal listens for this event). */
-export function openContactModal(detail: { mode?: ModalMode; projectType?: string; budget?: string } = {}) {
-  window.dispatchEvent(new CustomEvent("openContactModal", { detail: { mode: "project", ...detail } }));
-}

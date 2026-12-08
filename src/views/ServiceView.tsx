@@ -1,28 +1,34 @@
+import Link from "next/link";
 import SiteShell from "@/components/SiteShell";
 import PageHero from "@/components/PageHero";
-import ServiceArt from "@/components/ServiceArt";
-import TrustChips from "@/components/TrustChips";
-import { CaseFeature, CaseGrid, Checklist, FeatureGrid, ServiceActions } from "@/components/ServiceSections";
+import ContactButtons from "@/components/ContactButtons";
+import { Checklist, FeatureGrid } from "@/components/ServiceSections";
 import Process from "@/components/Process";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 import { getDict } from "@/i18n";
 import { localePath, type Locale } from "@/i18n/config";
 
-export type ServiceId = "webflow" | "react" | "hubspot";
+export type ServiceId = "ai" | "mobile" | "react" | "webflow" | "hubspot";
 
 export const SERVICE_PATH: Record<ServiceId, string> = {
-  webflow: "/webflow-development",
+  ai: "/ai-development",
+  mobile: "/mobile-app-development",
   react: "/react-development",
+  webflow: "/webflow-development",
   hubspot: "/hubspot-development",
 };
 
-/* Links for dict.react.cases (same order) */
-const REACT_CASE_LINKS = ["https://www.simplynode.io/"];
+/* Links for the proof items, by title */
+const PROOF_LINKS: Record<string, { href: string; external: boolean }> = {
+  SimplyNode: { href: "https://www.simplynode.io/", external: true },
+  SOAX: { href: "/blog/soax-case-study", external: false },
+};
 
 export default function ServiceView({ locale, id }: { locale: Locale; id: ServiceId }) {
   const t = getDict(locale);
   const s = t[id];
+  const cta = t.chrome.cta;
   const url = `https://kodo.build${localePath(locale, SERVICE_PATH[id])}`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -32,7 +38,7 @@ export default function ServiceView({ locale, id }: { locale: Locale; id: Servic
         name: s.meta.title,
         description: s.meta.description,
         provider: { "@id": "https://kodo.build/#organization" },
-        serviceType: "Web Development",
+        serviceType: id === "ai" ? "AI Development" : id === "mobile" ? "Mobile App Development" : "Web Development",
         areaServed: "Worldwide",
         inLanguage: locale,
         url,
@@ -48,7 +54,7 @@ export default function ServiceView({ locale, id }: { locale: Locale; id: Servic
   };
 
   return (
-    <SiteShell locale={locale} chrome={t.chrome} exitIntent>
+    <SiteShell locale={locale} chrome={t.chrome}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
         crumbs={[{ label: s.crumb }]}
@@ -57,53 +63,46 @@ export default function ServiceView({ locale, id }: { locale: Locale; id: Servic
         eyebrow={s.eyebrow}
         title={
           <>
-            {s.title} <span className="k-text-accent">{s.accent}</span>
+            {s.title} {s.accent && <span className="k-text-accent">{s.accent}</span>}
           </>
         }
         lead={s.lead}
-        art={<ServiceArt id={id} />}
       >
-        <ServiceActions track={`${id}_hero`} t={t.service} className="justify-start" />
-        <TrustChips items={s.trust} className="justify-start" />
+        <ContactButtons t={cta} telegramLabel={s.button} />
       </PageHero>
-      <FeatureGrid eyebrow={t.service.featuresEyebrow} title={s.featuresTitle} items={s.features} />
-      <Checklist id="audience" eyebrow={t.service.audienceEyebrow} title={s.audienceTitle} items={s.audience} />
-      {id === "hubspot" && (
-        <Checklist id="build" eyebrow={t.hubspot.buildEyebrow} title={t.hubspot.buildTitle} items={t.hubspot.build} columns={2} />
+      <FeatureGrid title={s.featuresTitle} items={s.features} />
+      <Checklist id="audience" title={s.audienceTitle} items={s.audience} />
+      <Process title={s.processTitle} steps={s.steps} />
+      {s.proof.length > 0 && (
+        <section id="proof" aria-labelledby="proof-title" className="k-wrap pb-[clamp(120px,18vw,240px)]">
+          <h2 id="proof-title" data-reveal="0" className="k-title mb-[clamp(40px,6vw,80px)] text-[clamp(34px,4.8vw,64px)]">
+            {s.proofTitle}
+          </h2>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-[clamp(40px,5vw,72px)]">
+            {s.proof.map((p, i) => {
+              const link = PROOF_LINKS[p.title];
+              return (
+                <article key={p.title} data-reveal={i % 2} className="border-t border-line pt-6">
+                  <h3 className="text-[clamp(24px,2.4vw,32px)] leading-[1.15] font-medium tracking-[-0.035em]">{p.title}</h3>
+                  <p className="mt-4 text-[17px] leading-[1.6] text-pretty text-muted">{p.text}</p>
+                  {link &&
+                    (link.external ? (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className="k-link mt-6 inline-block text-[16px] font-medium">
+                        {link.href.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")} ↗
+                      </a>
+                    ) : (
+                      <Link href={link.href} className="k-link mt-6 inline-block text-[16px] font-medium">
+                        {t.home.work.readStory} ↗
+                      </Link>
+                    ))}
+                </article>
+              );
+            })}
+          </div>
+        </section>
       )}
-      {id === "react" && (
-        <CaseGrid
-          eyebrow={t.react.casesEyebrow}
-          title={t.react.casesTitle}
-          items={t.react.cases.map((c, i) => ({ ...c, href: REACT_CASE_LINKS[i] }))}
-        />
-      )}
-      <Process
-        eyebrow={t.service.processEyebrow}
-        title={s.processTitle}
-        lead={s.processLead}
-        steps={s.steps}
-        cta={t.service.start}
-        section={`${id}_process`}
-      />
-      {id === "hubspot" && (
-        <CaseFeature
-          badge={t.hubspot.case.badge}
-          title={t.hubspot.case.title}
-          body={t.hubspot.case.body}
-          tags={t.hubspot.case.tags}
-          href="/blog/soax-case-study"
-          cta={t.hubspot.case.cta}
-        />
-      )}
-      <FAQ title={t.service.faqTitle} items={s.faq} section={`${id}_faq`} />
-      <Contact
-        t={t.home.contact}
-        eyebrow={t.service.ctaEyebrow}
-        title={s.ctaTitle}
-        lead={s.ctaLead}
-        section={`${id}_bottom_cta`}
-      />
+      <FAQ title={t.chrome.faq.eyebrow} items={s.faq} />
+      <Contact cta={cta} title={s.ctaTitle} text={s.ctaLead} />
     </SiteShell>
   );
 }

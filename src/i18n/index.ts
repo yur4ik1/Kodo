@@ -10,8 +10,8 @@ const DICTS: Record<Locale, Dict> = { en, uk };
 export const getDict = (locale: Locale) => DICTS[locale];
 
 const OG_IMAGE: Record<Locale, { url: string; width: number; height: number; alt: string }> = {
-  en: { url: "/og/kodo-en.png", width: 1200, height: 630, alt: "Kodo - Webflow, HubSpot and Next.js studio" },
-  uk: { url: "/og/kodo-uk.png", width: 1200, height: 630, alt: "Kodo - студія розробки на Webflow, HubSpot і Next.js" },
+  en: { url: "/og/kodo-en.png", width: 1200, height: 630, alt: "Kodo - AI engineering by Yurii Kachan" },
+  uk: { url: "/og/kodo-uk.png", width: 1200, height: 630, alt: "Kodo - AI-інженерія від Юрія Качана" },
 };
 
 /** Page metadata with canonical + hreflang alternates for a page that exists in both languages */

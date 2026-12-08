@@ -3,7 +3,7 @@ import { localePath } from "@/i18n/config";
 import { getAllPosts } from "@/lib/blog";
 import { CONTACT } from "@/lib/site";
 
-/* /llms.txt (llmstxt.org): a plain-markdown brief of the studio for AI
+/* /llms.txt (llmstxt.org): a plain-markdown brief of the site for AI
    assistants. Built from the same copy as the site, so it can't drift. */
 export const dynamic = "force-static";
 
@@ -11,7 +11,9 @@ const BASE = "https://kodo.build";
 
 export function GET() {
   const h = en.home;
-  const services = h.services.items.map((s) => `- **${s.title}** (${s.label.toLowerCase()}): ${s.desc}`).join("\n");
+  const a = en.about;
+  const services = h.services.items.map((s) => `- **${s.title}**: ${s.desc}`).join("\n");
+  const cases = h.work.cases.map((c) => `- **${c.title}**: ${c.text}`).join("\n");
   const faq = h.faq.items.map((f) => `- **${f.q}** ${f.a}`).join("\n");
   const posts = getAllPosts()
     .map((p) => `- [${p.title}](${BASE}/blog/${p.slug}): ${p.description}`)
@@ -21,24 +23,23 @@ export function GET() {
 
   const body = `# Kodo
 
-> Kodo (kodo.build) is a senior-led design and engineering studio for Webflow, HubSpot CMS and React / Next.js, founded by Yurii Kachan (Юрій Качан), a senior full-stack and frontend developer from Ukraine. Kodo designs and builds fast, conversion-focused marketing sites and web apps for companies: turnkey UI/UX plus build, or development from an approved design. Every project gets a written scope and a fixed quote within 24 hours of a short brief.
+> Kodo (kodo.build) is the work of Yurii Kachan (Юрій Качан), an AI engineer from Ukraine with 6+ years in product development. ${a.lead} He works alone and directly with clients, in writing, hourly with an estimate in hours before the start. First reply within 24 hours on business days; no calls required.
 
-The site is available in English and Ukrainian (/uk). Work is async-first (Notion notes, Loom videos), with scope, deliverables and revision rounds agreed in writing before work starts. Kodo works with clients worldwide.
+The site is available in English and Ukrainian (/uk).
 
-## Founder
+## About
 
-- **Yurii Kachan** (Юрій Качан): founder and lead developer of Kodo; senior full-stack and frontend developer from Ukraine. Stack: TypeScript, React, Next.js, Node.js, NestJS, Angular, Webflow, HubSpot. LinkedIn: ${CONTACT.linkedin}
+${a.story.join("\n\n")}
+
+Stack: ${a.stack.map(([k, v]) => `${k}: ${v}`).join("; ")}. LinkedIn: ${CONTACT.linkedin}
 
 ## Services
 
 ${services}
 
-## Case studies
+## Selected work
 
-- **SimplyNode** (simplynode.io): ${h.work.simplynode.text} ~700 pages migrated with zero lost URLs, PageSpeed on mobile from 37 to 90+, Core Web Vitals passed for real users (LCP 2 s, INP 195 ms, CLS 0), 163 CMS blocks for editors.
-- **SOAX** (soax.com), a founder's project from before Kodo: ${h.work.soax.text}
-- **Ninjable** (ninjable.io): ${h.work.projects[0].desc}
-- **TIA** (tia.gr): ${h.work.projects[1].desc}
+${cases}
 
 ## FAQ
 
@@ -46,11 +47,13 @@ ${faq}
 
 ## Pages
 
-${page("/", "Home", "overview, services, case studies, process, FAQ")}
-${page("/webflow-development", "Webflow development", "Webflow design and development for marketing sites")}
-${page("/react-development", "React & Next.js development", "SaaS interfaces, dashboards and web apps")}
+${page("/", "Home", "what I build, selected work, process, FAQ")}
+${page("/ai-development", "AI development", "AI assistants, agents, automations and LLM integrations")}
+${page("/mobile-app-development", "Mobile app development", "iOS and Android apps with React Native and AI features")}
+${page("/react-development", "React & Next.js development", "SaaS products, dashboards and MVPs")}
+${page("/webflow-development", "Webflow development", "Webflow design and development")}
 ${page("/hubspot-development", "HubSpot development", "custom HubSpot themes and modules")}
-${page("/about", "About Kodo and Yurii Kachan", "the studio, its founder and how we work")}
+${page("/about", "About Yurii Kachan", "story, experience, stack and how I work")}
 
 ## Blog
 
@@ -58,9 +61,8 @@ ${posts}
 
 ## Contact
 
-- Start a project or request a free audit: ${BASE}/#contact
-- Email: ${CONTACT.email}
 - Telegram: ${CONTACT.telegram}
+- Email: ${CONTACT.email}
 - WhatsApp: ${CONTACT.whatsapp}
 - LinkedIn: ${CONTACT.linkedin}
 `;

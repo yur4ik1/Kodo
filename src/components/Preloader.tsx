@@ -73,7 +73,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
       <div ref={wordRef} className="inline-flex items-end">
         <span
           ref={fillRef}
-          className="text-[clamp(3rem,11vw,5.5rem)] leading-none font-bold tracking-[-0.04em] lowercase"
+          className="text-[clamp(3rem,11vw,5.5rem)] leading-none font-medium tracking-[-0.04em] lowercase"
           style={{
             background:
               "linear-gradient(90deg, var(--color-fg) var(--fill, 0%), rgb(27 26 23 / 0.1) var(--fill, 0%))",

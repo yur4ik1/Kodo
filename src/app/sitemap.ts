@@ -6,6 +6,8 @@ const BASE = "https://kodo.build";
 
 const PRIORITY: Record<string, number> = {
   "/": 1,
+  "/ai-development": 0.95,
+  "/mobile-app-development": 0.9,
   "/webflow-development": 0.9,
   "/react-development": 0.9,
   "/hubspot-development": 0.9,

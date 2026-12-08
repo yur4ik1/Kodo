@@ -24,36 +24,28 @@ export default function BlogPage() {
 
       <section
         aria-label="Articles"
-        className="mx-auto max-w-[1200px] px-[clamp(16px,4vw,40px)] pt-[clamp(72px,9vw,120px)] pb-[clamp(96px,12vw,160px)]"
+        className="k-wrap pb-[clamp(120px,18vw,240px)]"
       >
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-x-[clamp(40px,5vw,72px)] gap-y-[clamp(56px,6vw,88px)]">
           {posts.map((post, i) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              data-spot
               data-reveal={i % 2}
-              className="k-card group flex flex-col p-[clamp(24px,3vw,36px)]"
+              className="group flex flex-col border-t border-line pt-6"
             >
-              <ul className="flex flex-wrap gap-1.5">
-                {post.tags.map((tag) => (
-                  <li key={tag} className="k-chip">
-                    <span aria-hidden="true" className="size-[5px] rounded-[1.5px] bg-accent" />
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-              <h2 className="mt-6 text-[clamp(22px,2.2vw,28px)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance">
+              <p className="text-[14px] text-muted">{post.tags.join(" · ")}</p>
+              <h2 className="mt-4 text-[clamp(26px,2.6vw,36px)] leading-[1.1] font-medium tracking-[-0.03em] text-balance">
                 {post.title}
               </h2>
-              <p className="mt-3 flex-1 text-[15px] leading-[1.6] text-pretty text-muted">{post.description}</p>
-              <div className="mt-7 flex items-center justify-between gap-4 border-t border-line/8 pt-4 text-[13px] text-subtle">
+              <p className="mt-4 flex-1 text-[16px] leading-[1.6] text-pretty text-muted">{post.description}</p>
+              <div className="mt-7 flex items-center justify-between gap-4 text-[14px] text-muted">
                 <span className="flex items-center gap-2.5">
                   <time dateTime={post.date}>{dateFmt(post.date)}</time>
                   <span aria-hidden="true" className="size-1 rounded-full bg-line/20" />
                   <span>{post.readingTime} read</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent-ink transition-colors duration-[180ms] ease-[ease] group-hover:text-fg">
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-fg transition-colors duration-[180ms] ease-[ease] group-hover:text-accent">
                   Read
                   <Icon name="arrow-right" className="size-[14px]" />
                 </span>

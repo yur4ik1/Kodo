@@ -21,8 +21,9 @@ export default function PrivacyView({ locale }: { locale: Locale }) {
 
       <article
         data-reveal="0"
-        className="k-prose mx-auto max-w-[760px] px-[clamp(16px,4vw,40px)] pt-[clamp(64px,8vw,104px)] pb-[clamp(96px,12vw,160px)]"
+        className="k-wrap pb-[clamp(120px,18vw,240px)]"
       >
+        <div className="k-prose max-w-[720px]">
         <h2>{p.whoTitle}</h2>
         <p>
           {p.whoBefore} <SectionLink hash="#contact">{p.whoLink}</SectionLink> {p.whoAfter}
@@ -43,6 +44,7 @@ export default function PrivacyView({ locale }: { locale: Locale }) {
             <p>{s.text}</p>
           </Fragment>
         ))}
+        </div>
       </article>
     </SiteShell>
   );

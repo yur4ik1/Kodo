@@ -40,7 +40,7 @@ export default function LangSwitch({ className = "", compact = false }: { classN
         lang={to.locale}
         aria-label={t.lang[to.locale]}
         onClick={(e) => onClick(e, to.locale)}
-        className={`grid size-11 place-items-center rounded-full border border-line/12 bg-line/5 text-[12px] font-semibold tracking-[.04em] text-fg transition-colors duration-[180ms] ease-[ease] hover:bg-line/10 ${className}`}
+        className={`grid size-11 place-items-center rounded-full border border-line/22 text-[13px] font-medium tracking-[.04em] text-fg transition-colors duration-[180ms] ease-[ease] hover:bg-line/10 ${className}`}
       >
         {to.code}
       </a>
@@ -51,7 +51,7 @@ export default function LangSwitch({ className = "", compact = false }: { classN
     <div
       role="group"
       aria-label={t.lang.label}
-      className={`inline-flex h-10 items-center rounded-full border border-line/12 bg-line/5 p-1 text-[12px] font-semibold tracking-[.04em] ${className}`}
+      className={`inline-flex h-10 items-center rounded-full border border-line/22 p-1 text-[13px] font-medium tracking-[.04em] ${className}`}
     >
       {OPTIONS.map((o) => {
         const on = o.locale === locale;
@@ -65,7 +65,7 @@ export default function LangSwitch({ className = "", compact = false }: { classN
             aria-current={on ? "true" : undefined}
             onClick={(e) => onClick(e, o.locale)}
             className={`grid h-8 min-w-9 place-items-center rounded-full px-2.5 transition-colors duration-[180ms] ease-[ease] ${
-              on ? "bg-card text-fg shadow-[0_1px_3px_rgba(16,20,40,.14)]" : "text-quiet hover:text-fg"
+              on ? "bg-ink text-on-ink" : "text-quiet hover:text-fg"
             }`}
           >
             {o.code}

@@ -1,33 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Onest } from "next/font/google";
 import Script from "next/script";
 import { CONTACT } from "@/lib/site";
 import "./globals.css";
 
-/* Switzer, self-hosted variable font — the only typeface in the design. */
-const switzer = localFont({
-  src: "./fonts/Switzer-Variable.woff2",
-  variable: "--font-switzer",
+/* Onest, the only typeface: regular for text, medium for headings */
+const onest = Onest({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
+  variable: "--font-onest",
   display: "swap",
-  weight: "100 900",
-  /* Glyphs Switzer lacks (→, ×) fall back to system-ui, as in the design */
-  adjustFontFallback: false,
-  fallback: ["system-ui", "sans-serif"],
 });
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fbfaf7",
   colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kodo.build"),
   title: {
-    default: "Kodo | Design-led Webflow, HubSpot and React studio",
+    default: "AI Engineer: AI Agents, Automations & AI Apps | Kodo",
     template: "%s | Kodo",
   },
   description:
-    "Senior-led studio for Webflow, HubSpot and Next.js, founded by Yurii Kachan. SimplyNode: ~700 pages moved from Webflow to Next.js + Storyblok, PageSpeed 90+ on mobile, Core Web Vitals passed.",
+    "I build AI into products and business processes: AI agents, automations and AI-powered web and mobile apps. First reply within 24 hours.",
   authors: [{ name: "Yurii Kachan", url: "https://kodo.build/about" }],
   creator: "Kodo",
   publisher: "Kodo",
@@ -53,15 +50,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Kodo",
-    title: "Kodo | Webflow, HubSpot & Next.js studio",
+    title: "AI Engineer: AI Agents, Automations & AI Apps | Kodo",
     description:
-      "Webflow, HubSpot and Next.js builds that stay fast. Senior-led, fixed scope, first reply within 24 hours.",
-    images: [{ url: "/og/kodo-en.png", width: 1200, height: 630, alt: "Kodo - Webflow, HubSpot and Next.js studio" }],
+      "I build AI into products and business processes: AI agents, automations and AI-powered web and mobile apps. First reply within 24 hours.",
+    images: [{ url: "/og/kodo-en.png", width: 1200, height: 630, alt: "Kodo - AI engineering by Yurii Kachan" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kodo | Webflow, HubSpot & Next.js studio",
-    description: "Webflow, HubSpot and Next.js builds that stay fast. Senior-led, fixed scope.",
+    title: "AI Engineer: AI Agents, Automations & AI Apps | Kodo",
+    description: "I build AI into products and business processes: AI agents, automations and AI-powered web and mobile apps. First reply within 24 hours.",
     images: ["/og/kodo-en.png"],
   },
   verification: {
@@ -70,7 +67,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-/* Site-wide entities: the studio, the site and its founder. Pages add their
+/* Site-wide entities: Kodo, the site and its founder. Pages add their
    own nodes (Service, ProfilePage, FAQPage, Article) pointing at these @ids. */
 const jsonLd = {
   "@context": "https://schema.org",
@@ -84,7 +81,7 @@ const jsonLd = {
       founder: { "@id": "https://kodo.build/#founder" },
       sameAs: [CONTACT.linkedin, CONTACT.telegram],
       description:
-        "Kodo is a senior-led design and engineering studio for Webflow, HubSpot CMS and React / Next.js, founded by Yurii Kachan (Юрій Качан). Turnkey UI/UX and build, or development from an approved design.",
+        "Kodo is the AI engineering practice of Yurii Kachan (Юрій Качан): AI agents, automations and AI-powered web and mobile apps, built by one engineer.",
       areaServed: "Worldwide",
       knowsLanguage: ["en", "uk"],
       contactPoint: {
@@ -99,15 +96,15 @@ const jsonLd = {
       "@id": "https://kodo.build/#founder",
       name: "Yurii Kachan",
       alternateName: ["Юрій Качан", "Yuriy Kachan", "Юрий Качан"],
-      jobTitle: "Founder and lead developer",
+      jobTitle: "AI Engineer",
       description:
-        "Senior full-stack and frontend developer from Ukraine, founder of Kodo. Web applications, system architecture and fast marketing sites on Webflow, HubSpot and Next.js.",
+        "AI engineer from Ukraine with 6+ years in product development. Builds AI agents, automations and AI-powered web and mobile apps.",
       url: "https://kodo.build/about",
       image: "https://kodo.build/team/yurii-kachan-studio.jpg",
       worksFor: { "@id": "https://kodo.build/#organization" },
       nationality: { "@type": "Country", name: "Ukraine" },
       knowsLanguage: ["en", "uk"],
-      knowsAbout: ["TypeScript", "React", "Next.js", "Node.js", "NestJS", "Angular", "Webflow", "HubSpot CMS", "Core Web Vitals", "Web performance"],
+      knowsAbout: ["AI agents", "LLM integrations", "OpenAI API", "Claude API", "MCP", "Automation", "TypeScript", "React", "Next.js", "React Native", "Node.js", "Webflow", "HubSpot CMS"],
       sameAs: [CONTACT.linkedin, CONTACT.telegram, CONTACT.github],
     },
     {
@@ -118,7 +115,7 @@ const jsonLd = {
       inLanguage: ["en", "uk"],
       publisher: { "@id": "https://kodo.build/#organization" },
       description:
-        "Kodo builds fast, conversion-focused sites and apps on Webflow, HubSpot and Next.js. Case study: SimplyNode, ~700 pages moved to Next.js with PageSpeed 90+ on mobile.",
+        "I build AI into products and business processes: AI agents, automations and AI-powered web and mobile apps. First reply within 24 hours.",
     },
   ],
 };
@@ -129,7 +126,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={switzer.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={onest.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         {/* Static root layout can't know the locale: set <html lang> for /uk before first paint */}
         <script
